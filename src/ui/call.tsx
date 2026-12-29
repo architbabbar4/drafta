@@ -9,7 +9,7 @@ export const openingLine = (m: Model) => { const o = m.winnerOpening; return o.l
 /** The recommendation, as a letter somebody could forward. Every figure is worked out from the data as it is now. */
 export const Letter = ({ plain }: { plain?: boolean }) => {
   const { app, go, setPick, warnings, setWarnings, store } = useUi(), m = app.model, s = m.settings, w = m.winner, r = m.runnerUp, flips = useFlips(app), [shelf, setShelf] = useState(false), safe = safetyMargin(m);
-  if (!w) return <div className="letter"><p className="answer">{m.noAnswer === 'no-sites' ? 'There’s no site to recommend. Drop a store on the map first.' : 'With no business asking for parts, the honest answer is: don’t open anything yet.'}</p><Do run={() => go('yours')}>Go to Your data</Do></div>;
+  if (!w) return <div className="letter"><p className="answer">{m.noAnswer === 'no-sites' ? 'There’s no site to recommend. Drop a store on the map first.' : 'With no business asking for parts, the honest answer is: don’t open anything yet.'}</p><p className="row"><Do run={() => store.reset()}>Start again with the demo</Do><Do run={() => go('yours')}>Go to Your data</Do></p></div>;
   const gap = r ? w.score - r.score : 0;
   return (
     <div className="letter">

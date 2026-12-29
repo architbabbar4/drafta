@@ -24,7 +24,7 @@ export const widens = (w0: number, dw: number, g0: number, dg: number) => (el: H
 export const Head = ({ lines, small }: { lines: string[]; small?: boolean }) => <h1 ref={widens(80, 30, 240, 120)} className={`head${small ? ' lesser' : ''}`}>{lines.map((l, i) => <Fragment key={l}><span className="line">{l}</span>{i < lines.length - 1 ? ' ' : ''}</Fragment>)}</h1>;
 export const Facts = ({ rows }: { rows: ([string, ReactNode] | null | false)[] }) => <dl className="facts">{rows.filter((r): r is [string, ReactNode] => !!r).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
 
-const Nothing = ({ m }: { m: Model }) => { const { go } = useUi(); return <><p className="answer">{m.noAnswer === 'no-sites' ? 'There’s nowhere to choose from yet. Drop a store on the map and it joins the race.' : 'No business is asking for anything, so the city is dark and there’s nothing to choose.'}</p><Do run={() => go('yours')}>Go to Your data</Do></>; };
+const Nothing = ({ m }: { m: Model }) => { const { go, store } = useUi(); return <><p className="answer">{m.noAnswer === 'no-sites' ? 'There’s nowhere to choose from yet. Drop a store on the map and it joins the race.' : 'No business is asking for anything, so the city is dark and there’s nothing to choose.'}</p><p className="row"><Do run={() => store.reset()}>Start again with the demo</Do><Do run={() => go('yours')}>Go to Your data</Do></p></>; };
 
 /* ---------- where ---------- */
 const lead = (m: Model, w: SiteModel) => (m.sites.length < 2 ? ', and it’s the only site on the table' : m.sites.every((x) => x.id === w.id || x.units < w.units) ? ', more than any other site' : ', and beats sites that reach more once cost and distance count');

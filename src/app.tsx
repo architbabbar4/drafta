@@ -69,6 +69,8 @@ export const App = () => {
   useEffect(() => { world?.makeRoom(panel === 'assumed' || panel === 'about' ? 1 : scene === 'demand' && parts ? 0.45 : 0); }, [world, panel, parts, scene]);
   useEffect(() => { if (!world?.ready) return; world.shop.held = pick?.kind === 'part' ? pick.id : null; world.queue.chosen = pick?.kind === 'order' ? pick.id : null; world.follow(world.queue.chosen); }, [world, ready, pick, scene, app.model.orders]);
   useEffect(() => { if (!world?.ready) return; world.shop.hover = world.queue.hover = hover; world.canvas.style.cursor = hover || tool ? 'pointer' : ''; }, [world, ready, hover, tool]);
+  // The city is only ever empty while you're in Your data.
+  useEffect(() => { if (scene !== 'yours' && !app.data.demand.length) store.refill(); }, [scene, app.data.demand]);
   // Any change to the numbers brings the city back.
   const seen = useRef<Pick2>({ data: app.data, settings: app.settings }); useEffect(() => { if (seen.current.data !== app.data || seen.current.settings !== app.settings) { seen.current = { data: app.data, settings: app.settings }; setDark(false); click(0.35); } }, [app.data, app.settings]);
   useEffect(() => { if (pick?.kind === 'order' && !m.orders.some((o) => o.id === pick.id)) setPickRaw(null); if (pick?.kind === 'area' && !m.areas.some((a) => a.id === pick.id)) setPickRaw(null); if (pick?.kind === 'site' && !m.sites.some((x) => x.id === pick.id)) setPickRaw(null); if (pick?.kind === 'part' && !m.parts.some((p) => p.sku === pick.id)) setPickRaw(null); if (sku && !m.parts.some((p) => p.sku === sku)) setSku(null); }, [m, pick, sku]);

@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { hourOfWeek, seeded, slug, WEEK_SPAN, type Dataset, type Model, type StreetPoints } from '@first-light/core';
 
-const MAX_AREAS = 256, MOST_LIGHTS = 9000;
+const MAX_AREAS = 256, MOST_LIGHTS = 14000;
 const NICE = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 50000];
 
 export interface LightView {

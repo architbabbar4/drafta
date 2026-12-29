@@ -38,6 +38,8 @@ const readSettings = (raw: unknown): Settings => {
 };
 
 export const createStore = (key: string, storage: Storage | null) => {
+  /** Is this exactly the demo, with nothing left changed? */
+  const pristine = (s: Pick<Snap, 'data' | 'settings'>) => JSON.stringify([s.data, s.settings]) === JSON.stringify([demoData(), DEFAULTS]);
   const load = (): Snap => {
     try {
       const saved = JSON.parse(storage?.getItem(key) ?? 'null');
@@ -48,6 +50,7 @@ export const createStore = (key: string, storage: Storage | null) => {
         data: { demand: arr(d.demand, base.data.demand), parts: arr(d.parts, base.data.parts), orders: arr(d.orders, base.data.orders), sites: arr(d.sites, base.data.sites), stuckOrderIds: arr(d.stuckOrderIds, base.data.stuckOrderIds) },
         settings: readSettings(saved.settings), origin: { ...DEMO_ORIGIN, ...saved.origin }, touched: !!saved.touched, selectedSiteId: typeof saved.selectedSiteId === 'string' ? saved.selectedSiteId : null,
       };
+      if (!snap.data.demand.length) { snap.data.demand = base.data.demand; snap.origin.demand = 'demo'; snap.settings.daysCovered = DEFAULTS.daysCovered; snap.touched = !pristine(snap); } // nobody should come back to a city that can't light up
       compute(snap.data, snap.settings, snap.selectedSiteId); // refuse anything that doesn't compute
       return snap;
     } catch { return freshSnap(); }
@@ -132,6 +135,8 @@ export const createStore = (key: string, storage: Storage | null) => {
       change(`loading ${kind}.csv`, { data: next, settings: set2, origin: { ...state.origin, [kind]: 'yours' }, selectedSiteId: kind === 'sites' ? null : state.selectedSiteId }); lastLabel = '';
     },
     clearDemand: () => { data({ demand: [] }, 'emptying the map', { demand: 'empty' }); lastLabel = ''; },
+    /** An empty map is only a place to start building. If it's still empty when you leave, the demo demand comes back. Everything else you changed stays. */
+    refill: (): boolean => { if (state.data.demand.length) return false; const next = { data: { ...state.data, demand: demoData().demand }, settings: { ...state.settings, daysCovered: DEFAULTS.daysCovered } }; set({ ...snapOf(state), ...next, origin: { ...state.origin, demand: 'demo' }, touched: !pristine(next) }, [...state.past, { label: 'bringing the demo back', snap: snapOf(state) }].slice(-MAX_UNDO)); lastLabel = ''; return true; },
     undo: (): string | null => { const last = state.past.at(-1); if (!last) return null; lastLabel = ''; set(last.snap, state.past.slice(0, -1)); return last.label; },
     reset: () => { lastLabel = ''; set(freshSnap(), []); clearTimeout(timer); try { storage?.removeItem(key); } catch { /* nothing to remove */ } },
   };
