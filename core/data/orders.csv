@@ -1,0 +1,10 @@
+order_id,customer,area,created_at,required_minutes,sku,quantity
+O-097,Night fleet at Peenya,Peenya,2026-12-16 03:50,60,BRC-02,3
+O-101,Workshop off Tumkur Road,Yeshwanthpur,2026-12-16 05:10,90,CLD-07,2
+O-102,Fleet yard in Peenya,Peenya,2026-12-16 05:10,25,ADC-01,3
+O-103,Roadside garage in Peenya,Peenya,2026-12-16 05:10,20,FNB-14,2
+O-104,Parts shop in Yeshwanthpur,Yeshwanthpur,2026-12-16 05:10,180,BLS-06,2
+O-105,Milk run fleet,Yeshwanthpur,2026-12-16 05:12,60,CLD-07,2
+O-106,Clutch workshop in Peenya,Peenya,2026-12-16 05:14,60,CLB-09,2
+O-107,Parts shop on JC Road,JC Road,2026-12-16 05:15,240,OLF-16,4
+O-108,Truck on Tumkur Road,Peenya,2026-12-16 05:20,60,RLV-03,1

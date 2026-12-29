@@ -1,0 +1,1296 @@
+event_id,timestamp,area,lat,lng,sku,event_type,quantity,customer_type,outcome
+D-0001,2026-11-16 03:48,Whitefield,12.97,77.75,RLV-03,order,9,fleet,unfulfilled
+D-0002,2026-11-16 04:07,Peenya,13.03,77.52,RLV-03,order,6,fleet,unfulfilled
+D-0003,2026-11-16 04:25,Peenya,13.03,77.52,WSS-04,order,7,fleet,unfulfilled
+D-0004,2026-11-16 05:08,Hoskote,13.07,77.798,TRB-12,order,14,fleet,unfulfilled
+D-0005,2026-11-16 05:12,Devanahalli,13.247,77.712,BRC-02,order,7,fleet,unfulfilled
+D-0006,2026-11-16 05:47,Jigani,12.785,77.64,WSS-04,request,10,fleet,unfulfilled
+D-0007,2026-11-16 05:50,Peenya,13.03,77.52,WSS-04,request,6,fleet,unfulfilled
+D-0008,2026-11-16 05:58,Peenya,13.03,77.52,RLV-03,order,8,fleet,confirmed
+D-0009,2026-11-16 06:13,Bommasandra,12.817,77.69,OLF-16,request,5,fleet,unfulfilled
+D-0010,2026-11-16 06:24,Peenya,13.03,77.52,WHS-13,order,11,fleet,confirmed
+D-0011,2026-11-16 06:36,Bommasandra,12.817,77.69,SLA-05,order,12,fleet,unfulfilled
+D-0012,2026-11-16 06:40,Peenya,13.03,77.52,BRC-02,order,2,workshop,confirmed
+D-0013,2026-11-16 06:45,Hoskote,13.07,77.798,CLD-07,order,4,fleet,confirmed
+D-0014,2026-11-16 06:50,Hoskote,13.07,77.798,SHA-10,order,4,fleet,confirmed
+D-0015,2026-11-16 07:10,Bommasandra,12.817,77.69,CLB-09,order,2,fleet,unfulfilled
+D-0016,2026-11-16 08:11,Peenya,13.03,77.52,ADC-01,order,20,retailer,confirmed
+D-0017,2026-11-16 08:35,Bommasandra,12.817,77.69,SLA-05,view,2,workshop,none
+D-0018,2026-11-16 08:43,JC Road,12.962,77.583,WHS-13,request,6,workshop,unfulfilled
+D-0019,2026-11-16 08:51,Peenya,13.03,77.52,WHS-13,order,5,fleet,confirmed
+D-0020,2026-11-16 09:19,Peenya,13.03,77.52,BLS-06,order,1,workshop,confirmed
+D-0021,2026-11-16 09:19,Nelamangala,13.098,77.394,RLV-03,order,3,workshop,confirmed
+D-0022,2026-11-16 09:19,Devanahalli,13.247,77.712,CLB-09,order,2,workshop,confirmed
+D-0023,2026-11-16 09:25,Whitefield,12.97,77.75,CRB-08,order,2,workshop,confirmed
+D-0024,2026-11-16 10:07,Bommasandra,12.817,77.69,BLS-06,search,1,workshop,none
+D-0025,2026-11-16 10:09,Peenya,13.03,77.52,BLS-06,order,2,workshop,confirmed
+D-0026,2026-11-16 10:11,Yeshwanthpur,13.023,77.55,TRB-12,request,17,retailer,unfulfilled
+D-0027,2026-11-16 10:16,Hoskote,13.07,77.798,ADC-01,order,3,fleet,confirmed
+D-0028,2026-11-16 10:54,Peenya,13.03,77.52,WSS-04,order,4,fleet,confirmed
+D-0029,2026-11-16 11:53,Electronic City,12.845,77.66,SLA-05,request,7,workshop,unfulfilled
+D-0030,2026-11-16 11:58,Hoskote,13.07,77.798,CRB-08,order,5,workshop,confirmed
+D-0031,2026-11-16 12:42,Peenya,13.03,77.52,BLS-06,cart,3,fleet,none
+D-0032,2026-11-16 13:13,Hoskote,13.07,77.798,ADC-01,order,6,workshop,confirmed
+D-0033,2026-11-16 13:19,Jigani,12.785,77.64,BLS-06,request,12,retailer,unfulfilled
+D-0034,2026-11-16 13:27,Yeshwanthpur,13.023,77.55,FLF-15,order,6,workshop,confirmed
+D-0035,2026-11-16 13:53,Peenya,13.03,77.52,TRB-12,request,21,retailer,unfulfilled
+D-0036,2026-11-16 14:16,Bommasandra,12.817,77.69,CLD-07,order,1,workshop,confirmed
+D-0037,2026-11-16 14:29,JC Road,12.962,77.583,ADC-01,order,15,retailer,confirmed
+D-0038,2026-11-16 14:46,Peenya,13.03,77.52,FLF-15,order,14,fleet,confirmed
+D-0039,2026-11-16 15:01,Electronic City,12.845,77.66,SLA-05,view,3,workshop,none
+D-0040,2026-11-16 15:03,Whitefield,12.97,77.75,CLD-07,order,2,workshop,unfulfilled
+D-0041,2026-11-16 15:15,Yeshwanthpur,13.023,77.55,BLS-06,order,2,workshop,confirmed
+D-0042,2026-11-16 15:25,JC Road,12.962,77.583,WHS-13,order,2,workshop,confirmed
+D-0043,2026-11-16 15:54,Whitefield,12.97,77.75,TRB-12,order,5,fleet,confirmed
+D-0044,2026-11-16 16:06,Whitefield,12.97,77.75,BRC-02,order,2,fleet,confirmed
+D-0045,2026-11-16 16:07,JC Road,12.962,77.583,FNB-14,order,14,retailer,confirmed
+D-0046,2026-11-16 16:15,Whitefield,12.97,77.75,WHS-13,order,14,fleet,unfulfilled
+D-0047,2026-11-16 16:19,Peenya,13.03,77.52,SLA-05,view,1,workshop,none
+D-0048,2026-11-16 16:40,Nelamangala,13.098,77.394,ADC-01,order,3,fleet,confirmed
+D-0049,2026-11-16 16:55,Bommasandra,12.817,77.69,BRC-02,order,2,workshop,confirmed
+D-0050,2026-11-16 17:46,Peenya,13.03,77.52,BLS-06,order,3,fleet,confirmed
+D-0051,2026-11-16 18:21,Bommasandra,12.817,77.69,BLS-06,order,2,workshop,confirmed
+D-0052,2026-11-16 18:37,Jigani,12.785,77.64,WSS-04,order,13,fleet,confirmed
+D-0053,2026-11-16 19:14,Hoskote,13.07,77.798,FNB-14,order,5,fleet,confirmed
+D-0054,2026-11-16 19:15,Peenya,13.03,77.52,WHS-13,search,4,fleet,none
+D-0055,2026-11-16 19:18,Yeshwanthpur,13.023,77.55,WHS-13,order,7,fleet,confirmed
+D-0056,2026-11-16 20:43,Whitefield,12.97,77.75,BLS-06,order,2,workshop,unfulfilled
+D-0057,2026-11-16 21:03,Peenya,13.03,77.52,FLF-15,request,11,fleet,unfulfilled
+D-0058,2026-11-16 22:02,Devanahalli,13.247,77.712,BLS-06,request,5,fleet,unfulfilled
+D-0059,2026-11-16 22:19,Peenya,13.03,77.52,RLV-03,request,4,fleet,unfulfilled
+D-0060,2026-11-16 23:07,Yeshwanthpur,13.023,77.55,BLS-06,order,5,fleet,confirmed
+D-0061,2026-11-16 23:16,Hoskote,13.07,77.798,OLF-16,order,6,fleet,confirmed
+D-0062,2026-11-17 00:04,Peenya,13.03,77.52,TRE-11,order,10,fleet,confirmed
+D-0063,2026-11-17 01:59,Nelamangala,13.098,77.394,BLS-06,order,9,fleet,confirmed
+D-0064,2026-11-17 02:13,Electronic City,12.845,77.66,SLA-05,request,4,fleet,unfulfilled
+D-0065,2026-11-17 04:05,Hoskote,13.07,77.798,FLF-15,search,1,fleet,none
+D-0066,2026-11-17 04:22,Nelamangala,13.098,77.394,WSS-04,order,12,fleet,confirmed
+D-0067,2026-11-17 04:42,Electronic City,12.845,77.66,SLA-05,order,11,fleet,confirmed
+D-0068,2026-11-17 04:54,Peenya,13.03,77.52,SHA-10,order,2,fleet,confirmed
+D-0069,2026-11-17 05:02,Nelamangala,13.098,77.394,ADC-01,order,8,fleet,confirmed
+D-0070,2026-11-17 05:47,Whitefield,12.97,77.75,FLF-15,order,8,fleet,confirmed
+D-0071,2026-11-17 06:15,Peenya,13.03,77.52,BLS-06,order,12,fleet,confirmed
+D-0072,2026-11-17 06:56,Peenya,13.03,77.52,ADC-01,order,10,fleet,unfulfilled
+D-0073,2026-11-17 07:05,Jigani,12.785,77.64,ADC-01,order,11,fleet,confirmed
+D-0074,2026-11-17 07:05,Devanahalli,13.247,77.712,BLS-06,view,4,fleet,none
+D-0075,2026-11-17 07:06,Peenya,13.03,77.52,RLV-03,order,4,fleet,confirmed
+D-0076,2026-11-17 07:06,Jigani,12.785,77.64,SHA-10,order,1,fleet,confirmed
+D-0077,2026-11-17 07:25,Whitefield,12.97,77.75,BLS-06,request,19,retailer,unfulfilled
+D-0078,2026-11-17 07:43,Peenya,13.03,77.52,OLF-16,order,6,workshop,confirmed
+D-0079,2026-11-17 08:21,Hoskote,13.07,77.798,ADC-01,request,11,fleet,unfulfilled
+D-0080,2026-11-17 08:43,Yeshwanthpur,13.023,77.55,SLA-05,order,6,fleet,confirmed
+D-0081,2026-11-17 09:21,Devanahalli,13.247,77.712,CRB-08,order,7,retailer,confirmed
+D-0082,2026-11-17 10:09,Electronic City,12.845,77.66,BLS-06,request,16,retailer,unfulfilled
+D-0083,2026-11-17 10:38,Nelamangala,13.098,77.394,SHA-10,order,8,fleet,confirmed
+D-0084,2026-11-17 10:41,Hoskote,13.07,77.798,WHS-13,request,23,retailer,unfulfilled
+D-0085,2026-11-17 10:53,Electronic City,12.845,77.66,CLB-09,order,2,workshop,confirmed
+D-0086,2026-11-17 10:56,Bommasandra,12.817,77.69,WSS-04,order,4,workshop,confirmed
+D-0087,2026-11-17 11:31,Peenya,13.03,77.52,BLS-06,order,6,workshop,unfulfilled
+D-0088,2026-11-17 11:33,Electronic City,12.845,77.66,WHS-13,request,3,workshop,unfulfilled
+D-0089,2026-11-17 11:45,Whitefield,12.97,77.75,CLD-07,view,1,workshop,none
+D-0090,2026-11-17 11:48,JC Road,12.962,77.583,FLF-15,request,18,retailer,unfulfilled
+D-0091,2026-11-17 12:08,JC Road,12.962,77.583,CRB-08,order,15,retailer,confirmed
+D-0092,2026-11-17 13:09,Whitefield,12.97,77.75,BRC-02,order,8,fleet,confirmed
+D-0093,2026-11-17 13:51,Peenya,13.03,77.52,BRC-02,cart,1,fleet,none
+D-0094,2026-11-17 14:54,Jigani,12.785,77.64,TRB-12,order,21,retailer,confirmed
+D-0095,2026-11-17 15:03,Devanahalli,13.247,77.712,RLV-03,order,12,fleet,confirmed
+D-0096,2026-11-17 15:20,Bommasandra,12.817,77.69,BLS-06,order,1,workshop,confirmed
+D-0097,2026-11-17 15:24,Yeshwanthpur,13.023,77.55,FNB-14,order,20,retailer,unfulfilled
+D-0098,2026-11-17 15:40,Bommasandra,12.817,77.69,RLV-03,order,4,workshop,unfulfilled
+D-0099,2026-11-17 15:43,Bommasandra,12.817,77.69,BRC-02,order,8,fleet,confirmed
+D-0100,2026-11-17 15:54,Bommasandra,12.817,77.69,OLF-16,order,9,fleet,confirmed
+D-0101,2026-11-17 16:08,JC Road,12.962,77.583,SLA-05,order,15,retailer,confirmed
+D-0102,2026-11-17 17:35,Hoskote,13.07,77.798,ADC-01,order,8,fleet,confirmed
+D-0103,2026-11-17 19:32,Peenya,13.03,77.52,SHA-10,order,6,fleet,confirmed
+D-0104,2026-11-17 19:43,Nelamangala,13.098,77.394,BLS-06,order,12,fleet,confirmed
+D-0105,2026-11-17 19:45,Jigani,12.785,77.64,TRB-12,order,7,fleet,confirmed
+D-0106,2026-11-17 19:46,Hoskote,13.07,77.798,CRB-08,order,4,fleet,confirmed
+D-0107,2026-11-17 19:56,Devanahalli,13.247,77.712,OLF-16,order,13,fleet,unfulfilled
+D-0108,2026-11-17 20:37,Peenya,13.03,77.52,WHS-13,order,4,fleet,confirmed
+D-0109,2026-11-17 21:10,Hoskote,13.07,77.798,WHS-13,order,14,fleet,confirmed
+D-0110,2026-11-18 03:08,Jigani,12.785,77.64,TRB-12,order,13,fleet,confirmed
+D-0111,2026-11-18 05:50,Peenya,13.03,77.52,CRB-08,request,4,fleet,unfulfilled
+D-0112,2026-11-18 06:06,Whitefield,12.97,77.75,TRE-11,order,5,workshop,confirmed
+D-0113,2026-11-18 06:21,Peenya,13.03,77.52,BLS-06,search,4,fleet,none
+D-0114,2026-11-18 08:24,Devanahalli,13.247,77.712,BLS-06,request,1,workshop,unfulfilled
+D-0115,2026-11-18 08:38,Jigani,12.785,77.64,SHA-10,request,3,workshop,unfulfilled
+D-0116,2026-11-18 08:54,Peenya,13.03,77.52,FNB-14,order,2,workshop,unfulfilled
+D-0117,2026-11-18 09:07,JC Road,12.962,77.583,CLD-07,order,2,workshop,confirmed
+D-0118,2026-11-18 09:49,Jigani,12.785,77.64,CLD-07,order,1,workshop,confirmed
+D-0119,2026-11-18 09:56,Yeshwanthpur,13.023,77.55,SHA-10,order,3,retailer,confirmed
+D-0120,2026-11-18 10:03,JC Road,12.962,77.583,OLF-16,order,8,retailer,confirmed
+D-0121,2026-11-18 10:10,Jigani,12.785,77.64,RLV-03,order,1,workshop,unfulfilled
+D-0122,2026-11-18 10:13,Peenya,13.03,77.52,FLF-15,order,3,workshop,unfulfilled
+D-0123,2026-11-18 10:31,Bommasandra,12.817,77.69,CLB-09,order,2,workshop,confirmed
+D-0124,2026-11-18 10:41,Hoskote,13.07,77.798,CLB-09,request,1,workshop,unfulfilled
+D-0125,2026-11-18 11:46,Hoskote,13.07,77.798,CLD-07,order,3,fleet,unfulfilled
+D-0126,2026-11-18 12:11,Yeshwanthpur,13.023,77.55,FLF-15,request,18,retailer,unfulfilled
+D-0127,2026-11-18 12:20,Jigani,12.785,77.64,TRE-11,order,7,workshop,confirmed
+D-0128,2026-11-18 12:36,Jigani,12.785,77.64,ADC-01,order,3,workshop,confirmed
+D-0129,2026-11-18 12:41,Hoskote,13.07,77.798,CLD-07,request,2,workshop,unfulfilled
+D-0130,2026-11-18 12:43,JC Road,12.962,77.583,WHS-13,order,8,retailer,confirmed
+D-0131,2026-11-18 12:44,Yeshwanthpur,13.023,77.55,CRB-08,search,4,retailer,none
+D-0132,2026-11-18 12:53,Hoskote,13.07,77.798,RLV-03,order,6,workshop,unfulfilled
+D-0133,2026-11-18 13:31,Whitefield,12.97,77.75,BLS-06,request,3,workshop,unfulfilled
+D-0134,2026-11-18 13:59,Jigani,12.785,77.64,SHA-10,order,2,workshop,confirmed
+D-0135,2026-11-18 14:43,Electronic City,12.845,77.66,BLS-06,request,3,workshop,unverified
+D-0136,2026-11-18 14:55,Whitefield,12.97,77.75,SHA-10,order,2,fleet,unfulfilled
+D-0137,2026-11-18 15:28,Hoskote,13.07,77.798,BLS-06,order,4,fleet,unfulfilled
+D-0138,2026-11-18 15:31,Peenya,13.03,77.52,WHS-13,view,2,workshop,none
+D-0139,2026-11-18 16:34,Peenya,13.03,77.52,FNB-14,order,13,retailer,confirmed
+D-0140,2026-11-18 16:54,Bommasandra,12.817,77.69,TRB-12,order,3,fleet,confirmed
+D-0141,2026-11-18 17:03,Peenya,13.03,77.52,FNB-14,order,14,fleet,confirmed
+D-0142,2026-11-18 17:28,Peenya,13.03,77.52,TRE-11,order,5,fleet,confirmed
+D-0143,2026-11-18 18:00,Devanahalli,13.247,77.712,TRB-12,order,12,fleet,confirmed
+D-0144,2026-11-18 18:17,Peenya,13.03,77.52,BLS-06,order,6,workshop,unfulfilled
+D-0145,2026-11-18 19:09,Yeshwanthpur,13.023,77.55,ADC-01,order,13,fleet,unfulfilled
+D-0146,2026-11-18 19:21,Hoskote,13.07,77.798,ADC-01,order,7,fleet,confirmed
+D-0147,2026-11-18 22:32,Whitefield,12.97,77.75,WHS-13,order,8,fleet,confirmed
+D-0148,2026-11-19 05:22,JC Road,12.962,77.583,WHS-13,order,12,fleet,confirmed
+D-0149,2026-11-19 05:38,Yeshwanthpur,13.023,77.55,WHS-13,cart,4,fleet,none
+D-0150,2026-11-19 06:24,Peenya,13.03,77.52,FNB-14,order,7,fleet,confirmed
+D-0151,2026-11-19 06:33,Peenya,13.03,77.52,ADC-01,search,2,fleet,none
+D-0152,2026-11-19 06:34,Nelamangala,13.098,77.394,FLF-15,order,3,fleet,unfulfilled
+D-0153,2026-11-19 06:47,Electronic City,12.845,77.66,WSS-04,search,1,fleet,none
+D-0154,2026-11-19 06:52,Peenya,13.03,77.52,TRE-11,order,4,fleet,unfulfilled
+D-0155,2026-11-19 07:17,Bommasandra,12.817,77.69,RLV-03,view,3,fleet,none
+D-0156,2026-11-19 07:19,Peenya,13.03,77.52,BLS-06,order,11,fleet,confirmed
+D-0157,2026-11-19 07:22,Peenya,13.03,77.52,WHS-13,order,2,workshop,confirmed
+D-0158,2026-11-19 07:25,Hoskote,13.07,77.798,ADC-01,order,4,fleet,confirmed
+D-0159,2026-11-19 07:39,Nelamangala,13.098,77.394,TRB-12,order,8,fleet,confirmed
+D-0160,2026-11-19 07:42,Bommasandra,12.817,77.69,TRE-11,order,1,workshop,confirmed
+D-0161,2026-11-19 07:58,Whitefield,12.97,77.75,CLD-07,order,3,fleet,confirmed
+D-0162,2026-11-19 08:08,Bommasandra,12.817,77.69,OLF-16,order,14,retailer,confirmed
+D-0163,2026-11-19 08:55,Bommasandra,12.817,77.69,SHA-10,order,1,workshop,confirmed
+D-0164,2026-11-19 09:01,Bommasandra,12.817,77.69,ADC-01,order,2,workshop,confirmed
+D-0165,2026-11-19 09:27,Peenya,13.03,77.52,BLS-06,request,8,fleet,unfulfilled
+D-0166,2026-11-19 09:36,Jigani,12.785,77.64,FNB-14,order,6,workshop,unfulfilled
+D-0167,2026-11-19 09:37,Electronic City,12.845,77.66,TRB-12,request,3,workshop,unfulfilled
+D-0168,2026-11-19 09:38,Bommasandra,12.817,77.69,ADC-01,order,6,workshop,confirmed
+D-0169,2026-11-19 09:40,Nelamangala,13.098,77.394,TRE-11,request,12,fleet,unfulfilled
+D-0170,2026-11-19 09:41,Peenya,13.03,77.52,TRE-11,order,13,fleet,confirmed
+D-0171,2026-11-19 10:11,Nelamangala,13.098,77.394,ADC-01,order,10,fleet,confirmed
+D-0172,2026-11-19 10:20,Yeshwanthpur,13.023,77.55,OLF-16,order,21,retailer,confirmed
+D-0173,2026-11-19 10:26,Peenya,13.03,77.52,FLF-15,order,2,workshop,confirmed
+D-0174,2026-11-19 11:02,Electronic City,12.845,77.66,WHS-13,order,6,workshop,confirmed
+D-0175,2026-11-19 11:32,Bommasandra,12.817,77.69,SHA-10,request,6,fleet,unfulfilled
+D-0176,2026-11-19 11:39,Yeshwanthpur,13.023,77.55,WHS-13,order,23,retailer,unfulfilled
+D-0177,2026-11-19 11:39,Bommasandra,12.817,77.69,FNB-14,search,2,workshop,none
+D-0178,2026-11-19 11:40,Yeshwanthpur,13.023,77.55,CRB-08,order,1,workshop,confirmed
+D-0179,2026-11-19 12:25,JC Road,12.962,77.583,TRB-12,order,7,retailer,confirmed
+D-0180,2026-11-19 12:58,Peenya,13.03,77.52,RLV-03,order,14,fleet,unfulfilled
+D-0181,2026-11-19 13:35,Jigani,12.785,77.64,FNB-14,order,17,retailer,confirmed
+D-0182,2026-11-19 13:47,Bommasandra,12.817,77.69,WHS-13,order,14,retailer,confirmed
+D-0183,2026-11-19 14:35,Bommasandra,12.817,77.69,WSS-04,order,9,fleet,confirmed
+D-0184,2026-11-19 14:48,Peenya,13.03,77.52,SLA-05,order,4,workshop,unfulfilled
+D-0185,2026-11-19 15:03,JC Road,12.962,77.583,TRB-12,order,17,retailer,unfulfilled
+D-0186,2026-11-19 15:10,Whitefield,12.97,77.75,ADC-01,order,4,workshop,confirmed
+D-0187,2026-11-19 15:10,Bommasandra,12.817,77.69,BLS-06,request,5,workshop,unfulfilled
+D-0188,2026-11-19 15:26,Jigani,12.785,77.64,BLS-06,request,6,retailer,unfulfilled
+D-0189,2026-11-19 15:35,Yeshwanthpur,13.023,77.55,ADC-01,order,24,retailer,confirmed
+D-0190,2026-11-19 16:11,Hoskote,13.07,77.798,BRC-02,view,2,fleet,none
+D-0191,2026-11-19 17:01,Peenya,13.03,77.52,BLS-06,order,6,workshop,unfulfilled
+D-0192,2026-11-19 17:28,Bommasandra,12.817,77.69,BLS-06,request,6,workshop,unfulfilled
+D-0193,2026-11-19 17:58,Bommasandra,12.817,77.69,RLV-03,order,11,fleet,confirmed
+D-0194,2026-11-19 18:19,Peenya,13.03,77.52,RLV-03,order,7,fleet,confirmed
+D-0195,2026-11-19 18:36,Peenya,13.03,77.52,CLB-09,order,1,fleet,confirmed
+D-0196,2026-11-19 20:27,Jigani,12.785,77.64,OLF-16,order,9,fleet,confirmed
+D-0197,2026-11-19 20:44,Nelamangala,13.098,77.394,RLV-03,request,3,fleet,unfulfilled
+D-0198,2026-11-19 21:35,Hoskote,13.07,77.798,SLA-05,request,3,fleet,unfulfilled
+D-0199,2026-11-20 03:12,Whitefield,12.97,77.75,BRC-02,order,3,fleet,confirmed
+D-0200,2026-11-20 04:03,Yeshwanthpur,13.023,77.55,TRE-11,order,4,fleet,confirmed
+D-0201,2026-11-20 05:23,Yeshwanthpur,13.023,77.55,TRB-12,order,7,fleet,confirmed
+D-0202,2026-11-20 05:42,Bommasandra,12.817,77.69,BLS-06,request,3,fleet,unfulfilled
+D-0203,2026-11-20 05:48,Jigani,12.785,77.64,BLS-06,request,3,fleet,unfulfilled
+D-0204,2026-11-20 05:56,Whitefield,12.97,77.75,CLB-09,order,3,fleet,confirmed
+D-0205,2026-11-20 06:12,Devanahalli,13.247,77.712,TRE-11,order,11,fleet,confirmed
+D-0206,2026-11-20 06:14,Peenya,13.03,77.52,WHS-13,order,8,fleet,confirmed
+D-0207,2026-11-20 07:22,Peenya,13.03,77.52,SLA-05,request,1,workshop,unfulfilled
+D-0208,2026-11-20 08:01,Peenya,13.03,77.52,FLF-15,order,7,workshop,unfulfilled
+D-0209,2026-11-20 08:19,Yeshwanthpur,13.023,77.55,SLA-05,request,8,retailer,unfulfilled
+D-0210,2026-11-20 09:29,Peenya,13.03,77.52,BLS-06,order,5,workshop,confirmed
+D-0211,2026-11-20 09:33,Bommasandra,12.817,77.69,BLS-06,order,4,workshop,confirmed
+D-0212,2026-11-20 10:17,Bommasandra,12.817,77.69,BLS-06,request,5,fleet,unfulfilled
+D-0213,2026-11-20 10:57,JC Road,12.962,77.583,FNB-14,order,6,retailer,confirmed
+D-0214,2026-11-20 11:37,Hoskote,13.07,77.798,SHA-10,order,1,workshop,unfulfilled
+D-0215,2026-11-20 11:57,Peenya,13.03,77.52,SHA-10,order,4,fleet,unfulfilled
+D-0216,2026-11-20 11:59,JC Road,12.962,77.583,FLF-15,order,19,retailer,confirmed
+D-0217,2026-11-20 12:05,JC Road,12.962,77.583,SLA-05,order,1,workshop,confirmed
+D-0218,2026-11-20 12:09,Devanahalli,13.247,77.712,BRC-02,order,6,fleet,confirmed
+D-0219,2026-11-20 12:36,Jigani,12.785,77.64,BLS-06,order,3,workshop,unfulfilled
+D-0220,2026-11-20 12:41,Peenya,13.03,77.52,ADC-01,order,4,fleet,confirmed
+D-0221,2026-11-20 13:08,Bommasandra,12.817,77.69,TRE-11,request,2,workshop,unfulfilled
+D-0222,2026-11-20 13:23,Peenya,13.03,77.52,BLS-06,order,4,fleet,confirmed
+D-0223,2026-11-20 13:32,JC Road,12.962,77.583,SLA-05,request,4,workshop,unverified
+D-0224,2026-11-20 13:52,Peenya,13.03,77.52,SLA-05,order,5,workshop,confirmed
+D-0225,2026-11-20 14:06,Yeshwanthpur,13.023,77.55,TRE-11,request,12,retailer,unfulfilled
+D-0226,2026-11-20 14:52,Peenya,13.03,77.52,SLA-05,order,6,workshop,confirmed
+D-0227,2026-11-20 15:29,Hoskote,13.07,77.798,TRB-12,order,4,workshop,confirmed
+D-0228,2026-11-20 15:42,Jigani,12.785,77.64,SLA-05,search,4,retailer,none
+D-0229,2026-11-20 15:46,Bommasandra,12.817,77.69,SHA-10,request,1,workshop,unfulfilled
+D-0230,2026-11-20 16:21,Peenya,13.03,77.52,FLF-15,order,6,workshop,confirmed
+D-0231,2026-11-20 16:25,Jigani,12.785,77.64,OLF-16,order,4,workshop,confirmed
+D-0232,2026-11-20 16:52,JC Road,12.962,77.583,FNB-14,order,10,retailer,confirmed
+D-0233,2026-11-20 17:33,Hoskote,13.07,77.798,BLS-06,order,10,fleet,confirmed
+D-0234,2026-11-20 17:43,Peenya,13.03,77.52,ADC-01,order,6,workshop,confirmed
+D-0235,2026-11-20 18:34,Peenya,13.03,77.52,WHS-13,order,6,fleet,confirmed
+D-0236,2026-11-20 18:44,Electronic City,12.845,77.66,BRC-02,order,6,fleet,confirmed
+D-0237,2026-11-20 19:21,Hoskote,13.07,77.798,ADC-01,cart,4,workshop,none
+D-0238,2026-11-20 19:59,Peenya,13.03,77.52,TRB-12,request,3,fleet,unfulfilled
+D-0239,2026-11-20 20:05,Bommasandra,12.817,77.69,SHA-10,order,3,fleet,confirmed
+D-0240,2026-11-20 20:40,Whitefield,12.97,77.75,SHA-10,order,9,retailer,confirmed
+D-0241,2026-11-20 20:54,JC Road,12.962,77.583,FLF-15,order,15,retailer,confirmed
+D-0242,2026-11-20 21:25,Hoskote,13.07,77.798,WHS-13,order,12,fleet,confirmed
+D-0243,2026-11-20 23:49,Peenya,13.03,77.52,BLS-06,request,7,fleet,unfulfilled
+D-0244,2026-11-21 03:52,Bommasandra,12.817,77.69,SHA-10,order,5,fleet,unfulfilled
+D-0245,2026-11-21 04:25,Jigani,12.785,77.64,OLF-16,order,9,fleet,confirmed
+D-0246,2026-11-21 06:52,Peenya,13.03,77.52,FNB-14,order,4,fleet,confirmed
+D-0247,2026-11-21 07:19,Bommasandra,12.817,77.69,WSS-04,order,9,fleet,confirmed
+D-0248,2026-11-21 07:30,Peenya,13.03,77.52,BLS-06,order,6,fleet,confirmed
+D-0249,2026-11-21 08:42,Electronic City,12.845,77.66,FLF-15,view,4,workshop,none
+D-0250,2026-11-21 09:52,Peenya,13.03,77.52,BLS-06,order,14,retailer,confirmed
+D-0251,2026-11-21 09:58,Yeshwanthpur,13.023,77.55,SLA-05,order,7,workshop,confirmed
+D-0252,2026-11-21 10:36,JC Road,12.962,77.583,FLF-15,order,10,retailer,confirmed
+D-0253,2026-11-21 11:19,Yeshwanthpur,13.023,77.55,ADC-01,order,7,workshop,confirmed
+D-0254,2026-11-21 11:45,Peenya,13.03,77.52,SLA-05,order,2,workshop,confirmed
+D-0255,2026-11-21 12:23,Peenya,13.03,77.52,ADC-01,order,2,workshop,confirmed
+D-0256,2026-11-21 15:11,Electronic City,12.845,77.66,RLV-03,view,4,fleet,none
+D-0257,2026-11-21 15:54,Jigani,12.785,77.64,BLS-06,order,5,workshop,confirmed
+D-0258,2026-11-21 16:20,Yeshwanthpur,13.023,77.55,SHA-10,request,2,fleet,unverified
+D-0259,2026-11-21 16:35,Peenya,13.03,77.52,CLD-07,order,1,workshop,confirmed
+D-0260,2026-11-21 16:38,JC Road,12.962,77.583,BRC-02,order,8,retailer,confirmed
+D-0261,2026-11-21 16:39,Jigani,12.785,77.64,OLF-16,order,6,workshop,confirmed
+D-0262,2026-11-21 16:42,JC Road,12.962,77.583,OLF-16,order,12,retailer,confirmed
+D-0263,2026-11-21 17:04,Peenya,13.03,77.52,BRC-02,request,6,fleet,unfulfilled
+D-0264,2026-11-21 17:42,Whitefield,12.97,77.75,TRE-11,order,21,retailer,unfulfilled
+D-0265,2026-11-21 18:11,Whitefield,12.97,77.75,WSS-04,order,11,fleet,confirmed
+D-0266,2026-11-21 18:34,Jigani,12.785,77.64,TRB-12,order,8,fleet,confirmed
+D-0267,2026-11-21 19:03,Whitefield,12.97,77.75,BLS-06,search,2,fleet,none
+D-0268,2026-11-22 04:05,Peenya,13.03,77.52,CLB-09,order,1,fleet,confirmed
+D-0269,2026-11-22 05:18,Hoskote,13.07,77.798,BLS-06,order,7,fleet,confirmed
+D-0270,2026-11-22 05:25,Peenya,13.03,77.52,SLA-05,order,4,fleet,unfulfilled
+D-0271,2026-11-22 06:17,Jigani,12.785,77.64,FNB-14,order,12,fleet,confirmed
+D-0272,2026-11-22 08:37,Whitefield,12.97,77.75,OLF-16,request,5,workshop,unverified
+D-0273,2026-11-22 11:56,Devanahalli,13.247,77.712,WHS-13,order,5,fleet,confirmed
+D-0274,2026-11-22 12:20,Hoskote,13.07,77.798,BRC-02,order,2,fleet,confirmed
+D-0275,2026-11-22 13:32,Bommasandra,12.817,77.69,SLA-05,order,9,fleet,confirmed
+D-0276,2026-11-22 16:19,Hoskote,13.07,77.798,WHS-13,order,7,fleet,confirmed
+D-0277,2026-11-22 16:53,Jigani,12.785,77.64,CLB-09,order,1,workshop,confirmed
+D-0278,2026-11-22 17:35,Bommasandra,12.817,77.69,ADC-01,request,13,fleet,unfulfilled
+D-0279,2026-11-22 17:50,Jigani,12.785,77.64,ADC-01,request,8,fleet,unfulfilled
+D-0280,2026-11-22 17:56,Peenya,13.03,77.52,FLF-15,order,11,retailer,unfulfilled
+D-0281,2026-11-22 17:56,Yeshwanthpur,13.023,77.55,TRE-11,request,4,fleet,unfulfilled
+D-0282,2026-11-22 19:43,Nelamangala,13.098,77.394,BRC-02,order,2,fleet,confirmed
+D-0283,2026-11-23 02:29,Bommasandra,12.817,77.69,CRB-08,request,12,fleet,unfulfilled
+D-0284,2026-11-23 04:44,Bommasandra,12.817,77.69,BRC-02,order,5,fleet,confirmed
+D-0285,2026-11-23 05:13,Jigani,12.785,77.64,ADC-01,order,14,fleet,confirmed
+D-0286,2026-11-23 05:38,Hoskote,13.07,77.798,ADC-01,order,4,fleet,confirmed
+D-0287,2026-11-23 05:47,Peenya,13.03,77.52,CLD-07,request,2,fleet,unfulfilled
+D-0288,2026-11-23 05:53,Yeshwanthpur,13.023,77.55,BLS-06,order,11,fleet,unfulfilled
+D-0289,2026-11-23 06:52,Nelamangala,13.098,77.394,FNB-14,request,6,fleet,unfulfilled
+D-0290,2026-11-23 06:52,Bommasandra,12.817,77.69,TRB-12,order,4,fleet,confirmed
+D-0291,2026-11-23 07:15,Peenya,13.03,77.52,BLS-06,view,2,workshop,none
+D-0292,2026-11-23 07:30,Jigani,12.785,77.64,SHA-10,request,3,workshop,unfulfilled
+D-0293,2026-11-23 07:34,Peenya,13.03,77.52,FNB-14,order,7,fleet,confirmed
+D-0294,2026-11-23 08:59,Nelamangala,13.098,77.394,BLS-06,order,7,fleet,confirmed
+D-0295,2026-11-23 09:07,JC Road,12.962,77.583,CRB-08,order,7,workshop,confirmed
+D-0296,2026-11-23 09:08,Nelamangala,13.098,77.394,SHA-10,order,1,workshop,unfulfilled
+D-0297,2026-11-23 09:19,Devanahalli,13.247,77.712,BLS-06,request,2,workshop,unfulfilled
+D-0298,2026-11-23 09:45,Whitefield,12.97,77.75,BLS-06,order,1,workshop,confirmed
+D-0299,2026-11-23 10:06,Peenya,13.03,77.52,CRB-08,order,6,workshop,confirmed
+D-0300,2026-11-23 10:29,Jigani,12.785,77.64,BLS-06,request,5,workshop,unverified
+D-0301,2026-11-23 10:48,Whitefield,12.97,77.75,RLV-03,order,20,retailer,confirmed
+D-0302,2026-11-23 11:12,Hoskote,13.07,77.798,BRC-02,order,4,workshop,confirmed
+D-0303,2026-11-23 11:26,Whitefield,12.97,77.75,CLB-09,order,1,workshop,confirmed
+D-0304,2026-11-23 11:44,Nelamangala,13.098,77.394,OLF-16,order,7,workshop,confirmed
+D-0305,2026-11-23 11:53,Hoskote,13.07,77.798,WHS-13,order,12,retailer,unfulfilled
+D-0306,2026-11-23 12:16,Nelamangala,13.098,77.394,CRB-08,request,3,workshop,unfulfilled
+D-0307,2026-11-23 12:33,Yeshwanthpur,13.023,77.55,TRE-11,order,2,workshop,confirmed
+D-0308,2026-11-23 12:46,Yeshwanthpur,13.023,77.55,FNB-14,order,13,retailer,unfulfilled
+D-0309,2026-11-23 12:47,Electronic City,12.845,77.66,WHS-13,order,18,retailer,confirmed
+D-0310,2026-11-23 12:49,Jigani,12.785,77.64,FLF-15,request,15,retailer,unfulfilled
+D-0311,2026-11-23 14:09,JC Road,12.962,77.583,RLV-03,request,12,retailer,unfulfilled
+D-0312,2026-11-23 14:10,Bommasandra,12.817,77.69,TRB-12,order,5,workshop,unfulfilled
+D-0313,2026-11-23 14:17,Nelamangala,13.098,77.394,BLS-06,order,3,workshop,confirmed
+D-0314,2026-11-23 14:19,JC Road,12.962,77.583,BRC-02,order,7,fleet,confirmed
+D-0315,2026-11-23 14:20,Bommasandra,12.817,77.69,WHS-13,order,3,fleet,unfulfilled
+D-0316,2026-11-23 14:47,Hoskote,13.07,77.798,OLF-16,order,24,retailer,unfulfilled
+D-0317,2026-11-23 14:55,Peenya,13.03,77.52,SLA-05,order,3,workshop,confirmed
+D-0318,2026-11-23 15:25,Whitefield,12.97,77.75,SLA-05,order,7,fleet,confirmed
+D-0319,2026-11-23 15:52,Bommasandra,12.817,77.69,TRE-11,order,6,workshop,confirmed
+D-0320,2026-11-23 16:21,Whitefield,12.97,77.75,RLV-03,order,4,workshop,confirmed
+D-0321,2026-11-23 16:24,Peenya,13.03,77.52,OLF-16,order,15,retailer,confirmed
+D-0322,2026-11-23 16:40,Bommasandra,12.817,77.69,WHS-13,order,9,fleet,confirmed
+D-0323,2026-11-23 16:57,JC Road,12.962,77.583,FLF-15,order,19,retailer,confirmed
+D-0324,2026-11-23 17:21,Peenya,13.03,77.52,ADC-01,order,7,workshop,confirmed
+D-0325,2026-11-23 17:42,JC Road,12.962,77.583,FLF-15,order,7,retailer,confirmed
+D-0326,2026-11-23 18:09,Peenya,13.03,77.52,WSS-04,order,10,fleet,confirmed
+D-0327,2026-11-23 18:17,Nelamangala,13.098,77.394,FNB-14,order,20,retailer,unfulfilled
+D-0328,2026-11-23 18:53,Nelamangala,13.098,77.394,ADC-01,order,14,fleet,confirmed
+D-0329,2026-11-23 18:59,Devanahalli,13.247,77.712,CLB-09,order,1,fleet,unfulfilled
+D-0330,2026-11-23 19:00,Peenya,13.03,77.52,RLV-03,order,12,fleet,unfulfilled
+D-0331,2026-11-23 19:20,Peenya,13.03,77.52,BRC-02,order,4,fleet,unfulfilled
+D-0332,2026-11-23 19:31,Bommasandra,12.817,77.69,FLF-15,order,6,retailer,confirmed
+D-0333,2026-11-23 19:34,Peenya,13.03,77.52,CRB-08,order,12,fleet,confirmed
+D-0334,2026-11-23 19:48,Whitefield,12.97,77.75,CRB-08,order,3,fleet,confirmed
+D-0335,2026-11-23 20:08,Devanahalli,13.247,77.712,BLS-06,order,4,fleet,confirmed
+D-0336,2026-11-23 20:11,Hoskote,13.07,77.798,OLF-16,order,7,workshop,confirmed
+D-0337,2026-11-23 20:48,Jigani,12.785,77.64,WSS-04,order,9,fleet,confirmed
+D-0338,2026-11-23 20:59,Whitefield,12.97,77.75,FNB-14,order,16,retailer,confirmed
+D-0339,2026-11-23 21:54,Nelamangala,13.098,77.394,ADC-01,order,2,fleet,confirmed
+D-0340,2026-11-23 22:43,Devanahalli,13.247,77.712,CLD-07,request,3,fleet,unfulfilled
+D-0341,2026-11-24 00:28,Peenya,13.03,77.52,WHS-13,search,1,fleet,none
+D-0342,2026-11-24 03:16,Hoskote,13.07,77.798,OLF-16,order,10,fleet,unfulfilled
+D-0343,2026-11-24 03:49,Hoskote,13.07,77.798,CLB-09,request,4,fleet,unfulfilled
+D-0344,2026-11-24 05:25,Yeshwanthpur,13.023,77.55,ADC-01,order,8,fleet,confirmed
+D-0345,2026-11-24 05:57,Nelamangala,13.098,77.394,CLB-09,order,3,fleet,unfulfilled
+D-0346,2026-11-24 06:21,Peenya,13.03,77.52,SLA-05,order,4,fleet,unfulfilled
+D-0347,2026-11-24 06:26,Hoskote,13.07,77.798,ADC-01,order,5,fleet,confirmed
+D-0348,2026-11-24 07:14,Bommasandra,12.817,77.69,CRB-08,order,5,fleet,confirmed
+D-0349,2026-11-24 07:18,Jigani,12.785,77.64,CLB-09,order,1,fleet,confirmed
+D-0350,2026-11-24 07:34,Hoskote,13.07,77.798,RLV-03,order,5,fleet,confirmed
+D-0351,2026-11-24 08:57,Bommasandra,12.817,77.69,BLS-06,order,2,workshop,confirmed
+D-0352,2026-11-24 08:59,Jigani,12.785,77.64,RLV-03,order,1,workshop,confirmed
+D-0353,2026-11-24 09:06,Bommasandra,12.817,77.69,BLS-06,request,20,retailer,unfulfilled
+D-0354,2026-11-24 09:09,Peenya,13.03,77.52,OLF-16,request,12,fleet,unfulfilled
+D-0355,2026-11-24 10:38,Bommasandra,12.817,77.69,BRC-02,order,1,workshop,unfulfilled
+D-0356,2026-11-24 10:46,Bommasandra,12.817,77.69,BRC-02,request,1,workshop,unfulfilled
+D-0357,2026-11-24 10:52,Peenya,13.03,77.52,WHS-13,request,16,retailer,unfulfilled
+D-0358,2026-11-24 10:56,Hoskote,13.07,77.798,BLS-06,order,9,fleet,confirmed
+D-0359,2026-11-24 10:59,Nelamangala,13.098,77.394,SLA-05,request,6,workshop,unfulfilled
+D-0360,2026-11-24 11:06,Nelamangala,13.098,77.394,ADC-01,order,2,workshop,confirmed
+D-0361,2026-11-24 11:14,Nelamangala,13.098,77.394,WHS-13,search,4,fleet,none
+D-0362,2026-11-24 11:33,Hoskote,13.07,77.798,ADC-01,request,5,workshop,unfulfilled
+D-0363,2026-11-24 11:37,Hoskote,13.07,77.798,CLD-07,order,2,workshop,unfulfilled
+D-0364,2026-11-24 11:40,Peenya,13.03,77.52,FLF-15,order,18,retailer,unfulfilled
+D-0365,2026-11-24 11:52,Peenya,13.03,77.52,SHA-10,request,3,fleet,unfulfilled
+D-0366,2026-11-24 12:00,JC Road,12.962,77.583,RLV-03,order,11,retailer,confirmed
+D-0367,2026-11-24 12:11,Bommasandra,12.817,77.69,WSS-04,order,18,retailer,confirmed
+D-0368,2026-11-24 13:41,Whitefield,12.97,77.75,SLA-05,order,2,workshop,confirmed
+D-0369,2026-11-24 13:56,Bommasandra,12.817,77.69,WHS-13,search,1,retailer,none
+D-0370,2026-11-24 14:07,Bommasandra,12.817,77.69,ADC-01,request,1,workshop,unfulfilled
+D-0371,2026-11-24 14:18,Peenya,13.03,77.52,TRB-12,request,20,retailer,unfulfilled
+D-0372,2026-11-24 15:01,Nelamangala,13.098,77.394,ADC-01,order,12,fleet,unfulfilled
+D-0373,2026-11-24 15:18,Bommasandra,12.817,77.69,CLD-07,request,2,workshop,unfulfilled
+D-0374,2026-11-24 15:24,Hoskote,13.07,77.798,SLA-05,order,8,fleet,confirmed
+D-0375,2026-11-24 15:30,Nelamangala,13.098,77.394,CLD-07,order,2,workshop,confirmed
+D-0376,2026-11-24 15:36,JC Road,12.962,77.583,TRB-12,order,4,workshop,confirmed
+D-0377,2026-11-24 15:46,Bommasandra,12.817,77.69,SLA-05,request,6,workshop,unfulfilled
+D-0378,2026-11-24 15:54,JC Road,12.962,77.583,ADC-01,order,16,retailer,confirmed
+D-0379,2026-11-24 15:55,Hoskote,13.07,77.798,WHS-13,order,3,workshop,unfulfilled
+D-0380,2026-11-24 16:16,Bommasandra,12.817,77.69,BRC-02,order,1,workshop,confirmed
+D-0381,2026-11-24 16:31,Peenya,13.03,77.52,OLF-16,order,15,retailer,unfulfilled
+D-0382,2026-11-24 17:36,Bommasandra,12.817,77.69,ADC-01,order,16,retailer,confirmed
+D-0383,2026-11-24 17:53,Jigani,12.785,77.64,ADC-01,order,1,workshop,confirmed
+D-0384,2026-11-24 18:00,Peenya,13.03,77.52,BLS-06,order,11,fleet,confirmed
+D-0385,2026-11-24 18:16,Hoskote,13.07,77.798,FNB-14,view,2,workshop,none
+D-0386,2026-11-24 18:25,Nelamangala,13.098,77.394,CRB-08,view,2,fleet,none
+D-0387,2026-11-24 18:57,Peenya,13.03,77.52,BLS-06,order,10,fleet,confirmed
+D-0388,2026-11-24 19:12,Devanahalli,13.247,77.712,SLA-05,request,9,fleet,unfulfilled
+D-0389,2026-11-24 19:20,Hoskote,13.07,77.798,TRE-11,order,11,fleet,confirmed
+D-0390,2026-11-24 20:46,Peenya,13.03,77.52,RLV-03,order,13,fleet,confirmed
+D-0391,2026-11-24 21:27,Nelamangala,13.098,77.394,RLV-03,request,5,fleet,unfulfilled
+D-0392,2026-11-24 21:30,Hoskote,13.07,77.798,FNB-14,order,13,fleet,unfulfilled
+D-0393,2026-11-24 23:11,Nelamangala,13.098,77.394,TRB-12,request,12,fleet,unfulfilled
+D-0394,2026-11-25 03:01,Hoskote,13.07,77.798,CLD-07,search,1,fleet,none
+D-0395,2026-11-25 03:48,Whitefield,12.97,77.75,CRB-08,order,10,fleet,confirmed
+D-0396,2026-11-25 04:50,Hoskote,13.07,77.798,BLS-06,order,14,fleet,confirmed
+D-0397,2026-11-25 05:00,Peenya,13.03,77.52,WHS-13,order,4,fleet,confirmed
+D-0398,2026-11-25 05:06,Yeshwanthpur,13.023,77.55,SHA-10,order,4,fleet,confirmed
+D-0399,2026-11-25 05:12,Peenya,13.03,77.52,CRB-08,order,9,fleet,unfulfilled
+D-0400,2026-11-25 05:17,Bommasandra,12.817,77.69,TRB-12,order,14,fleet,confirmed
+D-0401,2026-11-25 05:21,Peenya,13.03,77.52,BLS-06,order,3,fleet,confirmed
+D-0402,2026-11-25 05:54,Peenya,13.03,77.52,BLS-06,order,8,fleet,confirmed
+D-0403,2026-11-25 07:05,Devanahalli,13.247,77.712,SHA-10,order,8,fleet,confirmed
+D-0404,2026-11-25 07:20,Devanahalli,13.247,77.712,TRE-11,request,7,fleet,unfulfilled
+D-0405,2026-11-25 07:57,Peenya,13.03,77.52,WSS-04,order,6,fleet,confirmed
+D-0406,2026-11-25 08:00,Whitefield,12.97,77.75,CRB-08,order,4,workshop,unfulfilled
+D-0407,2026-11-25 08:01,Devanahalli,13.247,77.712,SLA-05,request,11,fleet,unfulfilled
+D-0408,2026-11-25 08:37,JC Road,12.962,77.583,TRB-12,order,7,workshop,confirmed
+D-0409,2026-11-25 09:06,Bommasandra,12.817,77.69,SLA-05,order,1,workshop,unfulfilled
+D-0410,2026-11-25 09:08,Bommasandra,12.817,77.69,BRC-02,order,2,workshop,confirmed
+D-0411,2026-11-25 09:14,Hoskote,13.07,77.798,TRB-12,request,7,fleet,unfulfilled
+D-0412,2026-11-25 09:24,Peenya,13.03,77.52,BLS-06,request,7,workshop,unfulfilled
+D-0413,2026-11-25 09:43,JC Road,12.962,77.583,BLS-06,order,7,retailer,confirmed
+D-0414,2026-11-25 09:52,Hoskote,13.07,77.798,ADC-01,cart,2,workshop,none
+D-0415,2026-11-25 10:10,JC Road,12.962,77.583,WHS-13,request,19,retailer,unfulfilled
+D-0416,2026-11-25 10:14,JC Road,12.962,77.583,BLS-06,order,4,workshop,confirmed
+D-0417,2026-11-25 10:26,Bommasandra,12.817,77.69,TRB-12,request,23,retailer,unfulfilled
+D-0418,2026-11-25 10:27,Hoskote,13.07,77.798,BLS-06,order,2,workshop,confirmed
+D-0419,2026-11-25 11:01,JC Road,12.962,77.583,BLS-06,search,3,retailer,none
+D-0420,2026-11-25 12:09,JC Road,12.962,77.583,WSS-04,order,5,fleet,confirmed
+D-0421,2026-11-25 12:35,Devanahalli,13.247,77.712,SHA-10,order,1,workshop,unfulfilled
+D-0422,2026-11-25 12:44,Hoskote,13.07,77.798,ADC-01,order,9,retailer,unfulfilled
+D-0423,2026-11-25 13:53,Yeshwanthpur,13.023,77.55,BLS-06,order,3,fleet,confirmed
+D-0424,2026-11-25 14:18,Whitefield,12.97,77.75,FNB-14,order,14,fleet,confirmed
+D-0425,2026-11-25 14:21,Peenya,13.03,77.52,SLA-05,order,21,retailer,unfulfilled
+D-0426,2026-11-25 14:22,Bommasandra,12.817,77.69,BLS-06,order,20,retailer,unfulfilled
+D-0427,2026-11-25 14:27,JC Road,12.962,77.583,FNB-14,order,12,retailer,confirmed
+D-0428,2026-11-25 14:38,Yeshwanthpur,13.023,77.55,BRC-02,order,9,retailer,confirmed
+D-0429,2026-11-25 14:44,Jigani,12.785,77.64,FLF-15,order,6,retailer,confirmed
+D-0430,2026-11-25 14:57,Devanahalli,13.247,77.712,BLS-06,order,3,workshop,confirmed
+D-0431,2026-11-25 15:33,Jigani,12.785,77.64,TRE-11,request,3,workshop,unfulfilled
+D-0432,2026-11-25 15:41,JC Road,12.962,77.583,BLS-06,order,21,retailer,confirmed
+D-0433,2026-11-25 16:10,JC Road,12.962,77.583,BLS-06,view,2,retailer,none
+D-0434,2026-11-25 16:12,Bommasandra,12.817,77.69,ADC-01,order,7,fleet,confirmed
+D-0435,2026-11-25 17:01,Peenya,13.03,77.52,CLD-07,order,2,fleet,unfulfilled
+D-0436,2026-11-25 17:56,Hoskote,13.07,77.798,BLS-06,order,9,fleet,confirmed
+D-0437,2026-11-25 17:57,Hoskote,13.07,77.798,FLF-15,order,12,fleet,confirmed
+D-0438,2026-11-25 18:45,Bommasandra,12.817,77.69,BRC-02,order,7,fleet,confirmed
+D-0439,2026-11-25 18:52,Hoskote,13.07,77.798,CLB-09,order,2,fleet,confirmed
+D-0440,2026-11-25 19:02,Peenya,13.03,77.52,TRB-12,order,7,fleet,confirmed
+D-0441,2026-11-25 19:44,Bommasandra,12.817,77.69,FLF-15,search,3,fleet,none
+D-0442,2026-11-25 19:47,Peenya,13.03,77.52,FNB-14,order,12,fleet,confirmed
+D-0443,2026-11-25 20:05,JC Road,12.962,77.583,CRB-08,cart,1,workshop,none
+D-0444,2026-11-25 20:07,Electronic City,12.845,77.66,BLS-06,request,6,fleet,unfulfilled
+D-0445,2026-11-25 20:28,Hoskote,13.07,77.798,BLS-06,view,3,fleet,none
+D-0446,2026-11-25 21:22,Devanahalli,13.247,77.712,RLV-03,order,14,fleet,confirmed
+D-0447,2026-11-25 23:04,Peenya,13.03,77.52,BLS-06,order,7,fleet,confirmed
+D-0448,2026-11-26 01:09,Peenya,13.03,77.52,ADC-01,order,11,fleet,confirmed
+D-0449,2026-11-26 04:24,Hoskote,13.07,77.798,WHS-13,request,1,fleet,unverified
+D-0450,2026-11-26 04:59,Peenya,13.03,77.52,OLF-16,request,3,fleet,unfulfilled
+D-0451,2026-11-26 05:18,Peenya,13.03,77.52,ADC-01,order,12,fleet,confirmed
+D-0452,2026-11-26 06:09,Hoskote,13.07,77.798,SLA-05,order,7,workshop,confirmed
+D-0453,2026-11-26 06:29,Peenya,13.03,77.52,BLS-06,order,4,fleet,confirmed
+D-0454,2026-11-26 06:31,Jigani,12.785,77.64,WHS-13,view,3,fleet,none
+D-0455,2026-11-26 08:30,Nelamangala,13.098,77.394,SLA-05,order,3,fleet,confirmed
+D-0456,2026-11-26 08:33,Whitefield,12.97,77.75,BRC-02,search,2,workshop,none
+D-0457,2026-11-26 08:39,JC Road,12.962,77.583,ADC-01,order,7,workshop,confirmed
+D-0458,2026-11-26 09:05,Bommasandra,12.817,77.69,BLS-06,order,6,workshop,confirmed
+D-0459,2026-11-26 09:15,Peenya,13.03,77.52,CRB-08,view,4,fleet,none
+D-0460,2026-11-26 09:25,Nelamangala,13.098,77.394,WSS-04,order,5,workshop,confirmed
+D-0461,2026-11-26 09:57,Whitefield,12.97,77.75,WHS-13,order,5,fleet,confirmed
+D-0462,2026-11-26 10:12,Yeshwanthpur,13.023,77.55,BRC-02,order,6,fleet,confirmed
+D-0463,2026-11-26 10:16,Peenya,13.03,77.52,CRB-08,order,6,fleet,unfulfilled
+D-0464,2026-11-26 10:26,JC Road,12.962,77.583,BLS-06,order,24,retailer,confirmed
+D-0465,2026-11-26 10:53,Nelamangala,13.098,77.394,FNB-14,request,4,workshop,unfulfilled
+D-0466,2026-11-26 11:15,Peenya,13.03,77.52,CRB-08,order,2,workshop,confirmed
+D-0467,2026-11-26 11:31,Bommasandra,12.817,77.69,CRB-08,request,2,workshop,unfulfilled
+D-0468,2026-11-26 12:35,Hoskote,13.07,77.798,BLS-06,order,4,workshop,confirmed
+D-0469,2026-11-26 12:38,Nelamangala,13.098,77.394,WHS-13,search,3,fleet,none
+D-0470,2026-11-26 12:59,Bommasandra,12.817,77.69,RLV-03,order,5,workshop,unfulfilled
+D-0471,2026-11-26 13:01,Bommasandra,12.817,77.69,ADC-01,order,4,workshop,confirmed
+D-0472,2026-11-26 13:10,Bommasandra,12.817,77.69,CRB-08,order,7,workshop,unfulfilled
+D-0473,2026-11-26 13:54,Hoskote,13.07,77.798,BLS-06,order,6,fleet,confirmed
+D-0474,2026-11-26 14:09,Peenya,13.03,77.52,FNB-14,order,7,fleet,unfulfilled
+D-0475,2026-11-26 14:52,Peenya,13.03,77.52,BLS-06,order,7,fleet,confirmed
+D-0476,2026-11-26 15:21,Devanahalli,13.247,77.712,CRB-08,request,6,workshop,unfulfilled
+D-0477,2026-11-26 15:22,Jigani,12.785,77.64,OLF-16,request,19,retailer,unfulfilled
+D-0478,2026-11-26 15:52,Nelamangala,13.098,77.394,ADC-01,order,13,fleet,unfulfilled
+D-0479,2026-11-26 16:01,JC Road,12.962,77.583,TRE-11,order,4,workshop,unfulfilled
+D-0480,2026-11-26 16:14,Peenya,13.03,77.52,FLF-15,order,16,retailer,confirmed
+D-0481,2026-11-26 16:22,Hoskote,13.07,77.798,ADC-01,order,9,retailer,confirmed
+D-0482,2026-11-26 16:28,Whitefield,12.97,77.75,CLD-07,request,2,workshop,unfulfilled
+D-0483,2026-11-26 16:29,Whitefield,12.97,77.75,ADC-01,order,3,workshop,unfulfilled
+D-0484,2026-11-26 16:59,Nelamangala,13.098,77.394,BLS-06,request,10,fleet,unfulfilled
+D-0485,2026-11-26 17:00,Peenya,13.03,77.52,BRC-02,request,5,fleet,unfulfilled
+D-0486,2026-11-26 17:03,Hoskote,13.07,77.798,TRB-12,order,5,fleet,confirmed
+D-0487,2026-11-26 17:18,JC Road,12.962,77.583,WHS-13,order,11,retailer,confirmed
+D-0488,2026-11-26 17:25,Yeshwanthpur,13.023,77.55,TRB-12,order,12,fleet,confirmed
+D-0489,2026-11-26 17:40,JC Road,12.962,77.583,SLA-05,order,18,retailer,confirmed
+D-0490,2026-11-26 18:10,Bommasandra,12.817,77.69,CRB-08,request,5,workshop,unfulfilled
+D-0491,2026-11-26 18:26,Whitefield,12.97,77.75,BLS-06,request,1,workshop,unfulfilled
+D-0492,2026-11-26 18:45,Devanahalli,13.247,77.712,FNB-14,request,4,fleet,unfulfilled
+D-0493,2026-11-26 18:46,Whitefield,12.97,77.75,ADC-01,order,8,fleet,unfulfilled
+D-0494,2026-11-26 19:24,Peenya,13.03,77.52,FLF-15,order,3,fleet,confirmed
+D-0495,2026-11-26 19:25,Bommasandra,12.817,77.69,BLS-06,order,4,fleet,unfulfilled
+D-0496,2026-11-26 19:30,Peenya,13.03,77.52,WHS-13,order,9,fleet,confirmed
+D-0497,2026-11-26 19:45,Nelamangala,13.098,77.394,ADC-01,order,3,fleet,unfulfilled
+D-0498,2026-11-26 22:37,Bommasandra,12.817,77.69,TRB-12,order,11,fleet,confirmed
+D-0499,2026-11-27 01:21,Peenya,13.03,77.52,OLF-16,order,9,fleet,confirmed
+D-0500,2026-11-27 03:25,Devanahalli,13.247,77.712,ADC-01,order,12,fleet,confirmed
+D-0501,2026-11-27 05:23,Hoskote,13.07,77.798,WHS-13,order,10,fleet,unfulfilled
+D-0502,2026-11-27 05:36,Yeshwanthpur,13.023,77.55,ADC-01,order,5,fleet,confirmed
+D-0503,2026-11-27 06:03,Yeshwanthpur,13.023,77.55,BLS-06,order,14,fleet,confirmed
+D-0504,2026-11-27 06:30,Bommasandra,12.817,77.69,BRC-02,order,2,workshop,unfulfilled
+D-0505,2026-11-27 06:43,Yeshwanthpur,13.023,77.55,CLB-09,request,2,fleet,unfulfilled
+D-0506,2026-11-27 06:53,Devanahalli,13.247,77.712,TRB-12,request,6,fleet,unfulfilled
+D-0507,2026-11-27 06:55,Electronic City,12.845,77.66,ADC-01,order,4,fleet,confirmed
+D-0508,2026-11-27 07:02,Whitefield,12.97,77.75,FLF-15,cart,2,workshop,none
+D-0509,2026-11-27 07:12,Peenya,13.03,77.52,BLS-06,order,4,fleet,unfulfilled
+D-0510,2026-11-27 07:32,Devanahalli,13.247,77.712,BLS-06,order,3,fleet,unfulfilled
+D-0511,2026-11-27 07:45,Electronic City,12.845,77.66,TRE-11,request,14,fleet,unfulfilled
+D-0512,2026-11-27 08:07,Peenya,13.03,77.52,CLB-09,order,1,workshop,confirmed
+D-0513,2026-11-27 08:50,Peenya,13.03,77.52,ADC-01,order,7,fleet,confirmed
+D-0514,2026-11-27 09:16,Whitefield,12.97,77.75,BLS-06,view,4,retailer,none
+D-0515,2026-11-27 09:20,Yeshwanthpur,13.023,77.55,BLS-06,search,1,workshop,none
+D-0516,2026-11-27 09:31,Peenya,13.03,77.52,SLA-05,request,2,workshop,unfulfilled
+D-0517,2026-11-27 09:35,Nelamangala,13.098,77.394,ADC-01,request,7,fleet,unfulfilled
+D-0518,2026-11-27 09:41,Peenya,13.03,77.52,CLB-09,request,1,workshop,unfulfilled
+D-0519,2026-11-27 09:42,Hoskote,13.07,77.798,FNB-14,request,20,retailer,unfulfilled
+D-0520,2026-11-27 09:45,Yeshwanthpur,13.023,77.55,OLF-16,order,10,retailer,confirmed
+D-0521,2026-11-27 09:50,Bommasandra,12.817,77.69,CLD-07,request,3,workshop,unfulfilled
+D-0522,2026-11-27 10:05,Electronic City,12.845,77.66,OLF-16,request,19,retailer,unfulfilled
+D-0523,2026-11-27 10:16,Bommasandra,12.817,77.69,SHA-10,order,3,workshop,confirmed
+D-0524,2026-11-27 10:22,Bommasandra,12.817,77.69,TRE-11,order,5,workshop,confirmed
+D-0525,2026-11-27 10:36,Peenya,13.03,77.52,CRB-08,order,5,workshop,confirmed
+D-0526,2026-11-27 11:41,Nelamangala,13.098,77.394,TRE-11,order,6,fleet,unfulfilled
+D-0527,2026-11-27 11:43,Jigani,12.785,77.64,CRB-08,order,6,workshop,unfulfilled
+D-0528,2026-11-27 11:45,Whitefield,12.97,77.75,TRB-12,request,2,workshop,unfulfilled
+D-0529,2026-11-27 12:07,JC Road,12.962,77.583,FLF-15,cart,1,retailer,none
+D-0530,2026-11-27 12:10,JC Road,12.962,77.583,BRC-02,order,12,retailer,confirmed
+D-0531,2026-11-27 12:29,Peenya,13.03,77.52,CRB-08,order,1,workshop,confirmed
+D-0532,2026-11-27 12:54,Jigani,12.785,77.64,BLS-06,request,1,workshop,unfulfilled
+D-0533,2026-11-27 13:30,Yeshwanthpur,13.023,77.55,ADC-01,order,5,fleet,confirmed
+D-0534,2026-11-27 13:34,Peenya,13.03,77.52,WHS-13,request,6,retailer,unfulfilled
+D-0535,2026-11-27 13:40,Bommasandra,12.817,77.69,TRB-12,order,2,workshop,confirmed
+D-0536,2026-11-27 14:35,JC Road,12.962,77.583,WHS-13,order,7,retailer,confirmed
+D-0537,2026-11-27 15:35,Yeshwanthpur,13.023,77.55,WSS-04,request,5,workshop,unfulfilled
+D-0538,2026-11-27 15:39,JC Road,12.962,77.583,TRB-12,order,10,retailer,confirmed
+D-0539,2026-11-27 15:44,Yeshwanthpur,13.023,77.55,FLF-15,search,1,retailer,none
+D-0540,2026-11-27 16:25,Devanahalli,13.247,77.712,SLA-05,order,2,workshop,confirmed
+D-0541,2026-11-27 16:48,Nelamangala,13.098,77.394,BLS-06,order,8,fleet,confirmed
+D-0542,2026-11-27 17:03,Bommasandra,12.817,77.69,ADC-01,order,10,fleet,unfulfilled
+D-0543,2026-11-27 17:53,Bommasandra,12.817,77.69,TRB-12,order,6,fleet,confirmed
+D-0544,2026-11-27 18:03,Nelamangala,13.098,77.394,BRC-02,request,5,fleet,unfulfilled
+D-0545,2026-11-27 18:05,Peenya,13.03,77.52,BLS-06,request,6,workshop,unfulfilled
+D-0546,2026-11-27 18:08,Electronic City,12.845,77.66,ADC-01,request,10,retailer,unfulfilled
+D-0547,2026-11-27 18:42,JC Road,12.962,77.583,BRC-02,request,5,fleet,unfulfilled
+D-0548,2026-11-27 18:45,Hoskote,13.07,77.798,BRC-02,order,2,fleet,confirmed
+D-0549,2026-11-27 18:57,Hoskote,13.07,77.798,BLS-06,order,6,fleet,unfulfilled
+D-0550,2026-11-27 20:41,Electronic City,12.845,77.66,WHS-13,order,14,fleet,confirmed
+D-0551,2026-11-27 22:33,Peenya,13.03,77.52,RLV-03,request,14,fleet,unfulfilled
+D-0552,2026-11-28 00:36,Hoskote,13.07,77.798,RLV-03,request,9,fleet,unfulfilled
+D-0553,2026-11-28 03:01,Bommasandra,12.817,77.69,CLB-09,order,3,fleet,unfulfilled
+D-0554,2026-11-28 04:25,Hoskote,13.07,77.798,RLV-03,order,12,fleet,confirmed
+D-0555,2026-11-28 04:28,Bommasandra,12.817,77.69,BLS-06,order,8,fleet,confirmed
+D-0556,2026-11-28 04:51,Peenya,13.03,77.52,ADC-01,order,14,fleet,confirmed
+D-0557,2026-11-28 05:01,Peenya,13.03,77.52,SHA-10,request,4,fleet,unfulfilled
+D-0558,2026-11-28 05:55,Hoskote,13.07,77.798,SLA-05,order,5,fleet,confirmed
+D-0559,2026-11-28 06:27,Peenya,13.03,77.52,SLA-05,order,7,fleet,confirmed
+D-0560,2026-11-28 06:43,Peenya,13.03,77.52,ADC-01,order,6,fleet,confirmed
+D-0561,2026-11-28 07:49,Nelamangala,13.098,77.394,TRE-11,order,11,fleet,confirmed
+D-0562,2026-11-28 08:08,Peenya,13.03,77.52,BLS-06,order,6,fleet,confirmed
+D-0563,2026-11-28 08:28,JC Road,12.962,77.583,FNB-14,order,12,retailer,confirmed
+D-0564,2026-11-28 09:10,Nelamangala,13.098,77.394,CLD-07,order,6,fleet,unfulfilled
+D-0565,2026-11-28 09:28,Jigani,12.785,77.64,BLS-06,request,9,fleet,unfulfilled
+D-0566,2026-11-28 10:01,Hoskote,13.07,77.798,CLD-07,order,1,workshop,confirmed
+D-0567,2026-11-28 10:06,Peenya,13.03,77.52,TRB-12,view,4,workshop,none
+D-0568,2026-11-28 10:07,Bommasandra,12.817,77.69,BRC-02,order,3,workshop,confirmed
+D-0569,2026-11-28 10:46,Whitefield,12.97,77.75,FNB-14,order,16,retailer,unfulfilled
+D-0570,2026-11-28 11:14,Bommasandra,12.817,77.69,CRB-08,order,22,retailer,confirmed
+D-0571,2026-11-28 11:26,JC Road,12.962,77.583,BLS-06,order,3,workshop,confirmed
+D-0572,2026-11-28 11:30,Whitefield,12.97,77.75,RLV-03,order,14,fleet,unfulfilled
+D-0573,2026-11-28 12:37,JC Road,12.962,77.583,TRE-11,order,12,retailer,unfulfilled
+D-0574,2026-11-28 12:38,Electronic City,12.845,77.66,CRB-08,order,6,workshop,confirmed
+D-0575,2026-11-28 13:20,Yeshwanthpur,13.023,77.55,WSS-04,request,13,fleet,unfulfilled
+D-0576,2026-11-28 14:21,Electronic City,12.845,77.66,TRB-12,order,6,retailer,confirmed
+D-0577,2026-11-28 15:41,Electronic City,12.845,77.66,SHA-10,request,3,workshop,unfulfilled
+D-0578,2026-11-28 15:42,Jigani,12.785,77.64,ADC-01,request,6,workshop,unfulfilled
+D-0579,2026-11-28 16:03,Hoskote,13.07,77.798,BLS-06,request,11,fleet,unfulfilled
+D-0580,2026-11-28 16:18,Bommasandra,12.817,77.69,BLS-06,request,2,workshop,unfulfilled
+D-0581,2026-11-28 16:22,Hoskote,13.07,77.798,BLS-06,order,16,retailer,confirmed
+D-0582,2026-11-28 16:51,Hoskote,13.07,77.798,RLV-03,order,3,workshop,confirmed
+D-0583,2026-11-28 16:56,JC Road,12.962,77.583,FLF-15,order,10,retailer,confirmed
+D-0584,2026-11-28 17:32,Electronic City,12.845,77.66,TRE-11,order,5,workshop,confirmed
+D-0585,2026-11-28 17:34,Peenya,13.03,77.52,ADC-01,order,6,fleet,confirmed
+D-0586,2026-11-28 18:09,Hoskote,13.07,77.798,SHA-10,request,3,fleet,unfulfilled
+D-0587,2026-11-28 18:25,Peenya,13.03,77.52,SLA-05,order,4,fleet,confirmed
+D-0588,2026-11-28 19:06,Bommasandra,12.817,77.69,ADC-01,order,10,fleet,unfulfilled
+D-0589,2026-11-28 19:53,Bommasandra,12.817,77.69,ADC-01,order,13,fleet,confirmed
+D-0590,2026-11-28 19:56,Peenya,13.03,77.52,OLF-16,order,8,fleet,unfulfilled
+D-0591,2026-11-28 20:14,Devanahalli,13.247,77.712,BLS-06,request,8,fleet,unfulfilled
+D-0592,2026-11-28 20:49,Whitefield,12.97,77.75,SHA-10,order,3,fleet,unfulfilled
+D-0593,2026-11-28 21:07,Peenya,13.03,77.52,WHS-13,request,7,fleet,unfulfilled
+D-0594,2026-11-29 05:20,Nelamangala,13.098,77.394,BLS-06,cart,2,fleet,none
+D-0595,2026-11-29 05:24,Peenya,13.03,77.52,SLA-05,order,9,fleet,confirmed
+D-0596,2026-11-29 06:02,Bommasandra,12.817,77.69,TRB-12,order,9,fleet,confirmed
+D-0597,2026-11-29 06:04,Bommasandra,12.817,77.69,RLV-03,request,14,fleet,unfulfilled
+D-0598,2026-11-29 07:54,Hoskote,13.07,77.798,CLB-09,order,2,fleet,confirmed
+D-0599,2026-11-29 15:27,Peenya,13.03,77.52,TRE-11,cart,1,workshop,none
+D-0600,2026-11-29 16:33,Devanahalli,13.247,77.712,CLB-09,order,2,fleet,unfulfilled
+D-0601,2026-11-29 18:47,Peenya,13.03,77.52,BRC-02,request,4,fleet,unfulfilled
+D-0602,2026-11-29 21:45,Peenya,13.03,77.52,BLS-06,order,12,fleet,confirmed
+D-0603,2026-11-30 04:29,Peenya,13.03,77.52,BRC-02,order,6,fleet,confirmed
+D-0604,2026-11-30 05:17,Hoskote,13.07,77.798,ADC-01,order,11,fleet,confirmed
+D-0605,2026-11-30 05:24,Nelamangala,13.098,77.394,TRE-11,order,5,fleet,confirmed
+D-0606,2026-11-30 06:10,Yeshwanthpur,13.023,77.55,WSS-04,order,4,fleet,confirmed
+D-0607,2026-11-30 06:13,Bommasandra,12.817,77.69,BRC-02,order,7,fleet,unfulfilled
+D-0608,2026-11-30 06:21,Peenya,13.03,77.52,SLA-05,order,6,fleet,unfulfilled
+D-0609,2026-11-30 06:25,Jigani,12.785,77.64,ADC-01,request,11,fleet,unfulfilled
+D-0610,2026-11-30 06:33,Peenya,13.03,77.52,WHS-13,order,9,fleet,confirmed
+D-0611,2026-11-30 06:35,Nelamangala,13.098,77.394,ADC-01,order,6,fleet,confirmed
+D-0612,2026-11-30 06:43,Devanahalli,13.247,77.712,RLV-03,order,8,fleet,unfulfilled
+D-0613,2026-11-30 06:45,Electronic City,12.845,77.66,TRE-11,order,8,fleet,confirmed
+D-0614,2026-11-30 06:46,Jigani,12.785,77.64,WHS-13,request,7,workshop,unfulfilled
+D-0615,2026-11-30 06:58,Peenya,13.03,77.52,TRE-11,order,4,fleet,confirmed
+D-0616,2026-11-30 07:30,Electronic City,12.845,77.66,CRB-08,order,7,workshop,confirmed
+D-0617,2026-11-30 07:51,Bommasandra,12.817,77.69,OLF-16,order,11,fleet,confirmed
+D-0618,2026-11-30 08:07,Whitefield,12.97,77.75,CRB-08,request,6,workshop,unfulfilled
+D-0619,2026-11-30 08:32,JC Road,12.962,77.583,ADC-01,order,16,retailer,confirmed
+D-0620,2026-11-30 08:35,Nelamangala,13.098,77.394,ADC-01,request,3,workshop,unverified
+D-0621,2026-11-30 08:36,Peenya,13.03,77.52,SLA-05,order,4,workshop,unfulfilled
+D-0622,2026-11-30 08:49,Peenya,13.03,77.52,BLS-06,request,7,fleet,unfulfilled
+D-0623,2026-11-30 09:03,Bommasandra,12.817,77.69,TRE-11,order,1,workshop,confirmed
+D-0624,2026-11-30 09:08,Electronic City,12.845,77.66,BLS-06,order,6,workshop,confirmed
+D-0625,2026-11-30 09:21,JC Road,12.962,77.583,OLF-16,order,21,retailer,unfulfilled
+D-0626,2026-11-30 09:22,Bommasandra,12.817,77.69,BLS-06,order,4,workshop,confirmed
+D-0627,2026-11-30 10:25,JC Road,12.962,77.583,CLD-07,order,5,retailer,confirmed
+D-0628,2026-11-30 10:54,Bommasandra,12.817,77.69,WSS-04,order,7,workshop,confirmed
+D-0629,2026-11-30 10:56,JC Road,12.962,77.583,SLA-05,request,7,retailer,unfulfilled
+D-0630,2026-11-30 11:26,Nelamangala,13.098,77.394,BLS-06,request,3,workshop,unfulfilled
+D-0631,2026-11-30 12:53,Peenya,13.03,77.52,RLV-03,order,2,workshop,confirmed
+D-0632,2026-11-30 13:07,Peenya,13.03,77.52,CLD-07,order,1,workshop,confirmed
+D-0633,2026-11-30 13:18,Whitefield,12.97,77.75,OLF-16,order,24,retailer,unfulfilled
+D-0634,2026-11-30 13:22,Bommasandra,12.817,77.69,BLS-06,request,2,workshop,unfulfilled
+D-0635,2026-11-30 13:32,Yeshwanthpur,13.023,77.55,BLS-06,request,7,workshop,unfulfilled
+D-0636,2026-11-30 13:35,Yeshwanthpur,13.023,77.55,SLA-05,cart,3,workshop,none
+D-0637,2026-11-30 14:04,Electronic City,12.845,77.66,BRC-02,order,14,retailer,unfulfilled
+D-0638,2026-11-30 15:07,Nelamangala,13.098,77.394,TRB-12,order,7,workshop,confirmed
+D-0639,2026-11-30 15:08,JC Road,12.962,77.583,FNB-14,view,3,retailer,none
+D-0640,2026-11-30 15:21,Peenya,13.03,77.52,CRB-08,order,3,workshop,confirmed
+D-0641,2026-11-30 15:50,JC Road,12.962,77.583,BRC-02,order,14,retailer,confirmed
+D-0642,2026-11-30 16:33,Bommasandra,12.817,77.69,TRE-11,order,7,workshop,unfulfilled
+D-0643,2026-11-30 16:44,Bommasandra,12.817,77.69,SHA-10,search,4,fleet,none
+D-0644,2026-11-30 17:35,JC Road,12.962,77.583,ADC-01,order,10,retailer,confirmed
+D-0645,2026-11-30 17:48,Jigani,12.785,77.64,CRB-08,order,8,retailer,confirmed
+D-0646,2026-11-30 17:54,Peenya,13.03,77.52,TRE-11,order,7,retailer,confirmed
+D-0647,2026-11-30 18:02,Peenya,13.03,77.52,CRB-08,order,4,workshop,unfulfilled
+D-0648,2026-11-30 18:08,Jigani,12.785,77.64,ADC-01,request,2,workshop,unfulfilled
+D-0649,2026-11-30 18:12,Peenya,13.03,77.52,TRE-11,order,3,fleet,confirmed
+D-0650,2026-11-30 18:18,Peenya,13.03,77.52,TRB-12,order,11,fleet,confirmed
+D-0651,2026-11-30 18:52,Nelamangala,13.098,77.394,WHS-13,order,3,fleet,confirmed
+D-0652,2026-11-30 19:30,Hoskote,13.07,77.798,WHS-13,order,6,fleet,confirmed
+D-0653,2026-11-30 19:44,Bommasandra,12.817,77.69,TRE-11,view,4,workshop,none
+D-0654,2026-11-30 19:47,Bommasandra,12.817,77.69,FLF-15,request,9,fleet,unfulfilled
+D-0655,2026-11-30 20:06,JC Road,12.962,77.583,FNB-14,order,24,retailer,confirmed
+D-0656,2026-11-30 20:08,Peenya,13.03,77.52,BLS-06,order,12,fleet,confirmed
+D-0657,2026-11-30 20:27,Jigani,12.785,77.64,TRB-12,order,5,fleet,confirmed
+D-0658,2026-11-30 20:49,Nelamangala,13.098,77.394,RLV-03,order,9,fleet,confirmed
+D-0659,2026-11-30 21:19,Bommasandra,12.817,77.69,TRB-12,order,11,fleet,confirmed
+D-0660,2026-11-30 21:36,Hoskote,13.07,77.798,CLD-07,request,5,fleet,unfulfilled
+D-0661,2026-11-30 21:51,Hoskote,13.07,77.798,ADC-01,order,13,fleet,confirmed
+D-0662,2026-11-30 22:09,JC Road,12.962,77.583,ADC-01,order,5,fleet,confirmed
+D-0663,2026-12-01 03:49,Nelamangala,13.098,77.394,WSS-04,order,12,fleet,unfulfilled
+D-0664,2026-12-01 04:04,Yeshwanthpur,13.023,77.55,WSS-04,request,12,fleet,unfulfilled
+D-0665,2026-12-01 05:36,Peenya,13.03,77.52,CLB-09,order,2,fleet,confirmed
+D-0666,2026-12-01 06:05,Devanahalli,13.247,77.712,FNB-14,view,1,fleet,none
+D-0667,2026-12-01 06:19,Hoskote,13.07,77.798,BLS-06,order,13,fleet,confirmed
+D-0668,2026-12-01 06:25,Peenya,13.03,77.52,CLD-07,order,5,fleet,confirmed
+D-0669,2026-12-01 06:55,Electronic City,12.845,77.66,BLS-06,view,1,fleet,none
+D-0670,2026-12-01 06:56,Peenya,13.03,77.52,TRE-11,order,7,fleet,unfulfilled
+D-0671,2026-12-01 07:22,Nelamangala,13.098,77.394,BLS-06,order,10,fleet,confirmed
+D-0672,2026-12-01 07:33,Whitefield,12.97,77.75,BLS-06,order,14,fleet,confirmed
+D-0673,2026-12-01 07:43,Nelamangala,13.098,77.394,TRB-12,view,1,fleet,none
+D-0674,2026-12-01 08:24,JC Road,12.962,77.583,RLV-03,order,4,workshop,confirmed
+D-0675,2026-12-01 08:36,Jigani,12.785,77.64,SLA-05,request,7,workshop,unfulfilled
+D-0676,2026-12-01 09:18,Bommasandra,12.817,77.69,CRB-08,order,7,workshop,confirmed
+D-0677,2026-12-01 09:21,Bommasandra,12.817,77.69,BRC-02,order,8,fleet,confirmed
+D-0678,2026-12-01 09:24,Peenya,13.03,77.52,CRB-08,order,6,workshop,unfulfilled
+D-0679,2026-12-01 09:26,Peenya,13.03,77.52,SLA-05,order,3,workshop,confirmed
+D-0680,2026-12-01 09:32,Bommasandra,12.817,77.69,TRB-12,order,5,workshop,confirmed
+D-0681,2026-12-01 09:39,Yeshwanthpur,13.023,77.55,BRC-02,order,10,retailer,confirmed
+D-0682,2026-12-01 09:40,Peenya,13.03,77.52,SLA-05,request,5,workshop,unverified
+D-0683,2026-12-01 09:43,Yeshwanthpur,13.023,77.55,CRB-08,order,24,retailer,confirmed
+D-0684,2026-12-01 09:44,Peenya,13.03,77.52,WHS-13,order,16,retailer,confirmed
+D-0685,2026-12-01 10:12,Jigani,12.785,77.64,WSS-04,order,2,workshop,confirmed
+D-0686,2026-12-01 11:26,Peenya,13.03,77.52,FNB-14,order,8,fleet,confirmed
+D-0687,2026-12-01 12:24,JC Road,12.962,77.583,CRB-08,search,4,retailer,none
+D-0688,2026-12-01 12:33,Bommasandra,12.817,77.69,BLS-06,order,12,fleet,unfulfilled
+D-0689,2026-12-01 12:44,Yeshwanthpur,13.023,77.55,SLA-05,order,7,workshop,confirmed
+D-0690,2026-12-01 13:18,Bommasandra,12.817,77.69,CLD-07,order,1,workshop,confirmed
+D-0691,2026-12-01 13:44,JC Road,12.962,77.583,TRE-11,search,3,retailer,none
+D-0692,2026-12-01 14:26,Devanahalli,13.247,77.712,SHA-10,order,7,fleet,confirmed
+D-0693,2026-12-01 14:45,Jigani,12.785,77.64,BLS-06,order,7,retailer,confirmed
+D-0694,2026-12-01 15:11,Whitefield,12.97,77.75,FLF-15,order,11,retailer,confirmed
+D-0695,2026-12-01 16:57,Whitefield,12.97,77.75,FNB-14,order,3,workshop,confirmed
+D-0696,2026-12-01 18:31,Nelamangala,13.098,77.394,BLS-06,order,11,fleet,unfulfilled
+D-0697,2026-12-01 18:32,Hoskote,13.07,77.798,BLS-06,order,3,workshop,confirmed
+D-0698,2026-12-01 18:35,Peenya,13.03,77.52,FLF-15,request,21,retailer,unfulfilled
+D-0699,2026-12-01 19:11,Peenya,13.03,77.52,SLA-05,order,4,fleet,confirmed
+D-0700,2026-12-01 19:29,Peenya,13.03,77.52,RLV-03,order,14,fleet,confirmed
+D-0701,2026-12-01 22:31,Peenya,13.03,77.52,BRC-02,request,4,fleet,unfulfilled
+D-0702,2026-12-02 04:11,Whitefield,12.97,77.75,FNB-14,request,11,fleet,unfulfilled
+D-0703,2026-12-02 04:29,Nelamangala,13.098,77.394,CLB-09,order,1,fleet,confirmed
+D-0704,2026-12-02 04:34,Nelamangala,13.098,77.394,TRB-12,request,10,fleet,unfulfilled
+D-0705,2026-12-02 05:43,Bommasandra,12.817,77.69,BRC-02,order,6,fleet,confirmed
+D-0706,2026-12-02 05:58,Peenya,13.03,77.52,CRB-08,order,8,fleet,unfulfilled
+D-0707,2026-12-02 06:03,Whitefield,12.97,77.75,ADC-01,order,14,fleet,unfulfilled
+D-0708,2026-12-02 06:45,Jigani,12.785,77.64,OLF-16,order,11,fleet,confirmed
+D-0709,2026-12-02 06:45,Jigani,12.785,77.64,SLA-05,request,3,fleet,unfulfilled
+D-0710,2026-12-02 06:52,Nelamangala,13.098,77.394,BLS-06,order,12,fleet,unfulfilled
+D-0711,2026-12-02 07:08,Hoskote,13.07,77.798,BRC-02,request,6,fleet,unverified
+D-0712,2026-12-02 07:15,JC Road,12.962,77.583,RLV-03,request,4,workshop,unfulfilled
+D-0713,2026-12-02 07:18,Peenya,13.03,77.52,FNB-14,order,14,fleet,unfulfilled
+D-0714,2026-12-02 07:25,Peenya,13.03,77.52,BLS-06,order,5,workshop,confirmed
+D-0715,2026-12-02 08:20,Peenya,13.03,77.52,SLA-05,order,13,fleet,confirmed
+D-0716,2026-12-02 08:21,Jigani,12.785,77.64,BLS-06,request,7,workshop,unfulfilled
+D-0717,2026-12-02 08:50,Bommasandra,12.817,77.69,TRE-11,order,4,fleet,confirmed
+D-0718,2026-12-02 09:03,Bommasandra,12.817,77.69,RLV-03,request,2,workshop,unfulfilled
+D-0719,2026-12-02 09:11,Jigani,12.785,77.64,SHA-10,view,2,workshop,none
+D-0720,2026-12-02 09:14,Peenya,13.03,77.52,RLV-03,order,3,fleet,confirmed
+D-0721,2026-12-02 09:41,Devanahalli,13.247,77.712,BLS-06,request,7,fleet,unfulfilled
+D-0722,2026-12-02 09:54,Hoskote,13.07,77.798,TRE-11,request,1,workshop,unfulfilled
+D-0723,2026-12-02 09:57,Bommasandra,12.817,77.69,WHS-13,order,3,workshop,unfulfilled
+D-0724,2026-12-02 11:03,Peenya,13.03,77.52,BRC-02,request,2,workshop,unfulfilled
+D-0725,2026-12-02 11:06,JC Road,12.962,77.583,TRB-12,order,13,retailer,confirmed
+D-0726,2026-12-02 11:41,Jigani,12.785,77.64,BRC-02,search,3,workshop,none
+D-0727,2026-12-02 12:17,Hoskote,13.07,77.798,WHS-13,order,7,workshop,confirmed
+D-0728,2026-12-02 12:29,Peenya,13.03,77.52,ADC-01,order,6,workshop,confirmed
+D-0729,2026-12-02 12:29,Bommasandra,12.817,77.69,BLS-06,order,2,workshop,confirmed
+D-0730,2026-12-02 13:58,Bommasandra,12.817,77.69,TRE-11,order,2,workshop,confirmed
+D-0731,2026-12-02 14:31,Bommasandra,12.817,77.69,CLB-09,order,2,fleet,confirmed
+D-0732,2026-12-02 14:35,JC Road,12.962,77.583,WSS-04,order,22,retailer,confirmed
+D-0733,2026-12-02 15:25,Hoskote,13.07,77.798,BLS-06,order,8,retailer,confirmed
+D-0734,2026-12-02 15:32,Jigani,12.785,77.64,TRE-11,order,2,workshop,confirmed
+D-0735,2026-12-02 15:36,Bommasandra,12.817,77.69,BLS-06,order,6,workshop,unfulfilled
+D-0736,2026-12-02 16:14,Yeshwanthpur,13.023,77.55,ADC-01,request,2,workshop,unfulfilled
+D-0737,2026-12-02 17:17,Nelamangala,13.098,77.394,WHS-13,request,10,retailer,unfulfilled
+D-0738,2026-12-02 17:26,Hoskote,13.07,77.798,BLS-06,order,4,fleet,confirmed
+D-0739,2026-12-02 17:30,Peenya,13.03,77.52,CRB-08,request,7,fleet,unfulfilled
+D-0740,2026-12-02 17:45,Nelamangala,13.098,77.394,TRE-11,order,3,workshop,unfulfilled
+D-0741,2026-12-02 17:49,Electronic City,12.845,77.66,SLA-05,order,6,workshop,confirmed
+D-0742,2026-12-02 17:50,Hoskote,13.07,77.798,RLV-03,request,7,workshop,unfulfilled
+D-0743,2026-12-02 17:59,Peenya,13.03,77.52,BLS-06,order,5,workshop,confirmed
+D-0744,2026-12-02 18:56,JC Road,12.962,77.583,FNB-14,order,13,retailer,unfulfilled
+D-0745,2026-12-02 22:09,Bommasandra,12.817,77.69,RLV-03,order,12,fleet,confirmed
+D-0746,2026-12-02 23:39,Hoskote,13.07,77.798,RLV-03,request,11,fleet,unfulfilled
+D-0747,2026-12-02 23:54,Electronic City,12.845,77.66,BLS-06,order,13,fleet,confirmed
+D-0748,2026-12-03 00:00,Hoskote,13.07,77.798,SLA-05,order,13,fleet,unfulfilled
+D-0749,2026-12-03 03:02,Jigani,12.785,77.64,BLS-06,order,8,fleet,confirmed
+D-0750,2026-12-03 05:31,Hoskote,13.07,77.798,ADC-01,order,8,fleet,confirmed
+D-0751,2026-12-03 06:06,Jigani,12.785,77.64,FNB-14,order,6,fleet,unfulfilled
+D-0752,2026-12-03 06:08,Whitefield,12.97,77.75,BRC-02,order,4,fleet,confirmed
+D-0753,2026-12-03 06:23,Bommasandra,12.817,77.69,SLA-05,request,10,fleet,unfulfilled
+D-0754,2026-12-03 07:08,Peenya,13.03,77.52,BLS-06,view,2,fleet,none
+D-0755,2026-12-03 07:22,Peenya,13.03,77.52,FNB-14,search,3,retailer,none
+D-0756,2026-12-03 08:06,JC Road,12.962,77.583,BLS-06,order,5,workshop,confirmed
+D-0757,2026-12-03 09:01,Jigani,12.785,77.64,CRB-08,order,4,workshop,confirmed
+D-0758,2026-12-03 09:04,Peenya,13.03,77.52,BLS-06,order,6,fleet,confirmed
+D-0759,2026-12-03 09:40,Electronic City,12.845,77.66,SHA-10,order,3,workshop,confirmed
+D-0760,2026-12-03 09:49,Hoskote,13.07,77.798,SLA-05,order,6,fleet,confirmed
+D-0761,2026-12-03 09:50,Bommasandra,12.817,77.69,CRB-08,order,6,workshop,confirmed
+D-0762,2026-12-03 10:13,Hoskote,13.07,77.798,TRE-11,order,6,workshop,confirmed
+D-0763,2026-12-03 10:29,Hoskote,13.07,77.798,OLF-16,request,2,workshop,unfulfilled
+D-0764,2026-12-03 10:46,JC Road,12.962,77.583,SLA-05,view,1,retailer,none
+D-0765,2026-12-03 11:14,Electronic City,12.845,77.66,SLA-05,order,3,workshop,confirmed
+D-0766,2026-12-03 11:35,JC Road,12.962,77.583,FNB-14,order,10,retailer,confirmed
+D-0767,2026-12-03 11:36,Bommasandra,12.817,77.69,SHA-10,order,9,retailer,confirmed
+D-0768,2026-12-03 12:07,Peenya,13.03,77.52,TRB-12,order,7,workshop,confirmed
+D-0769,2026-12-03 12:22,Peenya,13.03,77.52,CLB-09,order,1,workshop,unfulfilled
+D-0770,2026-12-03 12:25,Peenya,13.03,77.52,BRC-02,order,14,retailer,confirmed
+D-0771,2026-12-03 12:54,Peenya,13.03,77.52,SLA-05,request,3,workshop,unfulfilled
+D-0772,2026-12-03 13:28,Bommasandra,12.817,77.69,BLS-06,order,2,workshop,confirmed
+D-0773,2026-12-03 14:32,Bommasandra,12.817,77.69,CLD-07,order,2,workshop,confirmed
+D-0774,2026-12-03 14:44,Peenya,13.03,77.52,SLA-05,request,7,workshop,unfulfilled
+D-0775,2026-12-03 15:08,JC Road,12.962,77.583,BRC-02,order,5,retailer,confirmed
+D-0776,2026-12-03 15:45,Hoskote,13.07,77.798,SHA-10,order,12,retailer,confirmed
+D-0777,2026-12-03 15:52,Whitefield,12.97,77.75,BRC-02,order,8,fleet,confirmed
+D-0778,2026-12-03 15:58,Peenya,13.03,77.52,BLS-06,order,9,fleet,confirmed
+D-0779,2026-12-03 16:10,Yeshwanthpur,13.023,77.55,BLS-06,order,10,fleet,confirmed
+D-0780,2026-12-03 16:12,Hoskote,13.07,77.798,TRB-12,order,4,workshop,confirmed
+D-0781,2026-12-03 16:43,Hoskote,13.07,77.798,CRB-08,search,4,workshop,none
+D-0782,2026-12-03 17:06,Peenya,13.03,77.52,BLS-06,request,6,workshop,unfulfilled
+D-0783,2026-12-03 17:59,Nelamangala,13.098,77.394,BLS-06,order,1,workshop,confirmed
+D-0784,2026-12-03 18:10,Electronic City,12.845,77.66,TRB-12,order,14,fleet,confirmed
+D-0785,2026-12-03 18:25,JC Road,12.962,77.583,WHS-13,order,24,retailer,confirmed
+D-0786,2026-12-03 19:01,JC Road,12.962,77.583,BLS-06,order,23,retailer,confirmed
+D-0787,2026-12-03 19:10,Peenya,13.03,77.52,WHS-13,order,10,fleet,confirmed
+D-0788,2026-12-03 19:21,JC Road,12.962,77.583,FNB-14,request,3,workshop,unverified
+D-0789,2026-12-03 19:42,Peenya,13.03,77.52,BRC-02,order,7,fleet,unfulfilled
+D-0790,2026-12-03 19:46,Yeshwanthpur,13.023,77.55,CRB-08,order,11,fleet,confirmed
+D-0791,2026-12-03 20:35,JC Road,12.962,77.583,TRB-12,order,7,retailer,unfulfilled
+D-0792,2026-12-03 20:57,Hoskote,13.07,77.798,TRB-12,order,3,fleet,unfulfilled
+D-0793,2026-12-03 22:09,Hoskote,13.07,77.798,TRB-12,order,4,fleet,unfulfilled
+D-0794,2026-12-03 23:42,Electronic City,12.845,77.66,FLF-15,request,6,fleet,unfulfilled
+D-0795,2026-12-04 04:21,Peenya,13.03,77.52,CLB-09,view,1,fleet,none
+D-0796,2026-12-04 05:01,Hoskote,13.07,77.798,WHS-13,view,4,fleet,none
+D-0797,2026-12-04 05:26,Bommasandra,12.817,77.69,RLV-03,order,3,fleet,confirmed
+D-0798,2026-12-04 06:10,Devanahalli,13.247,77.712,BLS-06,order,12,fleet,unfulfilled
+D-0799,2026-12-04 06:25,Nelamangala,13.098,77.394,ADC-01,order,10,fleet,unfulfilled
+D-0800,2026-12-04 06:35,Devanahalli,13.247,77.712,CLD-07,search,4,fleet,none
+D-0801,2026-12-04 06:49,Hoskote,13.07,77.798,RLV-03,order,4,workshop,confirmed
+D-0802,2026-12-04 07:01,Yeshwanthpur,13.023,77.55,RLV-03,order,3,workshop,confirmed
+D-0803,2026-12-04 07:22,Bommasandra,12.817,77.69,SHA-10,order,8,fleet,confirmed
+D-0804,2026-12-04 07:26,Nelamangala,13.098,77.394,CLD-07,order,1,fleet,confirmed
+D-0805,2026-12-04 07:51,Peenya,13.03,77.52,WHS-13,order,3,workshop,confirmed
+D-0806,2026-12-04 08:01,JC Road,12.962,77.583,CLB-09,order,1,workshop,confirmed
+D-0807,2026-12-04 08:11,Nelamangala,13.098,77.394,WHS-13,request,1,fleet,unverified
+D-0808,2026-12-04 09:16,Devanahalli,13.247,77.712,TRE-11,order,3,workshop,confirmed
+D-0809,2026-12-04 09:43,Bommasandra,12.817,77.69,RLV-03,order,2,workshop,confirmed
+D-0810,2026-12-04 09:56,Nelamangala,13.098,77.394,SLA-05,order,7,fleet,confirmed
+D-0811,2026-12-04 09:59,Peenya,13.03,77.52,TRB-12,order,11,fleet,unfulfilled
+D-0812,2026-12-04 10:02,Nelamangala,13.098,77.394,BLS-06,request,2,workshop,unfulfilled
+D-0813,2026-12-04 10:02,Whitefield,12.97,77.75,TRB-12,order,18,retailer,confirmed
+D-0814,2026-12-04 10:13,Peenya,13.03,77.52,BRC-02,request,1,workshop,unfulfilled
+D-0815,2026-12-04 10:21,Whitefield,12.97,77.75,TRE-11,order,2,workshop,confirmed
+D-0816,2026-12-04 10:36,JC Road,12.962,77.583,BLS-06,order,1,workshop,confirmed
+D-0817,2026-12-04 10:46,Bommasandra,12.817,77.69,FNB-14,order,6,workshop,unfulfilled
+D-0818,2026-12-04 10:51,JC Road,12.962,77.583,SLA-05,order,8,retailer,confirmed
+D-0819,2026-12-04 10:58,Nelamangala,13.098,77.394,ADC-01,order,20,retailer,confirmed
+D-0820,2026-12-04 11:20,Bommasandra,12.817,77.69,WHS-13,order,3,workshop,confirmed
+D-0821,2026-12-04 11:51,Nelamangala,13.098,77.394,FLF-15,order,23,retailer,unfulfilled
+D-0822,2026-12-04 11:51,Electronic City,12.845,77.66,BLS-06,order,7,workshop,confirmed
+D-0823,2026-12-04 12:55,Peenya,13.03,77.52,WHS-13,order,7,workshop,unfulfilled
+D-0824,2026-12-04 13:26,Bommasandra,12.817,77.69,RLV-03,order,7,workshop,confirmed
+D-0825,2026-12-04 13:48,Peenya,13.03,77.52,CLD-07,order,2,workshop,confirmed
+D-0826,2026-12-04 14:55,Devanahalli,13.247,77.712,BLS-06,order,5,workshop,confirmed
+D-0827,2026-12-04 15:24,JC Road,12.962,77.583,ADC-01,order,20,retailer,confirmed
+D-0828,2026-12-04 16:26,Peenya,13.03,77.52,TRE-11,order,7,workshop,confirmed
+D-0829,2026-12-04 16:47,Nelamangala,13.098,77.394,BLS-06,request,2,workshop,unfulfilled
+D-0830,2026-12-04 17:15,Peenya,13.03,77.52,BLS-06,order,10,fleet,unfulfilled
+D-0831,2026-12-04 17:17,Hoskote,13.07,77.798,BLS-06,request,7,workshop,unfulfilled
+D-0832,2026-12-04 17:54,Electronic City,12.845,77.66,CLD-07,request,1,workshop,unfulfilled
+D-0833,2026-12-04 18:29,Bommasandra,12.817,77.69,FLF-15,order,6,retailer,confirmed
+D-0834,2026-12-04 18:56,Peenya,13.03,77.52,BLS-06,order,1,workshop,confirmed
+D-0835,2026-12-04 19:04,Electronic City,12.845,77.66,BLS-06,order,10,fleet,confirmed
+D-0836,2026-12-04 19:31,JC Road,12.962,77.583,ADC-01,order,12,fleet,confirmed
+D-0837,2026-12-04 19:40,Peenya,13.03,77.52,ADC-01,order,6,fleet,confirmed
+D-0838,2026-12-04 19:57,Devanahalli,13.247,77.712,SLA-05,order,7,fleet,confirmed
+D-0839,2026-12-04 21:45,Peenya,13.03,77.52,TRB-12,request,5,fleet,unfulfilled
+D-0840,2026-12-04 21:53,Whitefield,12.97,77.75,SHA-10,order,8,fleet,confirmed
+D-0841,2026-12-04 22:33,Whitefield,12.97,77.75,BLS-06,order,4,fleet,unfulfilled
+D-0842,2026-12-05 00:44,Hoskote,13.07,77.798,BLS-06,search,1,fleet,none
+D-0843,2026-12-05 02:11,Peenya,13.03,77.52,CRB-08,order,9,fleet,unfulfilled
+D-0844,2026-12-05 04:30,Nelamangala,13.098,77.394,TRE-11,order,8,fleet,unfulfilled
+D-0845,2026-12-05 06:09,Electronic City,12.845,77.66,RLV-03,order,13,fleet,confirmed
+D-0846,2026-12-05 07:48,Peenya,13.03,77.52,OLF-16,order,6,fleet,unfulfilled
+D-0847,2026-12-05 08:01,Yeshwanthpur,13.023,77.55,TRE-11,request,9,fleet,unfulfilled
+D-0848,2026-12-05 08:06,Devanahalli,13.247,77.712,TRB-12,search,3,workshop,none
+D-0849,2026-12-05 08:20,JC Road,12.962,77.583,SLA-05,order,7,workshop,confirmed
+D-0850,2026-12-05 09:09,Nelamangala,13.098,77.394,WSS-04,order,10,fleet,confirmed
+D-0851,2026-12-05 09:49,Devanahalli,13.247,77.712,CRB-08,request,2,workshop,unfulfilled
+D-0852,2026-12-05 10:09,Hoskote,13.07,77.798,CLB-09,order,1,workshop,confirmed
+D-0853,2026-12-05 10:32,Jigani,12.785,77.64,WHS-13,order,5,workshop,unfulfilled
+D-0854,2026-12-05 11:32,Jigani,12.785,77.64,CLD-07,order,1,workshop,confirmed
+D-0855,2026-12-05 12:17,Jigani,12.785,77.64,CRB-08,order,6,workshop,confirmed
+D-0856,2026-12-05 12:24,Peenya,13.03,77.52,RLV-03,order,10,fleet,confirmed
+D-0857,2026-12-05 12:52,JC Road,12.962,77.583,FLF-15,request,7,retailer,unfulfilled
+D-0858,2026-12-05 12:56,Bommasandra,12.817,77.69,OLF-16,cart,2,retailer,none
+D-0859,2026-12-05 13:08,Yeshwanthpur,13.023,77.55,ADC-01,request,8,retailer,unfulfilled
+D-0860,2026-12-05 13:18,Peenya,13.03,77.52,CLB-09,order,3,retailer,confirmed
+D-0861,2026-12-05 14:06,Whitefield,12.97,77.75,SHA-10,order,3,workshop,confirmed
+D-0862,2026-12-05 14:37,Bommasandra,12.817,77.69,CRB-08,order,3,workshop,confirmed
+D-0863,2026-12-05 14:44,Electronic City,12.845,77.66,TRB-12,order,9,fleet,confirmed
+D-0864,2026-12-05 15:13,Devanahalli,13.247,77.712,RLV-03,order,3,fleet,confirmed
+D-0865,2026-12-05 16:55,Peenya,13.03,77.52,WHS-13,order,14,retailer,unfulfilled
+D-0866,2026-12-05 17:36,Peenya,13.03,77.52,WHS-13,request,7,workshop,unfulfilled
+D-0867,2026-12-05 17:47,Hoskote,13.07,77.798,BLS-06,order,3,fleet,confirmed
+D-0868,2026-12-05 18:05,Peenya,13.03,77.52,FLF-15,order,17,retailer,confirmed
+D-0869,2026-12-05 18:07,Bommasandra,12.817,77.69,CLD-07,search,2,fleet,none
+D-0870,2026-12-05 18:11,Nelamangala,13.098,77.394,BLS-06,order,14,fleet,confirmed
+D-0871,2026-12-05 18:27,Bommasandra,12.817,77.69,ADC-01,request,5,fleet,unverified
+D-0872,2026-12-05 19:49,Devanahalli,13.247,77.712,RLV-03,order,11,fleet,unfulfilled
+D-0873,2026-12-05 20:40,Bommasandra,12.817,77.69,BLS-06,order,11,fleet,confirmed
+D-0874,2026-12-05 23:53,Nelamangala,13.098,77.394,ADC-01,request,3,fleet,unfulfilled
+D-0875,2026-12-06 02:10,Peenya,13.03,77.52,CLD-07,order,4,fleet,unfulfilled
+D-0876,2026-12-06 05:15,Peenya,13.03,77.52,OLF-16,order,5,fleet,unfulfilled
+D-0877,2026-12-06 05:41,Yeshwanthpur,13.023,77.55,SHA-10,cart,3,fleet,none
+D-0878,2026-12-06 06:36,Yeshwanthpur,13.023,77.55,CLD-07,request,5,fleet,unfulfilled
+D-0879,2026-12-06 06:37,Nelamangala,13.098,77.394,BLS-06,request,11,fleet,unfulfilled
+D-0880,2026-12-06 06:37,Bommasandra,12.817,77.69,RLV-03,request,11,fleet,unfulfilled
+D-0881,2026-12-06 07:18,Peenya,13.03,77.52,BRC-02,order,8,fleet,confirmed
+D-0882,2026-12-06 07:47,Nelamangala,13.098,77.394,FNB-14,order,5,fleet,confirmed
+D-0883,2026-12-06 07:49,Peenya,13.03,77.52,BRC-02,order,6,fleet,confirmed
+D-0884,2026-12-06 07:49,Jigani,12.785,77.64,BRC-02,order,6,fleet,unfulfilled
+D-0885,2026-12-06 08:16,Electronic City,12.845,77.66,BLS-06,request,12,fleet,unfulfilled
+D-0886,2026-12-06 08:29,Peenya,13.03,77.52,SHA-10,order,2,fleet,confirmed
+D-0887,2026-12-06 08:38,Nelamangala,13.098,77.394,BLS-06,request,4,fleet,unfulfilled
+D-0888,2026-12-06 12:01,Jigani,12.785,77.64,BRC-02,order,3,workshop,confirmed
+D-0889,2026-12-06 12:52,Whitefield,12.97,77.75,SHA-10,order,3,workshop,confirmed
+D-0890,2026-12-06 13:24,Hoskote,13.07,77.798,TRE-11,request,4,workshop,unfulfilled
+D-0891,2026-12-06 15:59,Electronic City,12.845,77.66,SLA-05,order,11,fleet,confirmed
+D-0892,2026-12-06 16:10,Bommasandra,12.817,77.69,WHS-13,order,8,fleet,confirmed
+D-0893,2026-12-06 16:50,Peenya,13.03,77.52,CRB-08,order,3,fleet,confirmed
+D-0894,2026-12-06 17:05,Yeshwanthpur,13.023,77.55,FLF-15,order,8,fleet,confirmed
+D-0895,2026-12-06 19:12,Peenya,13.03,77.52,SLA-05,order,7,fleet,confirmed
+D-0896,2026-12-06 21:47,Bommasandra,12.817,77.69,CRB-08,order,4,fleet,confirmed
+D-0897,2026-12-06 22:03,Peenya,13.03,77.52,TRE-11,request,13,fleet,unfulfilled
+D-0898,2026-12-07 00:08,Jigani,12.785,77.64,BLS-06,order,10,fleet,unfulfilled
+D-0899,2026-12-07 04:28,Electronic City,12.845,77.66,SHA-10,order,7,fleet,confirmed
+D-0900,2026-12-07 04:33,Bommasandra,12.817,77.69,FNB-14,order,14,fleet,confirmed
+D-0901,2026-12-07 05:07,Devanahalli,13.247,77.712,ADC-01,request,4,fleet,unfulfilled
+D-0902,2026-12-07 05:16,Hoskote,13.07,77.798,WHS-13,request,12,fleet,unfulfilled
+D-0903,2026-12-07 05:20,Jigani,12.785,77.64,SLA-05,order,10,fleet,confirmed
+D-0904,2026-12-07 05:39,Jigani,12.785,77.64,SLA-05,order,10,fleet,confirmed
+D-0905,2026-12-07 05:42,Hoskote,13.07,77.798,BLS-06,order,4,fleet,unfulfilled
+D-0906,2026-12-07 06:09,JC Road,12.962,77.583,TRE-11,order,7,workshop,confirmed
+D-0907,2026-12-07 06:24,Bommasandra,12.817,77.69,SHA-10,order,4,fleet,confirmed
+D-0908,2026-12-07 06:28,Nelamangala,13.098,77.394,BRC-02,order,2,fleet,confirmed
+D-0909,2026-12-07 06:39,Hoskote,13.07,77.798,BRC-02,order,5,fleet,unfulfilled
+D-0910,2026-12-07 07:47,Hoskote,13.07,77.798,BRC-02,order,7,fleet,confirmed
+D-0911,2026-12-07 08:42,Peenya,13.03,77.52,CLB-09,search,1,workshop,none
+D-0912,2026-12-07 08:42,Jigani,12.785,77.64,WHS-13,request,6,workshop,unfulfilled
+D-0913,2026-12-07 09:34,Nelamangala,13.098,77.394,ADC-01,order,13,fleet,confirmed
+D-0914,2026-12-07 09:58,Jigani,12.785,77.64,RLV-03,order,7,workshop,unfulfilled
+D-0915,2026-12-07 10:02,JC Road,12.962,77.583,WHS-13,order,7,retailer,confirmed
+D-0916,2026-12-07 10:04,Peenya,13.03,77.52,SLA-05,order,1,workshop,confirmed
+D-0917,2026-12-07 10:06,Peenya,13.03,77.52,FNB-14,request,3,workshop,unverified
+D-0918,2026-12-07 10:12,Peenya,13.03,77.52,BLS-06,order,8,fleet,unfulfilled
+D-0919,2026-12-07 10:16,Nelamangala,13.098,77.394,CRB-08,order,6,workshop,confirmed
+D-0920,2026-12-07 10:31,Yeshwanthpur,13.023,77.55,BLS-06,request,18,retailer,unfulfilled
+D-0921,2026-12-07 10:56,Yeshwanthpur,13.023,77.55,BLS-06,cart,2,workshop,none
+D-0922,2026-12-07 11:09,Whitefield,12.97,77.75,CRB-08,order,5,fleet,confirmed
+D-0923,2026-12-07 11:30,Yeshwanthpur,13.023,77.55,CRB-08,order,11,fleet,confirmed
+D-0924,2026-12-07 11:31,Peenya,13.03,77.52,BLS-06,order,3,workshop,unfulfilled
+D-0925,2026-12-07 11:31,Peenya,13.03,77.52,CLD-07,order,1,workshop,unfulfilled
+D-0926,2026-12-07 11:47,Bommasandra,12.817,77.69,FLF-15,request,6,retailer,unfulfilled
+D-0927,2026-12-07 11:57,Whitefield,12.97,77.75,RLV-03,order,4,workshop,confirmed
+D-0928,2026-12-07 11:59,Yeshwanthpur,13.023,77.55,TRB-12,order,5,fleet,confirmed
+D-0929,2026-12-07 12:26,Bommasandra,12.817,77.69,BLS-06,order,14,retailer,unfulfilled
+D-0930,2026-12-07 12:55,JC Road,12.962,77.583,FNB-14,request,17,retailer,unfulfilled
+D-0931,2026-12-07 13:45,Bommasandra,12.817,77.69,BLS-06,order,2,workshop,confirmed
+D-0932,2026-12-07 13:51,Jigani,12.785,77.64,RLV-03,order,11,fleet,confirmed
+D-0933,2026-12-07 14:10,Bommasandra,12.817,77.69,ADC-01,order,11,retailer,confirmed
+D-0934,2026-12-07 14:40,JC Road,12.962,77.583,OLF-16,order,20,retailer,confirmed
+D-0935,2026-12-07 14:47,Bommasandra,12.817,77.69,ADC-01,request,4,fleet,unverified
+D-0936,2026-12-07 14:52,Bommasandra,12.817,77.69,CRB-08,order,3,workshop,confirmed
+D-0937,2026-12-07 15:23,Yeshwanthpur,13.023,77.55,BLS-06,search,2,retailer,none
+D-0938,2026-12-07 16:01,Nelamangala,13.098,77.394,WHS-13,order,11,fleet,confirmed
+D-0939,2026-12-07 16:14,Peenya,13.03,77.52,CLD-07,request,2,workshop,unfulfilled
+D-0940,2026-12-07 16:37,Peenya,13.03,77.52,ADC-01,order,2,workshop,unfulfilled
+D-0941,2026-12-07 16:50,JC Road,12.962,77.583,FNB-14,order,20,retailer,confirmed
+D-0942,2026-12-07 17:00,JC Road,12.962,77.583,SHA-10,search,3,workshop,none
+D-0943,2026-12-07 17:00,Devanahalli,13.247,77.712,CLD-07,order,2,workshop,confirmed
+D-0944,2026-12-07 17:10,Bommasandra,12.817,77.69,BLS-06,order,3,workshop,unfulfilled
+D-0945,2026-12-07 17:26,Peenya,13.03,77.52,OLF-16,request,18,retailer,unfulfilled
+D-0946,2026-12-07 17:58,JC Road,12.962,77.583,OLF-16,order,8,retailer,confirmed
+D-0947,2026-12-07 18:06,Nelamangala,13.098,77.394,CRB-08,order,9,fleet,confirmed
+D-0948,2026-12-07 18:46,Peenya,13.03,77.52,SHA-10,request,7,fleet,unfulfilled
+D-0949,2026-12-07 19:35,Devanahalli,13.247,77.712,BLS-06,order,14,fleet,confirmed
+D-0950,2026-12-07 20:09,Yeshwanthpur,13.023,77.55,BLS-06,order,14,fleet,confirmed
+D-0951,2026-12-07 20:20,Jigani,12.785,77.64,FLF-15,request,11,fleet,unfulfilled
+D-0952,2026-12-07 21:15,Jigani,12.785,77.64,WHS-13,order,8,fleet,unfulfilled
+D-0953,2026-12-07 22:49,Bommasandra,12.817,77.69,BLS-06,order,5,fleet,confirmed
+D-0954,2026-12-07 23:14,Peenya,13.03,77.52,BRC-02,request,2,fleet,unfulfilled
+D-0955,2026-12-08 00:40,Hoskote,13.07,77.798,SHA-10,order,2,fleet,unfulfilled
+D-0956,2026-12-08 01:17,Whitefield,12.97,77.75,CLD-07,order,4,fleet,confirmed
+D-0957,2026-12-08 03:07,Bommasandra,12.817,77.69,SHA-10,request,3,fleet,unfulfilled
+D-0958,2026-12-08 05:50,Bommasandra,12.817,77.69,WHS-13,order,8,fleet,confirmed
+D-0959,2026-12-08 06:05,Bommasandra,12.817,77.69,TRE-11,order,6,workshop,confirmed
+D-0960,2026-12-08 06:12,Peenya,13.03,77.52,BRC-02,search,2,workshop,none
+D-0961,2026-12-08 06:41,Bommasandra,12.817,77.69,BLS-06,request,4,fleet,unfulfilled
+D-0962,2026-12-08 06:48,Hoskote,13.07,77.798,WHS-13,order,7,fleet,confirmed
+D-0963,2026-12-08 07:22,Hoskote,13.07,77.798,BLS-06,request,12,fleet,unfulfilled
+D-0964,2026-12-08 07:35,Yeshwanthpur,13.023,77.55,BLS-06,order,6,fleet,confirmed
+D-0965,2026-12-08 07:54,Nelamangala,13.098,77.394,OLF-16,order,9,fleet,confirmed
+D-0966,2026-12-08 08:04,Bommasandra,12.817,77.69,CLB-09,search,4,workshop,none
+D-0967,2026-12-08 08:08,Hoskote,13.07,77.798,ADC-01,request,14,fleet,unfulfilled
+D-0968,2026-12-08 08:11,Nelamangala,13.098,77.394,CLB-09,order,2,workshop,confirmed
+D-0969,2026-12-08 08:28,Whitefield,12.97,77.75,BLS-06,order,4,workshop,unfulfilled
+D-0970,2026-12-08 08:55,Hoskote,13.07,77.798,BRC-02,order,1,workshop,confirmed
+D-0971,2026-12-08 09:21,Hoskote,13.07,77.798,BRC-02,request,2,workshop,unfulfilled
+D-0972,2026-12-08 09:28,Whitefield,12.97,77.75,WHS-13,search,2,workshop,none
+D-0973,2026-12-08 09:35,JC Road,12.962,77.583,TRB-12,order,1,workshop,confirmed
+D-0974,2026-12-08 09:37,Peenya,13.03,77.52,ADC-01,order,10,fleet,unfulfilled
+D-0975,2026-12-08 09:39,Nelamangala,13.098,77.394,SLA-05,request,7,workshop,unfulfilled
+D-0976,2026-12-08 10:07,Bommasandra,12.817,77.69,BLS-06,order,1,workshop,confirmed
+D-0977,2026-12-08 10:53,Whitefield,12.97,77.75,CRB-08,order,7,workshop,confirmed
+D-0978,2026-12-08 11:23,Bommasandra,12.817,77.69,ADC-01,order,6,workshop,confirmed
+D-0979,2026-12-08 11:28,JC Road,12.962,77.583,ADC-01,search,1,workshop,none
+D-0980,2026-12-08 12:56,Peenya,13.03,77.52,TRB-12,order,4,workshop,confirmed
+D-0981,2026-12-08 14:10,Nelamangala,13.098,77.394,SHA-10,search,4,fleet,none
+D-0982,2026-12-08 14:25,Jigani,12.785,77.64,SLA-05,order,1,workshop,unfulfilled
+D-0983,2026-12-08 15:19,Yeshwanthpur,13.023,77.55,OLF-16,request,9,retailer,unfulfilled
+D-0984,2026-12-08 15:47,Peenya,13.03,77.52,TRE-11,order,15,retailer,confirmed
+D-0985,2026-12-08 15:56,JC Road,12.962,77.583,TRB-12,order,17,retailer,confirmed
+D-0986,2026-12-08 15:59,Peenya,13.03,77.52,BLS-06,order,5,workshop,confirmed
+D-0987,2026-12-08 16:13,JC Road,12.962,77.583,BRC-02,order,9,retailer,confirmed
+D-0988,2026-12-08 17:18,Bommasandra,12.817,77.69,FLF-15,order,7,workshop,unfulfilled
+D-0989,2026-12-08 18:29,Peenya,13.03,77.52,BLS-06,order,11,fleet,confirmed
+D-0990,2026-12-08 18:41,Devanahalli,13.247,77.712,BLS-06,request,14,fleet,unfulfilled
+D-0991,2026-12-08 19:10,Hoskote,13.07,77.798,TRB-12,request,5,fleet,unfulfilled
+D-0992,2026-12-08 19:16,Jigani,12.785,77.64,ADC-01,order,13,fleet,confirmed
+D-0993,2026-12-08 19:17,Jigani,12.785,77.64,SHA-10,order,2,workshop,confirmed
+D-0994,2026-12-08 19:19,Whitefield,12.97,77.75,TRB-12,order,11,fleet,confirmed
+D-0995,2026-12-08 20:01,Peenya,13.03,77.52,FLF-15,order,6,workshop,confirmed
+D-0996,2026-12-08 20:23,JC Road,12.962,77.583,BRC-02,order,1,workshop,confirmed
+D-0997,2026-12-08 20:41,Hoskote,13.07,77.798,FNB-14,order,7,fleet,unfulfilled
+D-0998,2026-12-08 21:06,Bommasandra,12.817,77.69,BLS-06,cart,1,fleet,none
+D-0999,2026-12-08 21:53,Peenya,13.03,77.52,WHS-13,order,6,fleet,confirmed
+D-1000,2026-12-09 02:21,Hoskote,13.07,77.798,RLV-03,request,13,fleet,unfulfilled
+D-1001,2026-12-09 04:22,Electronic City,12.845,77.66,SLA-05,order,11,fleet,unfulfilled
+D-1002,2026-12-09 05:20,Whitefield,12.97,77.75,CLD-07,view,4,fleet,none
+D-1003,2026-12-09 06:14,Peenya,13.03,77.52,FNB-14,order,5,fleet,confirmed
+D-1004,2026-12-09 06:21,Bommasandra,12.817,77.69,BRC-02,order,5,fleet,unfulfilled
+D-1005,2026-12-09 07:26,Bommasandra,12.817,77.69,TRB-12,request,7,workshop,unfulfilled
+D-1006,2026-12-09 07:27,Devanahalli,13.247,77.712,BRC-02,order,2,fleet,confirmed
+D-1007,2026-12-09 07:53,Peenya,13.03,77.52,TRE-11,view,4,fleet,none
+D-1008,2026-12-09 08:25,Jigani,12.785,77.64,CLB-09,order,2,workshop,confirmed
+D-1009,2026-12-09 08:27,Nelamangala,13.098,77.394,ADC-01,request,6,fleet,unfulfilled
+D-1010,2026-12-09 08:34,JC Road,12.962,77.583,TRB-12,order,3,workshop,confirmed
+D-1011,2026-12-09 09:01,JC Road,12.962,77.583,OLF-16,order,18,retailer,unfulfilled
+D-1012,2026-12-09 09:27,Peenya,13.03,77.52,CRB-08,order,6,workshop,unfulfilled
+D-1013,2026-12-09 10:43,JC Road,12.962,77.583,RLV-03,order,6,workshop,confirmed
+D-1014,2026-12-09 11:08,Whitefield,12.97,77.75,CRB-08,order,6,workshop,unfulfilled
+D-1015,2026-12-09 11:23,JC Road,12.962,77.583,ADC-01,order,6,workshop,unfulfilled
+D-1016,2026-12-09 11:29,Electronic City,12.845,77.66,SLA-05,order,4,workshop,unfulfilled
+D-1017,2026-12-09 12:09,Bommasandra,12.817,77.69,RLV-03,request,4,workshop,unfulfilled
+D-1018,2026-12-09 12:55,Jigani,12.785,77.64,WHS-13,order,6,retailer,confirmed
+D-1019,2026-12-09 13:25,Jigani,12.785,77.64,BRC-02,order,3,workshop,confirmed
+D-1020,2026-12-09 13:38,Peenya,13.03,77.52,TRB-12,order,2,workshop,confirmed
+D-1021,2026-12-09 14:35,JC Road,12.962,77.583,WHS-13,order,24,retailer,confirmed
+D-1022,2026-12-09 14:43,JC Road,12.962,77.583,BLS-06,order,5,workshop,confirmed
+D-1023,2026-12-09 15:01,JC Road,12.962,77.583,BLS-06,order,5,workshop,confirmed
+D-1024,2026-12-09 16:01,JC Road,12.962,77.583,ADC-01,order,8,retailer,confirmed
+D-1025,2026-12-09 16:06,Jigani,12.785,77.64,CRB-08,request,4,workshop,unfulfilled
+D-1026,2026-12-09 16:09,Peenya,13.03,77.52,TRB-12,order,14,fleet,confirmed
+D-1027,2026-12-09 16:19,Peenya,13.03,77.52,BLS-06,order,6,retailer,confirmed
+D-1028,2026-12-09 16:46,JC Road,12.962,77.583,SHA-10,order,11,retailer,confirmed
+D-1029,2026-12-09 17:14,Electronic City,12.845,77.66,TRB-12,order,4,fleet,confirmed
+D-1030,2026-12-09 17:14,Jigani,12.785,77.64,ADC-01,view,3,workshop,none
+D-1031,2026-12-09 17:39,JC Road,12.962,77.583,BLS-06,order,21,retailer,unfulfilled
+D-1032,2026-12-09 17:40,Peenya,13.03,77.52,BLS-06,order,4,workshop,confirmed
+D-1033,2026-12-09 17:52,Devanahalli,13.247,77.712,FNB-14,request,6,workshop,unfulfilled
+D-1034,2026-12-09 17:56,Peenya,13.03,77.52,ADC-01,request,7,workshop,unfulfilled
+D-1035,2026-12-09 18:06,JC Road,12.962,77.583,WHS-13,search,4,workshop,none
+D-1036,2026-12-09 18:08,Peenya,13.03,77.52,SLA-05,order,12,fleet,unfulfilled
+D-1037,2026-12-09 18:17,Peenya,13.03,77.52,CRB-08,cart,1,fleet,none
+D-1038,2026-12-09 18:30,Hoskote,13.07,77.798,SHA-10,request,4,fleet,unfulfilled
+D-1039,2026-12-09 18:35,Peenya,13.03,77.52,SHA-10,search,4,workshop,none
+D-1040,2026-12-09 18:43,Hoskote,13.07,77.798,TRE-11,order,8,fleet,unfulfilled
+D-1041,2026-12-09 18:50,Peenya,13.03,77.52,OLF-16,order,14,fleet,confirmed
+D-1042,2026-12-09 19:44,Yeshwanthpur,13.023,77.55,TRE-11,view,3,workshop,none
+D-1043,2026-12-09 20:53,Nelamangala,13.098,77.394,BLS-06,request,3,fleet,unfulfilled
+D-1044,2026-12-09 22:56,Nelamangala,13.098,77.394,RLV-03,order,6,fleet,confirmed
+D-1045,2026-12-10 04:46,Peenya,13.03,77.52,BLS-06,request,2,fleet,unverified
+D-1046,2026-12-10 05:16,Electronic City,12.845,77.66,SLA-05,order,9,fleet,unfulfilled
+D-1047,2026-12-10 06:26,Nelamangala,13.098,77.394,FNB-14,order,4,fleet,confirmed
+D-1048,2026-12-10 07:05,Peenya,13.03,77.52,RLV-03,order,17,retailer,confirmed
+D-1049,2026-12-10 07:14,Jigani,12.785,77.64,SLA-05,order,10,fleet,confirmed
+D-1050,2026-12-10 07:32,Peenya,13.03,77.52,TRB-12,order,5,fleet,confirmed
+D-1051,2026-12-10 07:47,Bommasandra,12.817,77.69,CRB-08,order,3,workshop,confirmed
+D-1052,2026-12-10 08:13,Bommasandra,12.817,77.69,BLS-06,order,1,workshop,unfulfilled
+D-1053,2026-12-10 08:32,Bommasandra,12.817,77.69,WSS-04,request,23,retailer,unfulfilled
+D-1054,2026-12-10 09:15,Peenya,13.03,77.52,FNB-14,request,17,retailer,unfulfilled
+D-1055,2026-12-10 09:19,JC Road,12.962,77.583,BLS-06,order,3,workshop,confirmed
+D-1056,2026-12-10 09:52,Devanahalli,13.247,77.712,WHS-13,order,13,fleet,confirmed
+D-1057,2026-12-10 10:11,Peenya,13.03,77.52,RLV-03,order,10,fleet,confirmed
+D-1058,2026-12-10 10:52,Peenya,13.03,77.52,BLS-06,order,5,workshop,confirmed
+D-1059,2026-12-10 11:28,Hoskote,13.07,77.798,ADC-01,cart,4,retailer,none
+D-1060,2026-12-10 12:01,Peenya,13.03,77.52,WHS-13,order,1,workshop,unfulfilled
+D-1061,2026-12-10 12:09,Peenya,13.03,77.52,FLF-15,order,5,workshop,confirmed
+D-1062,2026-12-10 12:15,Peenya,13.03,77.52,ADC-01,order,2,workshop,unfulfilled
+D-1063,2026-12-10 12:36,Peenya,13.03,77.52,FLF-15,order,22,retailer,confirmed
+D-1064,2026-12-10 12:36,Yeshwanthpur,13.023,77.55,BRC-02,request,10,retailer,unfulfilled
+D-1065,2026-12-10 13:17,JC Road,12.962,77.583,ADC-01,order,13,retailer,confirmed
+D-1066,2026-12-10 13:21,Peenya,13.03,77.52,SHA-10,request,3,workshop,unfulfilled
+D-1067,2026-12-10 13:51,Bommasandra,12.817,77.69,TRE-11,request,5,workshop,unfulfilled
+D-1068,2026-12-10 14:22,Electronic City,12.845,77.66,ADC-01,order,4,workshop,unfulfilled
+D-1069,2026-12-10 14:26,Nelamangala,13.098,77.394,WHS-13,cart,4,fleet,none
+D-1070,2026-12-10 15:24,Bommasandra,12.817,77.69,TRE-11,order,12,fleet,confirmed
+D-1071,2026-12-10 15:55,Peenya,13.03,77.52,WHS-13,order,1,workshop,unfulfilled
+D-1072,2026-12-10 16:08,Peenya,13.03,77.52,TRE-11,order,6,workshop,confirmed
+D-1073,2026-12-10 16:12,Nelamangala,13.098,77.394,SLA-05,order,11,fleet,confirmed
+D-1074,2026-12-10 16:14,JC Road,12.962,77.583,BLS-06,search,1,retailer,none
+D-1075,2026-12-10 16:50,Peenya,13.03,77.52,ADC-01,order,4,fleet,confirmed
+D-1076,2026-12-10 17:35,Nelamangala,13.098,77.394,BLS-06,search,1,retailer,none
+D-1077,2026-12-10 17:51,Nelamangala,13.098,77.394,CLB-09,request,1,workshop,unfulfilled
+D-1078,2026-12-10 18:07,Hoskote,13.07,77.798,SHA-10,order,2,fleet,confirmed
+D-1079,2026-12-10 20:10,Nelamangala,13.098,77.394,FNB-14,order,9,fleet,confirmed
+D-1080,2026-12-11 01:24,Bommasandra,12.817,77.69,RLV-03,order,13,fleet,confirmed
+D-1081,2026-12-11 02:34,Peenya,13.03,77.52,RLV-03,request,4,fleet,unfulfilled
+D-1082,2026-12-11 03:12,Whitefield,12.97,77.75,TRB-12,order,3,fleet,confirmed
+D-1083,2026-12-11 05:04,Bommasandra,12.817,77.69,BRC-02,order,4,fleet,confirmed
+D-1084,2026-12-11 06:02,Nelamangala,13.098,77.394,BLS-06,order,11,fleet,unfulfilled
+D-1085,2026-12-11 07:10,JC Road,12.962,77.583,ADC-01,order,3,fleet,confirmed
+D-1086,2026-12-11 07:27,Peenya,13.03,77.52,ADC-01,order,11,fleet,confirmed
+D-1087,2026-12-11 07:36,Electronic City,12.845,77.66,SHA-10,order,3,workshop,confirmed
+D-1088,2026-12-11 08:40,Peenya,13.03,77.52,BLS-06,order,13,fleet,unfulfilled
+D-1089,2026-12-11 08:43,Nelamangala,13.098,77.394,FNB-14,order,1,workshop,confirmed
+D-1090,2026-12-11 08:56,Bommasandra,12.817,77.69,CLD-07,order,5,fleet,confirmed
+D-1091,2026-12-11 09:06,Electronic City,12.845,77.66,WSS-04,order,6,workshop,confirmed
+D-1092,2026-12-11 09:18,Hoskote,13.07,77.798,CLD-07,order,5,fleet,unfulfilled
+D-1093,2026-12-11 09:55,Peenya,13.03,77.52,BRC-02,order,2,fleet,confirmed
+D-1094,2026-12-11 10:03,Peenya,13.03,77.52,BLS-06,order,6,workshop,confirmed
+D-1095,2026-12-11 10:24,JC Road,12.962,77.583,OLF-16,order,7,retailer,confirmed
+D-1096,2026-12-11 10:36,Bommasandra,12.817,77.69,BLS-06,order,4,fleet,confirmed
+D-1097,2026-12-11 11:32,Bommasandra,12.817,77.69,CLB-09,order,2,workshop,confirmed
+D-1098,2026-12-11 11:38,Bommasandra,12.817,77.69,WHS-13,order,24,retailer,confirmed
+D-1099,2026-12-11 11:42,Peenya,13.03,77.52,TRE-11,order,5,workshop,confirmed
+D-1100,2026-12-11 11:53,Peenya,13.03,77.52,RLV-03,order,2,workshop,confirmed
+D-1101,2026-12-11 12:50,Yeshwanthpur,13.023,77.55,WHS-13,request,23,retailer,unfulfilled
+D-1102,2026-12-11 13:39,Peenya,13.03,77.52,CRB-08,order,2,workshop,unfulfilled
+D-1103,2026-12-11 13:39,JC Road,12.962,77.583,FNB-14,order,11,retailer,confirmed
+D-1104,2026-12-11 14:23,Peenya,13.03,77.52,RLV-03,request,6,fleet,unfulfilled
+D-1105,2026-12-11 14:38,Yeshwanthpur,13.023,77.55,TRB-12,order,16,retailer,confirmed
+D-1106,2026-12-11 14:47,Peenya,13.03,77.52,FLF-15,view,1,retailer,none
+D-1107,2026-12-11 15:16,Bommasandra,12.817,77.69,WHS-13,request,2,workshop,unfulfilled
+D-1108,2026-12-11 15:46,Electronic City,12.845,77.66,ADC-01,order,4,workshop,confirmed
+D-1109,2026-12-11 16:00,Yeshwanthpur,13.023,77.55,ADC-01,order,18,retailer,confirmed
+D-1110,2026-12-11 16:14,JC Road,12.962,77.583,CRB-08,order,16,retailer,confirmed
+D-1111,2026-12-11 16:16,Jigani,12.785,77.64,ADC-01,order,6,workshop,unfulfilled
+D-1112,2026-12-11 16:19,Jigani,12.785,77.64,TRB-12,order,6,workshop,confirmed
+D-1113,2026-12-11 16:27,Jigani,12.785,77.64,ADC-01,order,5,workshop,confirmed
+D-1114,2026-12-11 16:41,Hoskote,13.07,77.798,BLS-06,order,8,fleet,confirmed
+D-1115,2026-12-11 17:19,Nelamangala,13.098,77.394,ADC-01,order,10,fleet,confirmed
+D-1116,2026-12-11 17:50,Bommasandra,12.817,77.69,ADC-01,order,4,fleet,confirmed
+D-1117,2026-12-11 18:48,Hoskote,13.07,77.798,SHA-10,order,12,retailer,confirmed
+D-1118,2026-12-11 18:52,Nelamangala,13.098,77.394,RLV-03,order,1,workshop,confirmed
+D-1119,2026-12-11 18:52,Devanahalli,13.247,77.712,WHS-13,request,10,fleet,unfulfilled
+D-1120,2026-12-11 19:42,Nelamangala,13.098,77.394,BRC-02,order,6,fleet,confirmed
+D-1121,2026-12-11 19:43,Peenya,13.03,77.52,BLS-06,request,4,fleet,unfulfilled
+D-1122,2026-12-11 20:04,Whitefield,12.97,77.75,CRB-08,order,5,workshop,confirmed
+D-1123,2026-12-11 20:36,Hoskote,13.07,77.798,FLF-15,request,6,fleet,unfulfilled
+D-1124,2026-12-11 22:43,Yeshwanthpur,13.023,77.55,BRC-02,order,8,fleet,confirmed
+D-1125,2026-12-11 23:32,Nelamangala,13.098,77.394,WHS-13,order,6,fleet,confirmed
+D-1126,2026-12-11 23:57,Nelamangala,13.098,77.394,WHS-13,order,8,fleet,unfulfilled
+D-1127,2026-12-12 01:29,Devanahalli,13.247,77.712,RLV-03,order,13,fleet,confirmed
+D-1128,2026-12-12 03:15,Peenya,13.03,77.52,CRB-08,order,9,fleet,unfulfilled
+D-1129,2026-12-12 04:45,Jigani,12.785,77.64,BRC-02,search,4,fleet,none
+D-1130,2026-12-12 05:13,Hoskote,13.07,77.798,BLS-06,request,13,fleet,unfulfilled
+D-1131,2026-12-12 05:17,Electronic City,12.845,77.66,BLS-06,order,8,fleet,confirmed
+D-1132,2026-12-12 05:22,Bommasandra,12.817,77.69,BLS-06,request,10,fleet,unfulfilled
+D-1133,2026-12-12 05:50,Bommasandra,12.817,77.69,TRB-12,request,5,fleet,unfulfilled
+D-1134,2026-12-12 05:55,Whitefield,12.97,77.75,CRB-08,order,13,fleet,unfulfilled
+D-1135,2026-12-12 07:23,Whitefield,12.97,77.75,SHA-10,request,2,workshop,unfulfilled
+D-1136,2026-12-12 07:25,Hoskote,13.07,77.798,ADC-01,order,5,fleet,confirmed
+D-1137,2026-12-12 07:41,Devanahalli,13.247,77.712,CRB-08,view,1,fleet,none
+D-1138,2026-12-12 08:47,Hoskote,13.07,77.798,WHS-13,request,6,fleet,unfulfilled
+D-1139,2026-12-12 09:11,Whitefield,12.97,77.75,FNB-14,order,12,retailer,confirmed
+D-1140,2026-12-12 10:00,Peenya,13.03,77.52,BLS-06,order,7,workshop,confirmed
+D-1141,2026-12-12 10:37,Jigani,12.785,77.64,SLA-05,request,7,workshop,unfulfilled
+D-1142,2026-12-12 10:39,Hoskote,13.07,77.798,TRE-11,order,5,workshop,confirmed
+D-1143,2026-12-12 10:41,JC Road,12.962,77.583,OLF-16,order,6,retailer,confirmed
+D-1144,2026-12-12 11:20,Hoskote,13.07,77.798,WHS-13,order,22,retailer,confirmed
+D-1145,2026-12-12 11:32,Nelamangala,13.098,77.394,CLD-07,order,3,workshop,confirmed
+D-1146,2026-12-12 11:46,JC Road,12.962,77.583,CLD-07,search,4,workshop,none
+D-1147,2026-12-12 11:54,Whitefield,12.97,77.75,CLD-07,order,8,retailer,confirmed
+D-1148,2026-12-12 12:55,JC Road,12.962,77.583,ADC-01,order,19,retailer,confirmed
+D-1149,2026-12-12 12:56,Electronic City,12.845,77.66,BLS-06,request,8,fleet,unfulfilled
+D-1150,2026-12-12 13:14,Peenya,13.03,77.52,ADC-01,request,8,fleet,unfulfilled
+D-1151,2026-12-12 14:34,JC Road,12.962,77.583,BLS-06,order,20,retailer,confirmed
+D-1152,2026-12-12 15:25,JC Road,12.962,77.583,TRE-11,order,15,retailer,confirmed
+D-1153,2026-12-12 15:26,Bommasandra,12.817,77.69,CRB-08,order,2,workshop,confirmed
+D-1154,2026-12-12 15:34,Peenya,13.03,77.52,BRC-02,order,2,workshop,confirmed
+D-1155,2026-12-12 15:46,Nelamangala,13.098,77.394,OLF-16,order,7,workshop,confirmed
+D-1156,2026-12-12 15:47,Peenya,13.03,77.52,SLA-05,order,5,workshop,confirmed
+D-1157,2026-12-12 16:46,Whitefield,12.97,77.75,TRE-11,request,10,fleet,unfulfilled
+D-1158,2026-12-12 17:19,Electronic City,12.845,77.66,WSS-04,order,6,retailer,confirmed
+D-1159,2026-12-12 17:45,Jigani,12.785,77.64,FNB-14,order,21,retailer,confirmed
+D-1160,2026-12-12 18:47,Bommasandra,12.817,77.69,SHA-10,order,2,fleet,unfulfilled
+D-1161,2026-12-12 19:29,JC Road,12.962,77.583,SHA-10,order,4,retailer,confirmed
+D-1162,2026-12-12 19:31,Nelamangala,13.098,77.394,CLB-09,order,2,fleet,confirmed
+D-1163,2026-12-12 19:43,Yeshwanthpur,13.023,77.55,BRC-02,order,7,fleet,confirmed
+D-1164,2026-12-12 20:12,Devanahalli,13.247,77.712,TRB-12,order,14,fleet,confirmed
+D-1165,2026-12-12 20:17,Whitefield,12.97,77.75,FNB-14,order,6,fleet,unfulfilled
+D-1166,2026-12-12 20:32,Nelamangala,13.098,77.394,ADC-01,order,5,workshop,confirmed
+D-1167,2026-12-12 21:20,Bommasandra,12.817,77.69,BRC-02,order,6,fleet,confirmed
+D-1168,2026-12-12 23:16,Devanahalli,13.247,77.712,FLF-15,request,6,fleet,unverified
+D-1169,2026-12-13 00:29,Peenya,13.03,77.52,FLF-15,search,1,fleet,none
+D-1170,2026-12-13 05:43,Nelamangala,13.098,77.394,BLS-06,order,14,fleet,confirmed
+D-1171,2026-12-13 05:52,Peenya,13.03,77.52,RLV-03,order,9,fleet,confirmed
+D-1172,2026-12-13 07:39,Jigani,12.785,77.64,TRB-12,search,3,workshop,none
+D-1173,2026-12-13 08:27,Nelamangala,13.098,77.394,WHS-13,search,1,fleet,none
+D-1174,2026-12-13 10:51,Peenya,13.03,77.52,WSS-04,view,1,workshop,none
+D-1175,2026-12-13 11:37,Hoskote,13.07,77.798,RLV-03,order,1,workshop,confirmed
+D-1176,2026-12-13 12:53,Peenya,13.03,77.52,BRC-02,search,4,workshop,none
+D-1177,2026-12-13 14:05,Bommasandra,12.817,77.69,SHA-10,order,4,fleet,confirmed
+D-1178,2026-12-13 14:24,Electronic City,12.845,77.66,CRB-08,order,1,workshop,unfulfilled
+D-1179,2026-12-13 15:12,JC Road,12.962,77.583,CLB-09,order,3,fleet,confirmed
+D-1180,2026-12-13 15:58,Jigani,12.785,77.64,BRC-02,order,6,fleet,confirmed
+D-1181,2026-12-13 16:46,Electronic City,12.845,77.66,TRE-11,order,3,workshop,unfulfilled
+D-1182,2026-12-13 17:29,Yeshwanthpur,13.023,77.55,SLA-05,order,7,fleet,confirmed
+D-1183,2026-12-13 17:43,Hoskote,13.07,77.798,BLS-06,order,10,fleet,confirmed
+D-1184,2026-12-13 18:55,Peenya,13.03,77.52,ADC-01,order,13,fleet,confirmed
+D-1185,2026-12-13 19:20,Peenya,13.03,77.52,RLV-03,order,8,fleet,confirmed
+D-1186,2026-12-13 20:49,Jigani,12.785,77.64,OLF-16,view,2,fleet,none
+D-1187,2026-12-13 20:59,Peenya,13.03,77.52,TRE-11,order,7,fleet,confirmed
+D-1188,2026-12-13 22:36,Hoskote,13.07,77.798,BLS-06,order,9,fleet,unfulfilled
+D-1189,2026-12-13 23:32,Jigani,12.785,77.64,WSS-04,request,5,fleet,unfulfilled
+D-1190,2026-12-14 04:04,Yeshwanthpur,13.023,77.55,BLS-06,request,3,fleet,unverified
+D-1191,2026-12-14 04:24,Bommasandra,12.817,77.69,TRE-11,order,6,fleet,confirmed
+D-1192,2026-12-14 05:05,Nelamangala,13.098,77.394,SHA-10,order,2,fleet,unfulfilled
+D-1193,2026-12-14 05:32,Yeshwanthpur,13.023,77.55,WHS-13,order,9,fleet,confirmed
+D-1194,2026-12-14 05:32,Hoskote,13.07,77.798,SLA-05,order,13,fleet,confirmed
+D-1195,2026-12-14 06:10,Whitefield,12.97,77.75,BLS-06,order,13,fleet,confirmed
+D-1196,2026-12-14 06:15,Yeshwanthpur,13.023,77.55,ADC-01,request,6,fleet,unfulfilled
+D-1197,2026-12-14 07:03,Whitefield,12.97,77.75,CLD-07,request,5,fleet,unverified
+D-1198,2026-12-14 07:07,Nelamangala,13.098,77.394,CRB-08,order,4,fleet,unfulfilled
+D-1199,2026-12-14 08:16,JC Road,12.962,77.583,OLF-16,order,17,retailer,confirmed
+D-1200,2026-12-14 08:35,Jigani,12.785,77.64,RLV-03,order,3,workshop,unfulfilled
+D-1201,2026-12-14 09:13,JC Road,12.962,77.583,SLA-05,search,4,retailer,none
+D-1202,2026-12-14 09:13,Bommasandra,12.817,77.69,SHA-10,request,2,fleet,unfulfilled
+D-1203,2026-12-14 09:20,Peenya,13.03,77.52,ADC-01,request,6,workshop,unfulfilled
+D-1204,2026-12-14 09:25,Whitefield,12.97,77.75,SLA-05,order,6,workshop,unfulfilled
+D-1205,2026-12-14 09:27,JC Road,12.962,77.583,ADC-01,order,8,retailer,confirmed
+D-1206,2026-12-14 09:53,Electronic City,12.845,77.66,TRE-11,order,2,workshop,unfulfilled
+D-1207,2026-12-14 10:01,Yeshwanthpur,13.023,77.55,FNB-14,order,5,workshop,unfulfilled
+D-1208,2026-12-14 10:16,Hoskote,13.07,77.798,BLS-06,search,4,workshop,none
+D-1209,2026-12-14 10:43,JC Road,12.962,77.583,WHS-13,order,7,retailer,confirmed
+D-1210,2026-12-14 10:52,JC Road,12.962,77.583,WHS-13,order,10,fleet,confirmed
+D-1211,2026-12-14 11:01,Yeshwanthpur,13.023,77.55,CLB-09,order,1,workshop,unfulfilled
+D-1212,2026-12-14 11:07,Whitefield,12.97,77.75,ADC-01,order,3,workshop,confirmed
+D-1213,2026-12-14 11:29,Yeshwanthpur,13.023,77.55,ADC-01,order,10,fleet,confirmed
+D-1214,2026-12-14 11:44,Nelamangala,13.098,77.394,TRB-12,request,5,workshop,unfulfilled
+D-1215,2026-12-14 12:02,Peenya,13.03,77.52,FNB-14,order,24,retailer,confirmed
+D-1216,2026-12-14 12:08,JC Road,12.962,77.583,ADC-01,request,4,retailer,unverified
+D-1217,2026-12-14 12:17,Yeshwanthpur,13.023,77.55,ADC-01,cart,2,retailer,none
+D-1218,2026-12-14 12:31,Peenya,13.03,77.52,RLV-03,order,3,workshop,confirmed
+D-1219,2026-12-14 12:54,Nelamangala,13.098,77.394,BLS-06,order,5,workshop,confirmed
+D-1220,2026-12-14 13:06,Hoskote,13.07,77.798,TRE-11,request,2,workshop,unfulfilled
+D-1221,2026-12-14 13:12,Bommasandra,12.817,77.69,ADC-01,request,1,workshop,unfulfilled
+D-1222,2026-12-14 13:37,Whitefield,12.97,77.75,CRB-08,order,6,retailer,confirmed
+D-1223,2026-12-14 13:50,Hoskote,13.07,77.798,BRC-02,order,1,workshop,confirmed
+D-1224,2026-12-14 13:53,Peenya,13.03,77.52,FNB-14,cart,3,fleet,none
+D-1225,2026-12-14 14:09,JC Road,12.962,77.583,OLF-16,order,22,retailer,unfulfilled
+D-1226,2026-12-14 14:14,Bommasandra,12.817,77.69,OLF-16,order,11,retailer,confirmed
+D-1227,2026-12-14 14:32,JC Road,12.962,77.583,ADC-01,order,17,retailer,confirmed
+D-1228,2026-12-14 14:43,JC Road,12.962,77.583,WSS-04,order,8,retailer,confirmed
+D-1229,2026-12-14 14:59,JC Road,12.962,77.583,FLF-15,order,13,retailer,confirmed
+D-1230,2026-12-14 15:02,Bommasandra,12.817,77.69,ADC-01,order,3,workshop,confirmed
+D-1231,2026-12-14 15:14,Peenya,13.03,77.52,SLA-05,order,7,workshop,confirmed
+D-1232,2026-12-14 15:38,Bommasandra,12.817,77.69,SLA-05,order,3,workshop,confirmed
+D-1233,2026-12-14 16:04,Jigani,12.785,77.64,SLA-05,order,1,workshop,confirmed
+D-1234,2026-12-14 16:07,Bommasandra,12.817,77.69,BRC-02,order,4,workshop,confirmed
+D-1235,2026-12-14 16:16,JC Road,12.962,77.583,BLS-06,view,2,retailer,none
+D-1236,2026-12-14 16:28,Bommasandra,12.817,77.69,BLS-06,order,3,workshop,confirmed
+D-1237,2026-12-14 16:44,JC Road,12.962,77.583,BLS-06,request,24,retailer,unfulfilled
+D-1238,2026-12-14 16:57,Peenya,13.03,77.52,RLV-03,order,2,workshop,unfulfilled
+D-1239,2026-12-14 17:23,Jigani,12.785,77.64,CLD-07,order,2,workshop,confirmed
+D-1240,2026-12-14 18:25,Hoskote,13.07,77.798,ADC-01,order,6,fleet,unfulfilled
+D-1241,2026-12-14 18:27,Jigani,12.785,77.64,FNB-14,order,4,fleet,confirmed
+D-1242,2026-12-14 18:28,Peenya,13.03,77.52,FNB-14,order,11,retailer,confirmed
+D-1243,2026-12-14 18:30,Hoskote,13.07,77.798,WHS-13,order,5,fleet,confirmed
+D-1244,2026-12-14 19:21,Peenya,13.03,77.52,WHS-13,order,10,fleet,confirmed
+D-1245,2026-12-14 19:59,Yeshwanthpur,13.023,77.55,WHS-13,order,8,retailer,confirmed
+D-1246,2026-12-14 20:20,JC Road,12.962,77.583,TRB-12,view,1,retailer,none
+D-1247,2026-12-14 20:51,Bommasandra,12.817,77.69,BLS-06,order,2,workshop,unfulfilled
+D-1248,2026-12-15 00:44,Jigani,12.785,77.64,OLF-16,order,13,fleet,unfulfilled
+D-1249,2026-12-15 04:54,Jigani,12.785,77.64,OLF-16,request,10,fleet,unfulfilled
+D-1250,2026-12-15 05:04,Peenya,13.03,77.52,ADC-01,order,9,fleet,unfulfilled
+D-1251,2026-12-15 05:04,Bommasandra,12.817,77.69,CLD-07,order,1,fleet,confirmed
+D-1252,2026-12-15 05:10,Peenya,13.03,77.52,SLA-05,order,10,fleet,confirmed
+D-1253,2026-12-15 06:26,Yeshwanthpur,13.023,77.55,FLF-15,order,14,fleet,unfulfilled
+D-1254,2026-12-15 07:10,Hoskote,13.07,77.798,SLA-05,order,6,fleet,confirmed
+D-1255,2026-12-15 07:30,Whitefield,12.97,77.75,BRC-02,order,2,workshop,confirmed
+D-1256,2026-12-15 07:52,Nelamangala,13.098,77.394,ADC-01,request,7,fleet,unfulfilled
+D-1257,2026-12-15 08:26,Bommasandra,12.817,77.69,TRE-11,view,2,fleet,none
+D-1258,2026-12-15 08:29,Peenya,13.03,77.52,CLD-07,order,1,workshop,unfulfilled
+D-1259,2026-12-15 08:29,Peenya,13.03,77.52,RLV-03,request,1,workshop,unfulfilled
+D-1260,2026-12-15 08:39,Devanahalli,13.247,77.712,ADC-01,order,6,workshop,unfulfilled
+D-1261,2026-12-15 08:56,Peenya,13.03,77.52,FNB-14,order,3,workshop,confirmed
+D-1262,2026-12-15 09:13,Peenya,13.03,77.52,WHS-13,order,7,fleet,confirmed
+D-1263,2026-12-15 09:30,Whitefield,12.97,77.75,TRE-11,order,5,workshop,unfulfilled
+D-1264,2026-12-15 09:34,Hoskote,13.07,77.798,FNB-14,order,10,fleet,unfulfilled
+D-1265,2026-12-15 10:12,Bommasandra,12.817,77.69,CLD-07,search,1,retailer,none
+D-1266,2026-12-15 10:18,Jigani,12.785,77.64,FNB-14,request,1,workshop,unfulfilled
+D-1267,2026-12-15 10:21,Peenya,13.03,77.52,BRC-02,order,4,fleet,confirmed
+D-1268,2026-12-15 10:28,Whitefield,12.97,77.75,FNB-14,search,1,retailer,none
+D-1269,2026-12-15 10:35,Peenya,13.03,77.52,CLD-07,order,8,retailer,confirmed
+D-1270,2026-12-15 11:02,Peenya,13.03,77.52,OLF-16,order,4,workshop,confirmed
+D-1271,2026-12-15 11:27,Yeshwanthpur,13.023,77.55,BLS-06,order,11,fleet,confirmed
+D-1272,2026-12-15 13:06,Yeshwanthpur,13.023,77.55,CLD-07,order,2,workshop,confirmed
+D-1273,2026-12-15 13:56,JC Road,12.962,77.583,BLS-06,search,2,retailer,none
+D-1274,2026-12-15 14:22,Bommasandra,12.817,77.69,ADC-01,request,2,workshop,unfulfilled
+D-1275,2026-12-15 15:05,JC Road,12.962,77.583,SHA-10,order,4,workshop,confirmed
+D-1276,2026-12-15 15:06,Peenya,13.03,77.52,ADC-01,order,21,retailer,confirmed
+D-1277,2026-12-15 15:13,Yeshwanthpur,13.023,77.55,TRE-11,order,9,fleet,confirmed
+D-1278,2026-12-15 16:08,Devanahalli,13.247,77.712,WSS-04,request,11,fleet,unfulfilled
+D-1279,2026-12-15 16:24,Yeshwanthpur,13.023,77.55,BLS-06,order,24,retailer,confirmed
+D-1280,2026-12-15 16:43,Whitefield,12.97,77.75,BLS-06,request,4,workshop,unfulfilled
+D-1281,2026-12-15 17:15,JC Road,12.962,77.583,OLF-16,order,11,retailer,confirmed
+D-1282,2026-12-15 17:23,Bommasandra,12.817,77.69,OLF-16,order,6,retailer,unfulfilled
+D-1283,2026-12-15 17:29,Hoskote,13.07,77.798,BLS-06,order,2,workshop,unfulfilled
+D-1284,2026-12-15 17:46,Whitefield,12.97,77.75,FNB-14,order,6,retailer,confirmed
+D-1285,2026-12-15 18:10,Peenya,13.03,77.52,ADC-01,view,3,fleet,none
+D-1286,2026-12-15 18:17,Whitefield,12.97,77.75,RLV-03,order,13,fleet,confirmed
+D-1287,2026-12-15 18:53,Peenya,13.03,77.52,CLB-09,request,2,fleet,unverified
+D-1288,2026-12-15 19:00,Electronic City,12.845,77.66,BRC-02,order,4,workshop,confirmed
+D-1289,2026-12-15 19:24,Jigani,12.785,77.64,TRB-12,order,9,fleet,confirmed
+D-1290,2026-12-15 19:31,Yeshwanthpur,13.023,77.55,BLS-06,request,12,fleet,unfulfilled
+D-1291,2026-12-15 19:32,Jigani,12.785,77.64,OLF-16,request,1,workshop,unverified
+D-1292,2026-12-15 19:33,Hoskote,13.07,77.798,SLA-05,order,10,fleet,confirmed
+D-1293,2026-12-15 19:46,Devanahalli,13.247,77.712,WSS-04,order,9,fleet,confirmed
+D-1294,2026-12-15 20:28,JC Road,12.962,77.583,SLA-05,order,4,workshop,confirmed
+D-1295,2026-12-15 23:44,Nelamangala,13.098,77.394,BRC-02,request,2,fleet,unfulfilled

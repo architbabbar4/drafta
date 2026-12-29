@@ -1,0 +1,5 @@
+name,lat,lng,fixed_cost_inr,capacity_units,replenishment_score,infrastructure_score
+Peenya,13.03,77.52,450000,800,80,75
+JC Road,12.962,77.583,620000,550,55,50
+Bommasandra,12.817,77.69,390000,900,70,75
+Hoskote,13.07,77.798,310000,1100,65,60

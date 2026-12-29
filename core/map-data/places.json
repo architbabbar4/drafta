@@ -1,0 +1,312 @@
+{
+ "areas": [
+  {
+   "name": "Peenya",
+   "kn": "ಪೀಣ್ಯ",
+   "lat": 13.03,
+   "lng": 77.52,
+   "osm": "node/3305850521",
+   "kmFromOsm": 0.86
+  },
+  {
+   "name": "Yeshwanthpur",
+   "kn": "ಯಶ್ವಂತಪುರ",
+   "lat": 13.023,
+   "lng": 77.55,
+   "osm": "node/445363393",
+   "kmFromOsm": 0.35
+  },
+  {
+   "name": "Nelamangala",
+   "kn": "ನೆಲಮಂಗಲ",
+   "lat": 13.098,
+   "lng": 77.394,
+   "osm": "node/1471781213",
+   "kmFromOsm": 0.39
+  },
+  {
+   "name": "JC Road",
+   "kn": "ಜಯಚಾಮರಾಜೇಂದ್ರ ಓಡೆಯರ್ ರಸ್ತೆ",
+   "lat": 12.962,
+   "lng": 77.583,
+   "osm": "way/324045665",
+   "kmFromOsm": 0.13
+  },
+  {
+   "name": "Whitefield",
+   "kn": "ವೈಟ್‌ಫೀಲ್ಡ್‌",
+   "lat": 12.97,
+   "lng": 77.75,
+   "osm": "node/377219489",
+   "kmFromOsm": 0.05
+  },
+  {
+   "name": "Hoskote",
+   "kn": "ಹೊಸಕೋಟೆ",
+   "lat": 13.07,
+   "lng": 77.798,
+   "osm": "node/578936450",
+   "kmFromOsm": 0.72
+  },
+  {
+   "name": "Bommasandra",
+   "kn": "ಬೊಮ್ಮಸಂದ್ರ",
+   "lat": 12.817,
+   "lng": 77.69,
+   "osm": "node/1192792025",
+   "kmFromOsm": 0.19
+  },
+  {
+   "name": "Electronic City",
+   "kn": "ಇಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",
+   "lat": 12.845,
+   "lng": 77.66,
+   "osm": "node/12123440858",
+   "kmFromOsm": 0.95
+  },
+  {
+   "name": "Jigani",
+   "kn": "ಜಿಗಣಿ",
+   "lat": 12.785,
+   "lng": 77.64,
+   "osm": "node/3335797568",
+   "kmFromOsm": 0.21
+  },
+  {
+   "name": "Devanahalli",
+   "kn": "ದೇವನಹಳ್ಳಿ",
+   "lat": 13.247,
+   "lng": 77.712,
+   "osm": "node/282777706",
+   "kmFromOsm": 0.22
+  }
+ ],
+ "roads": [
+  {
+   "name": "Outer Ring Road",
+   "kn": "ಹೊರ ವರ್ತುಲ ರಸ್ತೆ",
+   "x": 1.572,
+   "y": 4.864,
+   "km": 97.6
+  },
+  {
+   "name": "NICE Road",
+   "kn": "ನೈಸ್‌ ರಸ್ತೆ",
+   "x": -12.863,
+   "y": -3.625,
+   "km": 82.9
+  },
+  {
+   "name": "Hosur Road",
+   "kn": "ಹೊಸೂರು ರಸ್ತೆ",
+   "x": 15.59,
+   "y": -23.422,
+   "km": 70.4
+  },
+  {
+   "name": "Ballari Road",
+   "kn": "ಬಳ್ಳಾರಿ ರಸ್ತೆ",
+   "x": 11.113,
+   "y": 25.781,
+   "km": 41.7
+  },
+  {
+   "name": "Kanakapura Road",
+   "kn": "ಕನಕಪುರ ರಸ್ತೆ",
+   "x": -2.029,
+   "y": -11.431,
+   "km": 54.0
+  },
+  {
+   "name": "Magadi Road",
+   "kn": "ಮಾಗಡಿ ರಸ್ತೆ",
+   "x": -17.403,
+   "y": -2.502,
+   "km": 55.4
+  },
+  {
+   "name": "Tumkur Road",
+   "kn": "ತುಮಕೂರು ರಸ್ತೆ",
+   "x": -9.176,
+   "y": 5.115,
+   "km": 15.4
+  },
+  {
+   "name": "Old Madras Road",
+   "kn": "ಹಳೆ ಮದ್ರಾಸ್ ರಸ್ತೆ",
+   "x": 28.978,
+   "y": 10.92,
+   "km": 47.7
+  }
+ ],
+ "lakes": [
+  {
+   "name": "Hesaraghatta Lake",
+   "kn": "ಹೆಸರಘಟ್ಟ ಕೆರೆ",
+   "x": -10.586,
+   "y": 18.595,
+   "km2": 6.01
+  },
+  {
+   "name": "Byramangala Reservoir",
+   "kn": "ಬೈರಮಂಗಲ ಕೆರೆ",
+   "x": -18.045,
+   "y": -25.852,
+   "km2": 3.48
+  },
+  {
+   "name": "Hosakote lake",
+   "kn": "ಹೊಸಕೋಟೆ ಕೆರೆ",
+   "x": 19.153,
+   "y": 8.252,
+   "km2": 3.09
+  },
+  {
+   "name": "Madhure Kere",
+   "kn": "ಮದುರೆ ಕೆರೆ",
+   "x": -15.821,
+   "y": 24.314,
+   "km2": 2.1
+  },
+  {
+   "name": "Bettakote Lake",
+   "kn": "ಬೆಟ್ಟಕೋಟೆ ಕೆರೆ",
+   "x": 14.95,
+   "y": 23.52,
+   "km2": 1.49
+  },
+  {
+   "name": "Budigere Lake",
+   "kn": "ಬೂದಿಗೆರೆ ಕೆರೆ",
+   "x": 17.187,
+   "y": 16.363,
+   "km2": 1.45
+  },
+  {
+   "name": "Manchanabele reservoir",
+   "kn": "ಮಂಚನಬೆಲೆ ಜಲಾಶಯ",
+   "x": -27.431,
+   "y": -12.645,
+   "km2": 1.43
+  },
+  {
+   "name": "Yellamallappa Chetty Lake",
+   "kn": "ಯೆಲ್ಲಮಲ್ಲಪ್ಪ ಚೆಟ್ಟಿ ಕೆರೆ",
+   "x": 14.94,
+   "y": 2.979,
+   "km2": 1.38
+  },
+  {
+   "name": "Nelligudde Kere",
+   "kn": "ನೆಲ್ಲಿಗುಡ್ಡೆ ಕೆರೆ",
+   "x": -24.096,
+   "y": -19.588,
+   "km2": 1.35
+  },
+  {
+   "name": "Varthur Lake",
+   "kn": "ವರ್ತೂರು ಕೆರೆ",
+   "x": 16.164,
+   "y": -5.75,
+   "km2": 1.27
+  },
+  {
+   "name": "Kakolu Lake",
+   "kn": null,
+   "x": -8.263,
+   "y": 22.077,
+   "km2": 1.25
+  },
+  {
+   "name": "Hennagara Lake",
+   "kn": null,
+   "x": 7.711,
+   "y": -24.609,
+   "km2": 1.22
+  },
+  {
+   "name": "Bellandur Lake",
+   "kn": "ಬೆಳ್ಳಂದೂರು ಕೆರೆ",
+   "x": 8.884,
+   "y": -6.971,
+   "km2": 1.21
+  },
+  {
+   "name": "Bellandur Lake",
+   "kn": "ಬೆಳ್ಳಂದೂರು ಕೆರೆ",
+   "x": 7.833,
+   "y": -7.085,
+   "km2": 1.11
+  },
+  {
+   "name": "Muthanalluru Lake",
+   "kn": "ಮುತ್ತಾನಲ್ಲೂರು ಕೆರೆ",
+   "x": 15.058,
+   "y": -19.723,
+   "km2": 1.09
+  },
+  {
+   "name": "Nagadasanahalli Lake",
+   "kn": "ಅಮಾನಿಕೆರೆ",
+   "x": -2.009,
+   "y": 17.863,
+   "km2": 1.03
+  },
+  {
+   "name": "Bidaraguppe Lake",
+   "kn": null,
+   "x": 19.604,
+   "y": -22.034,
+   "km2": 0.97
+  },
+  {
+   "name": "Yelahanka Lake",
+   "kn": "ಯಲಹಂಕ ಕೆರೆ",
+   "x": 0.613,
+   "y": 12.444,
+   "km2": 0.96
+  },
+  {
+   "name": "Sarjapur Doddakere Lake",
+   "kn": null,
+   "x": 20.728,
+   "y": -14.304,
+   "km2": 0.79
+  },
+  {
+   "name": "Madiwala Lake",
+   "kn": "ಮಡಿವಾಳ ಕೆರೆ",
+   "x": 3.014,
+   "y": -10.193,
+   "km2": 0.74
+  },
+  {
+   "name": "Nanjapura Lake",
+   "kn": null,
+   "x": 4.561,
+   "y": -22.713,
+   "km2": 0.73
+  },
+  {
+   "name": "Savakanahalli",
+   "kn": null,
+   "x": 12.016,
+   "y": 29.447,
+   "km2": 0.71
+  },
+  {
+   "name": "Gummanahalli Lake",
+   "kn": null,
+   "x": 10.762,
+   "y": 15.516,
+   "km2": 0.57
+  },
+  {
+   "name": "Bagaluru Kere",
+   "kn": "ಬಾಗಲೂರು ಕೆರೆ",
+   "x": 7.383,
+   "y": 15.59,
+   "km2": 0.53
+  }
+ ]
+}

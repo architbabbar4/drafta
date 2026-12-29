@@ -1,0 +1,17 @@
+sku,name,category,price_inr,cost_inr,weight_kg,lead_time_days,stops_vehicle,on_hand,reserved,safety_stock
+ADC-01,Air dryer cartridge,Brakes and air,2000,1400,1.8,5,no,64,9,14
+BRC-02,Brake chamber,Brakes and air,2400,1720,4.2,6,yes,25,8,10
+RLV-03,Relay valve,Brakes and air,1800,1190,1.6,7,yes,14,3,10
+WSS-04,Wheel speed sensor,Brakes and air,950,590,0.2,8,no,30,4,8
+SLA-05,Slack adjuster,Brakes and air,1650,1130,3.4,5,yes,28,6,10
+BLS-06,Brake lining set,Brakes and air,4000,3080,9.5,4,no,72,12,20
+CLD-07,Clutch disc,Clutch,6000,4380,8.5,6,yes,16,4,6
+CRB-08,Clutch release bearing,Clutch,1450,960,1.4,6,yes,22,5,8
+CLB-09,Clutch booster,Clutch,6500,4810,5.6,9,yes,3,3,4
+SHA-10,Shock absorber,Steering and ride,2800,2070,6.8,5,no,26,6,8
+TRE-11,Tie rod end,Steering and ride,1350,880,2.1,6,yes,20,2,8
+TRB-12,Torque rod bush,Steering and ride,620,390,1.1,7,no,48,10,12
+WHS-13,Wheel hub seal,Steering and ride,380,225,0.3,5,no,90,14,20
+FNB-14,Fan belt,Engine and filters,750,480,0.6,3,yes,40,6,12
+FLF-15,Fuel filter,Engine and filters,520,325,0.7,3,no,85,18,24
+OLF-16,Oil filter,Engine and filters,450,285,0.9,3,no,96,20,24
