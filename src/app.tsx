@@ -11,7 +11,7 @@ export const store = createStore('first-light-a', browserStorage());
 type Spot = { x: number; z: number };
 const useMedia = (q: string) => useSyncExternalStore(useCallback((f) => { const m = matchMedia(q); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, [q]), () => matchMedia(q).matches);
 const inHash = (): SceneId | null => { const h = location.hash.slice(1) as SceneId; return SCENES.includes(h) ? h : null; };
-const NEXT: Record<SceneId, [SceneId, string]> = { opening: ['where', 'where to open'], where: ['parts', 'what goes on the shelf'], parts: ['demand', 'how much they need'], demand: ['orders', 'who goes first'], orders: ['call', 'the call'], call: ['yours', 'try your own data'], yours: ['call', 'see the call again'] };
+const NEXT: Record<SceneId, [SceneId, string]> = { opening: ['where', 'where to open'], where: ['parts', 'what goes on the shelf'], parts: ['demand', 'how much they need'], demand: ['orders', 'who goes first'], orders: ['call', 'the call'], call: ['yours', 'try your own data'], yours: ['where', 'where, with your numbers'] };
 
 export const App = () => {
   const app = useStore(store), m = app.model, phone = useMedia(TALL), still = useMedia('(prefers-reduced-motion: reduce)');
@@ -54,7 +54,15 @@ export const App = () => {
   useEffect(() => { if (world && ready) world.go(scene, scene === 'opening' ? 1.1 : 1.7); if (inHash() !== scene && !(scene === 'opening' && !location.hash)) history.replaceState(null, '', scene === 'opening' ? location.pathname + location.search : `#${scene}`); }, [world, ready, scene]);
   useEffect(() => { const h = () => { const s = inHash(); if (s) go(s); }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h); }, [go]);
   useEffect(() => { if (!world || scene !== 'opening') return; world.setAct(beat < 2 ? 0 : beat === 2 ? 1 : 2, beat < 2 ? 1.6 : beat === 2 ? 0.95 : 0.8); }, [world, ready, scene, beat]);
-  useEffect(() => { if (!ready || scene !== 'opening' || beat >= TITLE) return; const t = setTimeout(() => setBeat(beat + 1), BEATS[beat]); return () => clearTimeout(t); }, [ready, scene, beat]);
+  // The story keeps its own clock. It waits while the page is in a background tab or a panel is open, so nobody misses it.
+  const clock = useRef({ beat: -1, ms: 0 }), bar = useRef<HTMLDivElement>(null), left = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (scene !== 'opening' || beat >= TITLE) { clock.current = { beat: -1, ms: 0 }; return; } if (clock.current.beat !== beat) clock.current = { beat, ms: 0 };
+    const before = BEATS.slice(0, beat).reduce((a, b) => a + b, 0), all = BEATS.reduce((a, b) => a + b, 0); let last = 0, id = 0, said = -1;
+    const tell = () => { const at = Math.min(all, before + clock.current.ms), s = Math.max(1, Math.ceil((all - at) / 1000)); bar.current?.style.setProperty('--done', (at / all).toFixed(4)); if (s !== said) { said = s; if (left.current) left.current.textContent = `${s} s left`; bar.current?.setAttribute('aria-valuenow', String(Math.round((at / all) * 100))); bar.current?.setAttribute('aria-valuetext', `${s} seconds left`); } };
+    const tick = (now: number) => { if (last) clock.current.ms += Math.min(250, now - last); last = now; tell(); if (clock.current.ms >= BEATS[beat]!) setBeat(beat + 1); else id = requestAnimationFrame(tick); };
+    tell(); if (ready && !panel) id = requestAnimationFrame(tick); return () => cancelAnimationFrame(id);
+  }, [ready, scene, beat, panel]);
   const power = scene === 'opening' ? (beat >= 3 ? 1 : 0) : scene === 'yours' && dark ? 0 : 1, was = useRef(-1);
   useEffect(() => { if (!world || !ready) return; const truck = { x: world.stopped.x, z: world.stopped.z }, start = was.current < 0 && scene !== 'opening'; world.setView({ power, hour, sku, lifted: scene === 'demand' }, scene === 'opening' ? truck : was.current !== power ? here() : null, scene === 'opening' ? 10.5 : start ? 20 : power ? 13 : 24); if (was.current >= 0 && was.current !== power) click(1.5); was.current = power; }, [world, ready, power, hour, sku, scene]);
   useEffect(() => { if (world) { world.warnOn = warnings && scene !== 'parts' && scene !== 'orders' && scene !== 'opening'; } }, [world, warnings, scene]);
@@ -68,6 +76,8 @@ export const App = () => {
 
   /* ---------- hands ---------- */
   const nudge = useCallback((d: 1 | -1) => { if (scene === 'opening') { if (d > 0) { if (beat < TITLE) setBeat(TITLE); else go('where'); } return; } const n = SCENES[SCENES.indexOf(scene) + d]; if (n) go(n); }, [scene, beat, go]);
+  /** One press, one step. The second half of a double click would otherwise land on whatever button came next. */
+  const pressed = useRef(0), once = (f: () => void) => () => { const now = performance.now(); if (now - pressed.current < 450) return; pressed.current = now; f(); };
   const hit = useCallback((h: Hit) => {
     if (!h.tap) { setHover(h.order ?? h.part ?? h.site ?? h.area); return; } if (scene === 'opening') { if (beat < TITLE) setBeat(beat + 1); return; } if (panel && phone) { setPanel(null); return; } setOpened(null);
     if (scene === 'yours' && tool && h.at) { const p = toMap(h.at); from.current = p; const ok = tool === 'store' ? store.addSite(h.at) : store.addDemand(h.at, dropUnits); if (!ok) { from.current = null; setNotice({ tone: 'bad', title: 'That spot is off the map. Tap a little closer to the city.' }); } else { setNotice(null); setTool(null); setPickRaw(null); } return; }
@@ -103,7 +113,7 @@ export const App = () => {
         <header className="top"><button type="button" className="mark keep" onClick={() => go('opening')} title="Back to the start">First Light</button><nav className="keep" aria-label="Extras"><Do on={panel === 'assumed'} run={() => openPanel(panel === 'assumed' ? null : 'assumed')}>What we assumed</Do><Do on={panel === 'list'} run={() => openPanel('list')}>{phone ? 'List' : 'Plain list'}</Do>{!phone && <Do on={panel === 'about'} run={() => openPanel(panel === 'about' ? null : 'about')}>How this was built</Do>}<Do on={sound} run={() => { setSound(!sound); setSoundOn(!sound); }}>{sound ? 'Sound on' : 'Sound off'}</Do></nav></header>
         <div className="sheet" ref={sheet}>
           <main className="words" key={`${scene}-${scene === 'opening' ? Math.max(1, beat) : ''}-${pick?.kind ?? ''}-${pick?.id ?? ''}-${scene === 'yours' ? dark : ''}`}>
-            {area ? <AreaWords a={area} /> : site ? <SiteWords x={site} /> : <Say />}{scene === 'yours' && !area && !site && <Tools />}{story ? <p className="row skip"><Do run={() => setBeat(TITLE)}>Skip the story</Do></p> : null}
+            {area ? <AreaWords a={area} /> : site ? <SiteWords x={site} /> : <Say />}{scene === 'yours' && !area && !site && <Tools />}
           </main>
           {scene === 'where' && !m.noAnswer && <aside className="extra keep strip x-desk"><Desk /></aside>}
           {scene === 'demand' && <>{parts && <aside className="extra keep x-catalogue"><Catalogue /></aside>}<aside className="extra keep strip x-week"><Week /></aside></>}
@@ -111,7 +121,11 @@ export const App = () => {
           {scene === 'yours' && <aside className="extra keep strip x-desk"><Desk /></aside>}
           {phone && !story && scene !== 'opening' && <><Legend lines={legend} /><p className="row small"><Do run={() => openPanel('about')}>How this was built</Do></p></>}
         </div>
-                {!story && <button type="button" className="next keep" onClick={() => go(next[0])}><b>{scene === 'opening' ? 'Start' : 'Next'}</b><span>{next[1]}</span></button>}
+                <div className="onward keep">
+          {story ? <div ref={bar} className="playing" role="progressbar" aria-label="The story is playing" aria-valuemin={0} aria-valuemax={100}><span>Let the story play</span><b ref={left} /></div>
+            : <button type="button" className="next" onClick={once(() => go(next[0]))}><b>{scene === 'opening' ? 'Start' : 'Next'}</b><span>{next[1]}</span></button>}
+          {story ? <button type="button" className="back" onClick={once(() => setBeat(TITLE))}>Skip</button> : scene === 'opening' ? <button type="button" className="back" onClick={once(() => setBeat(0))}>Replay</button> : <button type="button" className="back" onClick={once(() => go(SCENES[SCENES.indexOf(scene) - 1]!))}>Back</button>}
+        </div>
         {!phone && !story && scene !== 'opening' && scene !== 'parts' && scene !== 'orders' && !parts && <div className="zoom keep" role="group" aria-label="Move the camera"><button type="button" aria-label="Closer" onClick={() => world?.zoom(-0.4)}>+</button><button type="button" aria-label="Further away" onClick={() => world?.zoom(0.4)}>−</button><button type="button" className="wide" onClick={() => world?.recentre()}>Recentre</button></div>}
         <div className="floor" ref={floor}>{!phone && !story && scene !== 'opening' && <aside className="legend-box keep" aria-label="What the lights mean"><Legend lines={legend} /></aside>}<div className="keep dial-box"><Dial /></div>
         <Foot /></div>

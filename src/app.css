@@ -17,7 +17,7 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.stage{position:fixed;inset:0;overflow:hidden;background:var(--ground);--floor:86px;--go:52px}
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--ground);--floor:89px;--go:52px}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wire{stroke:var(--text);stroke-width:1}
@@ -53,8 +53,13 @@ button,select,input{font:inherit;color:inherit}
 .do:hover{text-decoration-color:var(--green)} .do[aria-pressed=true]{color:var(--text);text-decoration:underline 2px var(--green)}
 .do.strong{font-weight:560;font-size:1.1em}
 /* The one way onward. Same shape and same spot in every scene. The title has no legend under it, so it stands a line higher. */
-.in-opening:not(.tall){--go:78px} .in-opening:not(.tall) .next{margin-bottom:26px}
-.next{position:absolute;z-index:3;left:var(--side);bottom:calc(var(--floor) + 14px);height:44px;display:flex;align-items:center;gap:.55em;padding:.1em 1.25em 0;border:1.5px solid var(--green);border-radius:99px;background:var(--ground);color:var(--green);font-size:1.1em;line-height:1;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s} .next b{font-weight:600} .next span{color:var(--text);transition:color .25s} .next:active{background:var(--green);color:var(--ground)} .next:active span{color:var(--ground)} @media (hover:hover){.next:hover{background:var(--green);color:var(--ground)} .next:hover span{color:var(--ground)}}
+.in-opening:not(.tall){--go:78px} .in-opening:not(.tall) .onward{margin-bottom:26px}
+.onward{position:absolute;z-index:3;left:var(--side);bottom:calc(var(--floor) + 14px);height:44px;display:flex;gap:10px;font-size:1.1em;line-height:1;white-space:nowrap}
+.next,.back,.playing{display:flex;align-items:center;gap:.55em;height:100%;padding:.1em 1.25em 0;border:1.5px solid var(--green);border-radius:99px;background:var(--ground);color:var(--green)} .next,.playing{min-width:17.2em} .next b,.playing b{font-weight:600} .next span{color:var(--text);transition:color .25s}
+.next,.back{appearance:none;font:inherit;line-height:1;cursor:pointer;transition:background .25s,color .25s} .back{min-width:5.7em;justify-content:center;font-weight:600}
+.next:active,.back:active{background:var(--green);color:var(--ground)} .next:active span{color:var(--ground)} @media (hover:hover){.next:hover,.back:hover{background:var(--green);color:var(--ground)} .next:hover span{color:var(--ground)}}
+/* Not a button, so not green: it fills up while the story plays, then the Start button takes its place. */
+.playing{--done:0;justify-content:space-between;color:var(--text);border-color:var(--text-3);background:linear-gradient(90deg,rgb(246 236 221/.24) calc(var(--done)*100%),rgb(246 236 221/.05) calc(var(--done)*100% + 1px)),var(--ground);cursor:default;animation:rise .72s .2s var(--glide) backwards} .playing b{font-variant-numeric:tabular-nums}
 .n{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:560;color:inherit;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -.09em 0 -.02em var(--green-2);transition:box-shadow .2s,color .2s}
 .n:hover,.n[aria-expanded=true]{color:var(--green);box-shadow:inset 0 -.09em 0 -.02em var(--green)}
 .roll{white-space:nowrap;font-variant-numeric:tabular-nums} .roll [aria-hidden]{user-select:none;-webkit-user-select:none}
@@ -134,7 +139,7 @@ select{field-sizing:content;appearance:none;background:none;border:0;border-bott
 .letter .facts{border-top:1px solid var(--line);padding-top:.7em;width:100%}
 
 /* ---------- words under the city, on a phone ---------- */
-.stage.tall{--side:20px;--base:16px}
+.stage.tall{--floor:111px;--side:20px;--base:16px}
 .tall .shade{background:linear-gradient(0deg,rgb(var(--dark)/.97) 0,rgb(var(--dark)/.93) 38%,rgb(var(--dark)/.5) 52%,rgb(var(--dark)/0) 64%),linear-gradient(180deg,rgb(var(--dark)/.8),rgb(var(--dark)/0) 11%)}
 .tall .sheet{display:flex;flex-direction:column;gap:1.5em;position:absolute;left:0;right:0;bottom:calc(var(--floor) + 8px + var(--go));height:calc(56dvh - var(--floor) - 8px - var(--go));overflow-y:auto;overscroll-behavior:contain;padding:18px var(--side) 30px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 20px calc(100% - 26px),transparent);mask:linear-gradient(transparent,#000 20px calc(100% - 26px),transparent)}
 .tall .words{position:static;width:auto;max-height:none;overflow:visible;-webkit-mask:none!important;mask:none!important;padding:0!important} .tall .head{font-size:clamp(2.1rem,10.8vw,5rem)} .tall .head.lesser{font-size:clamp(2rem,10vw,4.4rem)} .tall .title{font-size:clamp(5rem,27vw,13rem)} .tall .answer{font-size:1.2em}
@@ -142,12 +147,12 @@ select{field-sizing:content;appearance:none;background:none;border:0;border-bott
 .tall .top{top:max(12px,env(safe-area-inset-top))} .tall .top nav{gap:1.1em;font-size:.9em}
 .tall .foot{flex-wrap:wrap;justify-content:flex-start;font-size:.72em;gap:0 1em;line-height:1.35} .tall .floor{padding-bottom:max(8px,env(safe-area-inset-bottom))} .tall .dial{padding:0} .tall .dial-strip{width:max(200%,720px);margin-left:50%;left:calc(max(200%,720px)/-2 + 0px);transition:transform .7s var(--glide)} .tall .needle.fixed{left:50%;top:-4px}
 .tall .drawer{top:auto;left:0;width:auto;height:58dvh;padding:0 var(--side);background:var(--ground);border-top:1px solid var(--green-2);animation-name:up} @keyframes up{from{transform:translateY(60%);opacity:0}} .tall .opened{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto;padding-bottom:max(20px,env(safe-area-inset-bottom))} .tall .facts>div{grid-template-columns:8.2em 1fr} .tall .week-top{flex-direction:column;gap:.2em} .tall .bay{font-size:.62em;white-space:normal;width:7.4em} .tall .order{font-size:.84em} .tall .area{font-size:.84em} .tall .site{font-size:.86em} .tall .road{display:none}
-.tall.in-opening .sheet{justify-content:flex-end;height:auto;max-height:calc(100dvh - var(--floor) - var(--go) - 60px);-webkit-mask:none;mask:none} .tall .next{bottom:calc(var(--floor) + 6px);font-size:1.06em}
+.tall.in-opening .sheet{justify-content:flex-end;height:auto;max-height:calc(100dvh - var(--floor) - var(--go) - 60px);-webkit-mask:none;mask:none} .tall .onward{bottom:calc(var(--floor) + 6px);right:var(--side);font-size:1.06em} .tall .next,.tall .playing{flex:1;min-width:0;max-width:21em;padding-left:1.1em;padding-right:1.1em} .tall .back{min-width:4.95em;padding:.1em .9em 0}
 
 /* an ordinary laptop with a short browser window */
 @media (max-height:760px) and (min-height:521px){:root{--base:clamp(14px,2.2vh,16.5px)}.stage:not(.tall) .head{font-size:clamp(2rem,min(4.4vw,7.7vh),4.6rem)}.stage:not(.tall) .words{gap:.56em;max-height:calc(100dvh - var(--floor) - 16px - var(--go) - 54px)}.stage:not(.tall) .hour{gap:.45em}.stage:not(.tall) .hopes small{display:inline}}
 /* a phone on its side */
-@media (max-height:520px){:root{--base:14.5px}.stage{--go:42px}.next{height:34px;bottom:calc(var(--floor) + 8px)}.stage:not(.tall) .words{max-height:calc(100dvh - var(--floor) - var(--go) - 56px)}.stage:not(.tall) .floor{padding-bottom:5px}.stage:not(.tall) .legend-box{display:none}.stage:not(.tall) .head{font-size:2rem}.stage:not(.tall) .x-desk .aside{display:none}.stage:not(.tall) .desk-faders{grid-template-columns:repeat(3,1fr)}.stage:not(.tall) .x-catalogue{top:44px;max-height:40vh;overflow:auto}}
+@media (max-height:520px){:root{--base:14.5px}.stage{--go:42px}.onward{height:34px;bottom:calc(var(--floor) + 8px)}.in-opening:not(.tall){--go:42px}.in-opening:not(.tall) .onward{margin-bottom:0}.stage:not(.tall) .words{max-height:calc(100dvh - var(--floor) - var(--go) - 56px)}.stage:not(.tall) .floor{padding-bottom:5px}.stage:not(.tall) .legend-box{display:none}.stage:not(.tall) .head{font-size:2rem}.stage:not(.tall) .x-desk .aside{display:none}.stage:not(.tall) .desk-faders{grid-template-columns:repeat(3,1fr)}.stage:not(.tall) .x-catalogue{top:44px;max-height:40vh;overflow:auto}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
 /* ---------- before anything has loaded ---------- */
