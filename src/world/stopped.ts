@@ -17,6 +17,7 @@ export class Stopped {
     const beat = time % 1.15, on = still ? 0.8 : beat < 0.5 ? Math.min(1, beat * 14) : Math.max(0, 1 - (beat - 0.5) * 9); this.speck += (this.speckGoal - this.speck) * (still ? 1 : 1 - Math.exp(-3 * dt)); this.place.group.visible = distHere < 3; const L = this.place.lamps, u = L.u;
     u.uPlain!.value = 0.10 + this.dawn * 0.65; L.set(0, -4.75, 1.0, -5.4, 7.5, 0.95 * on); L.set(1, -4.75, 1.0, -3.2, 7.5, 0.95 * on); L.set(2, 4.6, 1.1, -5.4, 6, 0.6 * on); L.set(3, 4.6, 1.1, -3.2, 6, 0.6 * on);
     const near = this.place.group.visible && dist < 0.6 ? 1 : 0; [[-4.36, 0.97, -5.36], [-4.36, 0.97, -3.24], [4.33, 1.12, -5.43], [4.33, 1.12, -3.17]].forEach((p, i) => { this.place.world(p[0]!, p[1]!, p[2]!, this.v); this.flares.set(i, this.v, 1.25 * on * near, 0, 0.0125, 0.003); });
-    this.v.set(this.x, 0.03, this.z); this.flares.set(4, this.v, (1 - near) * (0.10 + 1.7 * on) * this.speck, 0, 0.06 + SCALE);
+    // From high up the blinker settles into one more steady city light.
+    const high = THREE.MathUtils.smoothstep(dist, 5, 20); this.v.set(this.x, 0.03, this.z); this.flares.set(4, this.v, (1 - near) * THREE.MathUtils.lerp(0.10 + 1.7 * on, 0.9, high) * this.speck, 0, 0.06 + SCALE);
   }
 }

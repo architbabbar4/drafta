@@ -129,7 +129,7 @@ export interface OrderModel {
 export interface Model {
   settings: Settings; sums: Sums; areas: AreaModel[]; sites: SiteModel[]; winner: SiteModel | null; runnerUp: SiteModel | null; chosen: SiteModel | null;
   noAnswer: 'no-sites' | 'no-demand' | null; parts: PartModel[]; opening: PartModel[]; openingUnits: number; winnerParts: PartModel[]; winnerOpening: PartModel[];
-  orders: OrderModel[]; now: number;
+  orders: OrderModel[]; now: number; /** Who buys, across the whole city. Every buyer is a business. */ buyers: AreaModel['buyers'];
   totals: { confirmed: number; unfulfilled: number; recovered: number; potential: number; revenue: number; ignored: number };
   handling: number; reachKm: number; week: { confirmed: number[]; recovered: number[] };
 }
@@ -228,8 +228,9 @@ export const compute = (data: Dataset, s: Settings, selectedSiteId: string | nul
   }).sort((a, b) => b.potential - a.potential || a.name.localeCompare(b.name));
   const parts = partsFor(sums, data.parts, chosen, s), winnerParts = chosen?.id === winner?.id ? parts : partsFor(sums, data.parts, winner, s);
   const opening = parts.filter((p) => p.stocked), growth = 1 + s.growth / 100;
+  const buyers = BUYERS.map((buyer) => { const units = areas.reduce((t, x) => t + (x.buyers.find((b) => b.buyer === buyer)?.units ?? 0), 0); return { buyer, units, share: potential > 0 ? units / potential : 0 }; }).sort((x, y) => y.units - x.units);
   return {
-    settings: s, sums, areas, sites, winner, runnerUp, chosen, noAnswer, parts, opening, openingUnits: opening.reduce((t, p) => t + p.openWith, 0), winnerParts, winnerOpening: winnerParts.filter((p) => p.stocked),
+    settings: s, sums, areas, buyers, sites, winner, runnerUp, chosen, noAnswer, parts, opening, openingUnits: opening.reduce((t, p) => t + p.openWith, 0), winnerParts, winnerOpening: winnerParts.filter((p) => p.stocked),
     ...queueFor(data, sums, chosen, s), totals: { ...raw, recovered: raw.unfulfilled * rate, potential, ignored: sums.ignored }, handling: handling(s), reachKm: reachKm(s.promise, handling(s), s.roadFactor, s.speed),
     week: { confirmed: sums.week.confirmed.map((v) => v * growth), recovered: sums.week.unfulfilled.map((v) => v * growth * rate) },
   };

@@ -44,11 +44,11 @@ export class City {
     const road = (rank: number) => this.mat(/* glsl */ `in vec3 vW; in vec2 vUv; out vec4 o; uniform vec2 uSite; uniform float uR, uFront, uOn, uRank;
       void main(){ float free = bare(vW.xz); if (free < .01) discard; float h = haze(vW), L = pool(vW.xz), d = distance(vW.xz, uSite), mid = 1. - abs(vUv.x - .5) * 2.; float big = 1. - uRank / 4.;
         float inside = (1. - smoothstep(uR - .22, uR + .02, d)) * step(d, uFront); float g = inside * uOn * (.12 + .5 * big * big) * (.5 + .5 * (1. - d / max(uR, .1))) + exp(-pow((d - uFront) / .3, 2.)) * uOn * step(d, uR + .05) * (.25 + .8 * big);
-        o = vec4(L * (.7 + .6 * mid) * mix(.42, 1., uRise) * h * (1. - .35 * inside * uOn), g * (.55 + .45 * mid) * h, (.0035 + .017 * big * big) * uAmbient * h * edge(vW.xz) + L * .01, 1.); o.rgb *= free; }`,
+        float seen = 1. - smoothstep(.75, 2.3, fwidth(vUv.x)); /* how much of a pixel the road fills */ o = vec4(mix(L * .3 * mix(.22, 1., uRise), L * (.7 + .6 * mid * seen) * mix(.42, 1., uRise), seen) * h * (1. - .35 * inside * uOn), g * (.55 + .45 * mix(.5, mid, seen)) * h * mix(.6, 1., seen), (.0035 + .017 * big * big) * mix(.5, 1., seen) * uAmbient * h * edge(vW.xz) + L * .01 * seen, 1.); o.rgb *= free; }`,
       { ...R, uRank: { value: rank } }, PLAIN_VERT, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -4 - (4 - rank) * 2 });
     const block = this.mat(/* glsl */ `in vec3 vW, vN; in vec3 vC; out vec4 o; void main(){ float h = haze(vW), top = step(.5, vN.y); float L = pool(vW.xz + vN.xz * .06); float up = vC.g;
         float wall = L * (.85 * pow(1. - up * .82, 2.)) * vC.r; float roof = pool(vW.xz) * .07; float sky = (.35 + .65 * max(dot(vN, normalize(vec3(-.5, .75, -.35))), 0.)) * vC.r;
-        o = vec4(mix(wall, roof, top) * h, 0., sky * .0125 * uAmbient * h * edge(vW.xz), 1.); }`  , {},
+        float off = smoothstep(9., 30., distance(vW, uCam)); o = vec4(mix(mix(wall, roof, top), L * .3, off) * h, 0., sky * mix(.0125, .0060, off) * uAmbient * h * edge(vW.xz), 1.); }`  , {},
       /* glsl */ `precision highp float; in vec3 position, normal; in vec4 color; in mat4 instanceMatrix; uniform mat4 modelMatrix, viewMatrix, projectionMatrix; uniform vec3 uClear[8]; out vec3 vW, vN, vC;
       void main(){ mat4 m = modelMatrix * instanceMatrix; vec4 w = m * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(m) * normal / vec3(dot(m[0].xyz, m[0].xyz), dot(m[1].xyz, m[1].xyz), dot(m[2].xyz, m[2].xyz))); vC = color.rgb; gl_Position = projectionMatrix * viewMatrix * w;
         vec2 c = m[3].xz; for (int i = 0; i < 8; i++) if (distance(c, uClear[i].xy) < uClear[i].z) gl_Position = vec4(2., 2., 2., 1.); }`);

@@ -59,6 +59,7 @@ export const ASSUMPTIONS: Assumption[] = [
   { id: 'growth', group: 'Demand', label: 'Demand growth', source: 'ours', number: n('growth', -50, 100, 5, (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`) },
   { id: 'daysCovered', group: 'Demand', label: 'Days a demand file covers', source: 'ours', note: 'Everything is scaled to a 30-day month. A longer file is scaled down by itself.', number: n('daysCovered', 7, 366, 1, (v) => `${num(v)} days`) },
   { id: 'searches', group: 'Demand', label: 'Searches, views and carts', source: 'case', text: 'Never added to demand. Looking is not ordering.' },
+  { id: 'buyers', group: 'Demand', label: 'Who buys', source: 'case', text: 'Only businesses: truck and bus fleets, the workshops that repair them, and parts shops. Nobody buys for a private car.' },
   { id: 'demoDemand', group: 'Demand', label: 'Demand in each area', source: 'demo', text: 'Invented, so the map has something to show. Swap in a real file under Your data.' },
 
   { id: 'weights', group: 'Choosing the site', label: 'What matters in a site', source: 'case', special: 'weights', note: 'Always adds up to 100.' },

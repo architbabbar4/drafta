@@ -33,7 +33,7 @@ const order = (f: (m: Model, x: OrderModel, s: Settings) => Explanation): Maker 
 
 /** Raw sums turned into a month, with growth. */
 const month = (m: Model, p?: { confirmed: number; unfulfilled: number }) => { const k = monthlyScale(m.settings); return { yes: (p?.confirmed ?? 0) * k, no: (p?.unfulfilled ?? 0) * k }; };
-const WHO = { fleet: 'Fleets', workshop: 'Workshops', retailer: 'Retailers' } as const;
+const WHO = { fleet: 'Fleets', workshop: 'Workshops', retailer: 'Parts shops' } as const;
 const buyerLines = (b: { buyer: keyof typeof WHO; units: number; share: number }[]): Line[] => b.filter((x) => x.units > 0).map((x) => ({ label: WHO[x.buyer], value: `${units(x.units)}, or ${percent(x.share)}` }));
 const demandFormula = 'confirmed units + (missed units × share we could win back)';
 
@@ -49,6 +49,7 @@ const MAKERS: Record<string, Maker> = {
     title: 'Missed orders we could win back', result: `${units(m.totals.recovered)} units`, formula: 'missed units × share we could win back',
     working: `${units(m.totals.unfulfilled)} × ${percent(m.settings.recovery / 100)} = ${units(m.totals.recovered)}`, inputs: [{ label: 'Missed units, checked', value: units(m.totals.unfulfilled) }, recoveryLine(m.settings), ...scaleLines(m.settings)], demo: true,
   }),
+  'total.buyers': (m) => ({ title: 'Who buys, across the city', result: m.buyers[0] && m.totals.potential > 0 ? `${WHO[m.buyers[0].buyer]}, mostly` : 'Nobody yet', formula: 'each group’s parts ÷ all parts wanted in the city', inputs: buyerLines(m.buyers), note: 'All three are businesses. This store never sells to the public.', demo: true }),
   reach: (m) => ({
     title: 'How far the store can promise', result: km(m.reachKm), formula: '(promise − time in the store) × speed ÷ road factor',
     working: `(${num(m.settings.promise)} − ${num(m.handling)}) min at ${num(m.settings.speed)} km/h ÷ ${m.settings.roadFactor} = ${km(m.reachKm)}`,

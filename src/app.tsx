@@ -3,7 +3,7 @@ import { browserStorage, contextOf, createStore, num, parseFile, plural, toMap, 
 import { useStore } from '@first-light/core/react';
 import { SCENES, TALL, World, type Hit, type SceneId } from './world/world';
 import { UiContext, Do, Foot, type Notice, type Panel, type Pick, type Ui } from './ui/bits';
-import { AreaWords, Ask, Catalogue, Desk, SAY, SiteWords, Week } from './ui/say';
+import { AreaWords, Ask, Catalogue, Desk, SAY, setGlow, SiteWords, Week } from './ui/say';
 import { Call } from './ui/call'; import { Tools, YoursWords } from './ui/yours'; import { About, Assumed, Legend, legendFor } from './ui/drawers'; import { PlainList } from './ui/list'; import { Opened } from './ui/opened'; import { Dial, STATION } from './ui/dial'; import { BEATS, Opening, TITLE } from './ui/opening'; import { Tags } from './ui/tags';
 import { click, setSound } from './sound';
 
@@ -11,7 +11,7 @@ export const store = createStore('first-light-a', browserStorage());
 type Spot = { x: number; z: number };
 const useMedia = (q: string) => useSyncExternalStore(useCallback((f) => { const m = matchMedia(q); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, [q]), () => matchMedia(q).matches);
 const inHash = (): SceneId | null => { const h = location.hash.slice(1) as SceneId; return SCENES.includes(h) ? h : null; };
-const NEXT: Record<SceneId, [SceneId, string] | null> = { opening: null, where: ['parts', 'Next: what goes on the shelf'], parts: ['demand', 'Next: how many people need it'], demand: ['orders', 'Next: who goes first'], orders: ['call', 'Next: the call'], call: ['yours', 'Next: try it with your data'], yours: ['call', 'See what it does to the call'] };
+const NEXT: Record<SceneId, [SceneId, string]> = { opening: ['where', 'where to open'], where: ['parts', 'what goes on the shelf'], parts: ['demand', 'how much they need'], demand: ['orders', 'who goes first'], orders: ['call', 'the call'], call: ['yours', 'try your own data'], yours: ['call', 'see the call again'] };
 
 export const App = () => {
   const app = useStore(store), m = app.model, phone = useMedia(TALL), still = useMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +41,7 @@ export const App = () => {
     if (import.meta.env.DEV || location.search.includes('look')) Object.assign(window, { __world: w, __store: store });
     w.still = still; w.setApp(store.get(), null); w.current = scene; w.labels.avoid = () => [...stage.current!.querySelectorAll('.words .line, .words > :not(.head):not(.title), .keep, .drawer')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
     canvas.current!.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost('The 3D city stopped, which can happen when a computer is busy. Reload the page to bring it back. Until then, here’s everything it was showing.'); });
-    w.onGlow = (v) => stage.current?.style.setProperty('--glow', v.toFixed(3)); setWorld(w);
+    w.onGlow = setGlow; setWorld(w);
     w.load(() => { // the lamps on the plain page and the lamps in the 3D scene blink together, so nobody sees the swap
       const first = document.getElementById('first'), beatNow = first?.getAnimations?.({ subtree: true })[0]?.currentTime; if (typeof beatNow === 'number') w.time = beatNow / 1000; first?.classList.add('gone'); setTimeout(() => first?.remove(), 900); setReady(true);
     }, () => {}).catch(() => { document.getElementById('first')?.remove(); setLost('Part of the 3D city didn’t load. Check your connection and reload. Until then, here’s everything it would have told you.'); });
@@ -103,7 +103,7 @@ export const App = () => {
         <header className="top"><button type="button" className="mark keep" onClick={() => go('opening')} title="Back to the start">First Light</button><nav className="keep" aria-label="Extras"><Do on={panel === 'assumed'} run={() => openPanel(panel === 'assumed' ? null : 'assumed')}>What we assumed</Do><Do on={panel === 'list'} run={() => openPanel('list')}>{phone ? 'List' : 'Plain list'}</Do>{!phone && <Do on={panel === 'about'} run={() => openPanel(panel === 'about' ? null : 'about')}>How this was built</Do>}<Do on={sound} run={() => { setSound(!sound); setSoundOn(!sound); }}>{sound ? 'Sound on' : 'Sound off'}</Do></nav></header>
         <div className="sheet" ref={sheet}>
           <main className="words" key={`${scene}-${scene === 'opening' ? Math.max(1, beat) : ''}-${pick?.kind ?? ''}-${pick?.id ?? ''}-${scene === 'yours' ? dark : ''}`}>
-            {area ? <AreaWords a={area} /> : site ? <SiteWords x={site} /> : <Say />}{scene === 'yours' && !area && !site && <Tools />}{story ? <p className="row skip"><Do run={() => setBeat(TITLE)}>Skip the story</Do></p> : next && !(scene === 'yours' && dark) && <p className="row next"><Do className="strong" run={() => go(next[0])}>{next[1]}</Do></p>}
+            {area ? <AreaWords a={area} /> : site ? <SiteWords x={site} /> : <Say />}{scene === 'yours' && !area && !site && <Tools />}{story ? <p className="row skip"><Do run={() => setBeat(TITLE)}>Skip the story</Do></p> : null}
           </main>
           {scene === 'where' && !m.noAnswer && <aside className="extra keep strip x-desk"><Desk /></aside>}
           {scene === 'demand' && <>{parts && <aside className="extra keep x-catalogue"><Catalogue /></aside>}<aside className="extra keep strip x-week"><Week /></aside></>}
@@ -111,7 +111,8 @@ export const App = () => {
           {scene === 'yours' && <aside className="extra keep strip x-desk"><Desk /></aside>}
           {phone && !story && scene !== 'opening' && <><Legend lines={legend} /><p className="row small"><Do run={() => openPanel('about')}>How this was built</Do></p></>}
         </div>
-                {!phone && !story && scene !== 'opening' && scene !== 'parts' && scene !== 'orders' && !parts && <div className="zoom keep" role="group" aria-label="Move the camera"><button type="button" aria-label="Closer" onClick={() => world?.zoom(-0.4)}>+</button><button type="button" aria-label="Further away" onClick={() => world?.zoom(0.4)}>−</button><button type="button" className="wide" onClick={() => world?.recentre()}>Recentre</button></div>}
+                {!story && <button type="button" className="next keep" onClick={() => go(next[0])}><b>{scene === 'opening' ? 'Start' : 'Next'}</b><span>{next[1]}</span></button>}
+        {!phone && !story && scene !== 'opening' && scene !== 'parts' && scene !== 'orders' && !parts && <div className="zoom keep" role="group" aria-label="Move the camera"><button type="button" aria-label="Closer" onClick={() => world?.zoom(-0.4)}>+</button><button type="button" aria-label="Further away" onClick={() => world?.zoom(0.4)}>−</button><button type="button" className="wide" onClick={() => world?.recentre()}>Recentre</button></div>}
         <div className="floor" ref={floor}>{!phone && !story && scene !== 'opening' && <aside className="legend-box keep" aria-label="What the lights mean"><Legend lines={legend} /></aside>}<div className="keep dial-box"><Dial /></div>
         <Foot /></div>
         {panel === 'assumed' && <Assumed />}{panel === 'about' && <About />}{panel === 'list' && <PlainList />}<Opened />

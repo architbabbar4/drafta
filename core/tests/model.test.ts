@@ -127,6 +127,7 @@ describe('every number can be opened', () => {
     const e = explain(id && ref.includes('.') && !ref.startsWith('total') ? `${ref}:${id}` : ref, m)!;
     expect(e.title && e.result && e.formula).toBeTruthy(); expect(JSON.stringify(e)).not.toMatch(/NaN|undefined|Infinity/);
   });
+  it('splits the whole city between three kinds of business', () => { expect(m.buyers.length).toBe(3); expect(m.buyers.reduce((t, b) => t + b.units, 0)).toBeCloseTo(m.totals.potential, 6); expect(m.buyers.reduce((t, b) => t + b.share, 0)).toBeCloseTo(1, 9); });
   it('explains the same totals the model uses', () => {
     const top = m.areas[0]!, p = top.topParts[0]!; const plain = (ref: string) => Number(explain(ref, m)!.result.replace(/,/g, '')); expect(plain(`area.part:${top.id}|${p.sku}`)).toBeCloseTo(p.units, 1);
     expect(explain(`site.opening:${m.winner!.id}`, m)!.result).toBe(`${num(m.openingUnits)} pieces`); expect(explain(`site.safety:${m.winner!.id}`, m)!.result).toBe('32%'); expect(explain('faster', m)!.result).toBe('3 km/h');

@@ -36,6 +36,9 @@ export class Rig {
   /** 0 when still, 1 in full flight. */
   get travel() { return Math.min(1, (Math.abs(this.goal.dist - this.now.dist) + Math.hypot(this.goal.x - this.now.x, this.goal.z - this.now.z) / Math.exp(this.now.dist)) / 1.2); }
 
+  /** How far from landing, turning included. Name tags wait for this to be small. */
+  get landing() { return this.travel + Math.abs(this.goal.az - this.now.az) * 0.8 + Math.abs(this.goal.el - this.now.el) * 0.8; }
+
   update(dt: number, aspect: number, still: boolean) {
     this.paceNow += (this.pace - this.paceNow) * (1 - Math.exp(-3 * dt));
     const k = still ? 1 : 1 - Math.exp(-this.paceNow * 1.9 * dt);

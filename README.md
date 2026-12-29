@@ -1,8 +1,8 @@
 # First Light
 
-5:20 am. A truck dies on Tumkur Road. Where is the part it needs?
+5:20 am. A company truck dies on Tumkur Road, and its business stops with it. Where is the part it needs?
 
-First Light is a live 3D map of Bengaluru that helps decide where to open a first dark store for truck parts, what to stock, how much demand to expect, and which orders go first. Every light on the map is a part somebody wants. Change a number and the city changes.
+First Light is a live 3D map of Bengaluru that helps decide where to open a first dark store for truck parts, what to stock, how much demand to expect, and which orders go first. Every buyer is a business: a fleet, a workshop or a parts shop. Every light on the map is a part one of them wants. Change a number and the city changes.
 
 **A concept for ZF by Archit Babbar. Not an official ZF product.**
 

@@ -16,19 +16,19 @@ export interface LightView {
 const VERT = /* glsl */ `precision highp float; precision highp sampler2D;
   in vec3 position; in float aOn; in float aArea; in float aMissed; in float aSeed; in float aFlash;
   uniform mat4 modelViewMatrix, projectionMatrix; uniform sampler2D uAreas; uniform float uTime, uPx, uMin, uMax, uSize, uLift, uStill, uFog, uHide, uFew; uniform vec3 uClear[8];
-  out float vHeat; out float vRing; out float vOn;
+  out float vHeat; out float vRing; out float vOn; out float vCore; uniform float uFine;
   void main(){
     vec4 a = texelFetch(uAreas, ivec2(int(aArea + .5), 0), 0); // served, heat, focus, spare
-    float up = aMissed * uLift * (1.1 + .9 * aSeed); vec4 mv = modelViewMatrix * vec4(position + vec3(0., up, 0.), 1.0); gl_Position = projectionMatrix * mv;
-    float breath = .5 + .5 * sin(uTime * 1.15 + aArea * 2.1 + aSeed * .9); float waiting = mix(.62, mix(.24, 1.0, breath * breath * (3. - 2. * breath)), 1. - uStill);
-    float d = -mv.z, on = aOn * mix(waiting, 1.0, a.x) * a.z * smoothstep(.02, .10, d); if (uHide > 0.) for (int i = 0; i < 8; i++) on *= mix(1., smoothstep(uClear[i].z, uClear[i].z * 1.25, distance(position.xz, uClear[i].xy)), uHide); vOn = on; float raw = uSize * uPx / d * (1. + aFlash * 1.4) * (1. + uFew), px = clamp(raw, uMin, uMax);
-    gl_PointSize = on < .004 ? 0. : px * (1. + aMissed * uLift * .9); if (on < .004) gl_Position = vec4(2., 2., 2., 1.);
-    vHeat = (.34 + 1.05 * a.y) * (.75 + .5 * aSeed) * on * (1. + aFlash * 2.2) * min(1., .45 + .55 * raw / uMin) * exp(-d * uFog) * (1. + uFew * 1.3); vRing = aMissed * uLift; }`;
-const FRAG = /* glsl */ `precision highp float; in float vHeat; in float vRing; in float vOn; out vec4 o; uniform float uCore;
+    float up = aMissed * uLift * (1.1 + .9 * aSeed); vec4 mv = modelViewMatrix * vec4(position + vec3(0., up, 0.), 1.0); mv.xyz *= 1. - .35 * smoothstep(3., 14., -mv.z) / max(-mv.z, 1.); gl_Position = projectionMatrix * mv; // from high up, nothing tiny gets in front of a light
+    float breath = .5 + .5 * sin(uTime * .85 + aArea * 2.1); float waiting = mix(.58, mix(.42, .74, breath), 1. - uStill); // a whole area breathes together
+    float d = -mv.z, on = aOn * mix(waiting, 1.0, a.x) * a.z * smoothstep(.02, .10, d); if (uHide > 0.) for (int i = 0; i < 8; i++) on *= mix(1., smoothstep(uClear[i].z, uClear[i].z * 1.25, distance(position.xz, uClear[i].xy)), uHide); vOn = on; float raw = uSize * uPx / d * (1. + aFlash * 1.4) * (1. + uFew), px = clamp(raw, uMin, uMax), sigma = max(px * .118, uFine), full = max(px, sigma * 6.4 + 1.); px = mix(full, max(full, px * 1.9), aMissed * uLift); vCore = px * px / (8. * sigma * sigma);
+    gl_PointSize = on < .004 ? 0. : px; if (on < .004) gl_Position = vec4(2., 2., 2., 1.);
+    vHeat = (.34 + 1.05 * a.y) * (.75 + .5 * aSeed) * on * (1. + aFlash * 2.2) * min(1., .45 + .55 * raw / uMin) * exp(-d * uFog) * (1. + uFew * 1.3) * mix(.37, 1., smoothstep(1., 2.4, px * .118 / uFine)); vRing = aMissed * uLift; }`;
+const FRAG = /* glsl */ `precision highp float; in float vHeat; in float vRing; in float vOn; in float vCore; out vec4 o;
   void main(){ vec2 p = gl_PointCoord * 2. - 1.; float r = dot(p, p); if (r > 1.) discard; float s = sqrt(r);
-    float dot_ = exp(-r * uCore) + .07 * pow(1. - s, 2.); float ring = smoothstep(.16, .0, abs(s - .68)) * .62; o = vec4(vHeat * mix(dot_, ring, vRing), 0., 0., 1.); }`;
+    float dot_ = exp(-r * vCore) + .05 * pow(1. - s, 2.); float ring = smoothstep(.16, .0, abs(s - .68)) * .62; o = vec4(vHeat * mix(dot_, ring, vRing), 0., 0., 1.); }`;
 const POOL_VERT = /* glsl */ `precision highp float; precision highp sampler2D; in vec3 position; in float aOn; in float aArea; in float aSeed; in float aFlash; uniform sampler2D uAreas; uniform vec4 uRect; uniform float uTime, uStill, uRadius, uSide, uFew; out float vHeat;
-  void main(){ vec4 a = texelFetch(uAreas, ivec2(int(aArea + .5), 0), 0); float b = .5 + .5 * sin(uTime * 1.15 + aArea * 2.1 + aSeed * .9), w = mix(.62, mix(.24, 1.0, b * b * (3. - 2. * b)), 1. - uStill), on = aOn * mix(w, 1.0, a.x) * a.z;
+  void main(){ vec4 a = texelFetch(uAreas, ivec2(int(aArea + .5), 0), 0); float b = .5 + .5 * sin(uTime * .85 + aArea * 2.1), w = mix(.58, mix(.42, .74, b), 1. - uStill), on = aOn * mix(w, 1.0, a.x) * a.z;
     vec2 q = (position.xz - uRect.xy) * uRect.zw; gl_Position = on < .004 ? vec4(2., 2., 2., 1.) : vec4(q * 2. - 1., 0., 1.); gl_PointSize = uRadius * 2. * uRect.z * uSide; vHeat = (.4 + .9 * a.y) * on * (1. + aFlash) * (1. + uFew * 3.); }`;
 const POOL_FRAG = /* glsl */ `precision highp float; in float vHeat; out vec4 o; uniform float uGain; void main(){ vec2 p = gl_PointCoord * 2. - 1.; float r = dot(p, p); if (r > 1.) discard; o = vec4(vHeat * uGain * (exp(-r * 5.) - .0067), 0., 0., 1.); }`;
 
@@ -40,7 +40,7 @@ export class Lights {
   /** When only a few lights are being shown (one part, one hour), each one shines a little harder so they can be found. */ private few = { value: 0 }; private fewGoal = 0;
   readonly areasTex = new THREE.DataTexture(new Float32Array(MAX_AREAS * 4), MAX_AREAS, 1, THREE.RGBAFormat, THREE.FloatType);
   private ids: string[] = []; private areaNow = new Float32Array(MAX_AREAS * 4); private areaGoal = new Float32Array(MAX_AREAS * 4);
-  private n = 0; private on = new Float32Array(0); private goal = new Float32Array(0); private wait = new Float32Array(0); private flash = new Float32Array(0); private flashGoal = new Float32Array(0);
+  private n = 0; private mid = new Float32Array(0); private on = new Float32Array(0); private goal = new Float32Array(0); private wait = new Float32Array(0); private flash = new Float32Array(0); private flashGoal = new Float32Array(0);
   private grow = new Float32Array(0); private rec = new Float32Array(0); private missed = new Uint8Array(0); private hour = new Float32Array(0); private sku: string[] = []; private pos = new Float32Array(0);
   private busy = 0; private dataKey: unknown = null; private scaleKey = 0;
   private pool = new THREE.Scene(); private poolCam = new THREE.Camera(); private poolMat: THREE.RawShaderMaterial; private poolPoints: THREE.Points;
@@ -49,7 +49,7 @@ export class Lights {
   constructor(private streets: StreetPoints) {
     const u = { uAreas: { value: this.areasTex }, uTime: { value: 0 }, uStill: { value: 0 }, uFew: this.few };
     const add = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } as const;
-    this.points = new THREE.Points(new THREE.BufferGeometry(), new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, ...add, uniforms: { ...u, uPx: { value: 1000 }, uMin: { value: 2 }, uMax: { value: 60 }, uSize: { value: 0.09 }, uLift: { value: 0 }, uCore: { value: 9 }, uFog: { value: 0.0045 }, uHide: { value: 0 }, uClear: { value: Array.from({ length: 8 }, () => new THREE.Vector3(999, 999, 0)) } } }));
+    this.points = new THREE.Points(new THREE.BufferGeometry(), new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, ...add, uniforms: { ...u, uPx: { value: 1000 }, uMin: { value: 2 }, uMax: { value: 60 }, uSize: { value: 0.09 }, uLift: { value: 0 }, uFine: { value: 0.7 }, uFog: { value: 0.0045 }, uHide: { value: 0 }, uClear: { value: Array.from({ length: 8 }, () => new THREE.Vector3(999, 999, 0)) } } }));
     this.points.frustumCulled = false; this.points.renderOrder = 5;
     const rt = (w: number, h: number) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, colorSpace: THREE.NoColorSpace, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.far = rt(1056, 1120); this.near = rt(640, 640);
@@ -79,7 +79,7 @@ export class Lights {
     }
     const all = rows.flat(), n = all.length, taken = new Set<number>(); this.n = n;
     const pos = new Float32Array(n * 3), area = new Float32Array(n), missed = new Float32Array(n), seed = new Float32Array(n);
-    this.on = new Float32Array(n); this.goal = new Float32Array(n); this.wait = new Float32Array(n); this.flash = new Float32Array(n); this.flashGoal = new Float32Array(n); this.grow = new Float32Array(n); this.rec = new Float32Array(n); this.missed = new Uint8Array(n); this.hour = new Float32Array(n); this.sku = new Array(n); this.pos = pos;
+    this.on = new Float32Array(n); this.mid = new Float32Array(n); this.goal = new Float32Array(n); this.wait = new Float32Array(n); this.flash = new Float32Array(n); this.flashGoal = new Float32Array(n); this.grow = new Float32Array(n); this.rec = new Float32Array(n); this.missed = new Uint8Array(n); this.hour = new Float32Array(n); this.sku = new Array(n); this.pos = pos;
     let i = 0;
     model.sums.areas.slice(0, MAX_AREAS).forEach((a, ai) => {
       const list = rows[ai]!.sort((p, q) => Math.floor(p.grow) - Math.floor(q.grow) || p.seed - q.seed), spots = this.streets.near(a.x, a.z, list.length, 31 + ai * 17, taken);
@@ -101,21 +101,22 @@ export class Lights {
       if (view.sku && this.sku[i] !== view.sku) g *= 0.05;
       if (view.hour !== null) { let d = Math.abs(this.hour[i]! - view.hour); d = Math.min(d, 168 - d); f = g * Math.max(0, 1 - d / 1.6); g *= 0.13 + 0.87 * f; }
       g *= view.power;
-      if (Math.abs(g - this.goal[i]!) > 1e-4) { this.goal[i] = g; this.wait[i] = from ? Math.hypot(this.pos[i * 3]! - from.x, this.pos[i * 3 + 2]! - from.z) / speed + Math.random() * 0.12 : 0; }
+      if (Math.abs(g - this.goal[i]!) > 1e-4) { this.goal[i] = g; this.wait[i] = from ? Math.hypot(this.pos[i * 3]! - from.x, this.pos[i * 3 + 2]! - from.z) / speed : 0; }
       this.flashGoal[i] = f;
     }
     this.lit = lit; this.busy = 6; this.fewGoal = view.sku ? 1 : view.hour !== null ? 0.35 : 0;
   }
   private snapshot() { const m = new Map<string, number>(); for (let i = 0; i < this.n; i += 1) { const k = `${this.pos[i * 3]!.toFixed(2)},${this.pos[i * 3 + 2]!.toFixed(2)}`; m.set(k, Math.max(m.get(k) ?? 0, this.on[i]!)); } return m; }
-  private restore(m: Map<string, number>) { if (m.size) for (let i = 0; i < this.n; i++) this.on[i] = this.goal[i] = m.get(`${this.pos[i * 3]!.toFixed(2)},${this.pos[i * 3 + 2]!.toFixed(2)}`) ?? 0; }
+  private restore(m: Map<string, number>) { if (m.size) for (let i = 0; i < this.n; i++) this.on[i] = this.mid[i] = this.goal[i] = m.get(`${this.pos[i * 3]!.toFixed(2)},${this.pos[i * 3 + 2]!.toFixed(2)}`) ?? 0; }
 
   update(dt: number, time: number, still: boolean, lifted: number, px: number, dpr: number, dist: number) {
     if (this.busy > 0) {
-      const k = still ? 1 : 1 - Math.exp(-7.5 * dt), kf = still ? 1 : 1 - Math.exp(-11 * dt); let moving = false;
+      const k = still ? 1 : 1 - Math.exp(-7.2 * dt), kf = still ? 1 : 1 - Math.exp(-6 * dt); let moving = false;
       for (let i = 0; i < this.n; i++) {
         if (this.wait[i]! > 0 && !still) { this.wait[i]! -= dt; moving = true; continue; }
-        const d = this.goal[i]! - this.on[i]!, f = this.flashGoal[i]! - this.flash[i]!;
-        if (Math.abs(d) > 0.002) { this.on[i]! += d * k; moving = true; } else this.on[i] = this.goal[i]!;
+        this.mid[i]! += (this.goal[i]! - this.mid[i]!) * k; // two steps, so a light starts as gently as it settles
+        const d = this.mid[i]! - this.on[i]!, f = this.flashGoal[i]! - this.flash[i]!;
+        if (Math.abs(d) > 0.002 || Math.abs(this.goal[i]! - this.mid[i]!) > 0.002) { this.on[i]! += d * k; moving = true; } else this.on[i] = this.mid[i] = this.goal[i]!;
         if (Math.abs(f) > 0.002) { this.flash[i]! += f * kf; moving = true; } else this.flash[i] = this.flashGoal[i]!;
       }
       if (moving) this.busy = 6; else this.busy--;
@@ -124,7 +125,7 @@ export class Lights {
     const ka = still ? 1 : 1 - Math.exp(-3.2 * dt), tex = this.areasTex.image.data as Float32Array;
     for (let i = 0; i < this.ids.length * 4; i++) { this.areaNow[i]! += (this.areaGoal[i]! - this.areaNow[i]!) * ka; tex[i] = this.areaNow[i]!; } this.areasTex.needsUpdate = true;
     this.few.value += (this.fewGoal - this.few.value) * ka; const u = this.points.material.uniforms; u.uTime!.value = time; u.uStill!.value = still ? 1 : 0; u.uPx!.value = px; u.uLift!.value += (lifted - u.uLift!.value) * ka;
-    u.uHide!.value = 1 - THREE.MathUtils.smoothstep(dist, 0.5, 1.6); const close = THREE.MathUtils.smoothstep(dist, 3, 26); u.uMin!.value = (2.6 + 1.2 * u.uLift!.value) * dpr; u.uMax!.value = 46 * dpr; u.uSize!.value = THREE.MathUtils.lerp(0.05, 0.11, close);
+    u.uHide!.value = 1 - THREE.MathUtils.smoothstep(dist, 0.5, 1.6); const close = THREE.MathUtils.smoothstep(dist, 3, 26); u.uMin!.value = (2.6 + 1.2 * u.uLift!.value) * dpr; u.uMax!.value = 46 * dpr; u.uFine!.value = Math.max(0.63, 0.38 * dpr); u.uSize!.value = THREE.MathUtils.lerp(0.05, 0.11, close);
   }
   /** Draw the pools of light the lamps throw on the ground: once for the whole city, once sharp around the camera. */
   drawPools(r: THREE.WebGLRenderer, cx: number, cz: number, span: number) {

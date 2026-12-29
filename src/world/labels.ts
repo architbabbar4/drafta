@@ -9,12 +9,13 @@ export class Labels {
   /** Screen rectangles that words must keep out of. */
   avoid: () => DOMRect[] = () => []; private keepOut: DOMRect[] = [];
   register(id: string, spec: LabelSpec | null) { if (!spec) { this.items.delete(id); return; } const old = this.items.get(id); this.items.set(id, { x: 0, y: 0, w: 0, h: 0, shown: 0, seen: false, ...(old?.el === spec.el ? old : {}), ...spec }); this.sized = 0; }
+  /** Tags stay out of the way while the camera is flying, then come in where they belong. */ hush = false;
   update(cam: THREE.PerspectiveCamera, W: number, H: number, dt: number, still: boolean) {
     if (this.sized-- <= 0) { this.items.forEach((l) => { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }); this.keepOut = this.avoid(); this.sized = 24; }
     const placed: { x: number; y: number; w: number; h: number }[] = this.keepOut.map((r) => ({ x: r.left - 6, y: r.top - 4, w: r.width + 12, h: r.height + 8 }));
     const list = [...this.items.values()].sort((a, b) => b.weight - a.weight), k = still ? 1 : 1 - Math.exp(-14 * dt);
     for (const l of list) {
-      const p = l.at(); let ok = false, sx = 0, sy = 0, bx = 0, by = 0;
+      const p = this.hush ? null : l.at(); let ok = false, sx = 0, sy = 0, bx = 0, by = 0;
       if (p) {
         this.v.copy(p).project(cam); sx = (this.v.x * 0.5 + 0.5) * W; sy = (-this.v.y * 0.5 + 0.5) * H; ok = this.v.z < 1 && sx > -20 && sx < W + 20 && sy > 0 && sy < H;
         if (ok) { // try the preferred side, then the others

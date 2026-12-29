@@ -23,11 +23,11 @@ export class World {
   current: SceneId = 'opening'; act = 0; private app: AppState | null = null; private view: LightView = { power: 0, hour: null, sku: null, lifted: false }; private lifted = 0; private reachFront = 0; private reachId = ''; reachGoal = 0; private green = 0; greenGoal = 0; /** In The call the store's light grows until it's the one you see. */ private alone = 0; private flight: Pose[] = []; private pace = 1.7; private dim = 1; dimGoal = 1; private black = 1;
   /** Room the words need, as a share of the screen, so the map can step aside. */ aside = 0;
   W = 1; H = 1; private dpr = 1; private slow = 0; private frames = 0; fps = 60; held = { x: 0, y: 0.06, d: 0.036, k: 1 };
-  onPick: (hit: Hit) => void = () => {}; onNudge: (dir: 1 | -1) => void = () => {}; /** Share of the city that is switched on, for the headline. */ onGlow: (v: number) => void = () => {}; private glowSent = -1;
+  onPick: (hit: Hit) => void = () => {}; onNudge: (dir: 1 | -1) => void = () => {}; /** Share of the city that is switched on, for the headline. */ onGlow: (v: number) => void = () => {}; private glowSent = -1; private wide: [number, number] = [0, 0];
 
   constructor(readonly canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false }); this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace; this.renderer.autoClear = false;
-    this.rig = new Rig({ x: 0, y: 0, z: 0, dist: 80, az: 0, el: 0.7, fov: 34, shiftX: 0, shiftY: 0 }); this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.inks = new Inks(this.renderer, this.dpr > 1.5 ? 2 : 4); this.scene.add(this.beams.group, this.flares.points, this.warn); this.resize(); new ResizeObserver(() => this.resize()).observe(canvas.parentElement ?? canvas); this.listen();
+    this.rig = new Rig({ x: 0, y: 0, z: 0, dist: 80, az: 0, el: 0.7, fov: 34, shiftX: 0, shiftY: 0 }); this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.inks = new Inks(this.renderer, 4); this.scene.add(this.beams.group, this.flares.points, this.warn); this.resize(); new ResizeObserver(() => this.resize()).observe(canvas.parentElement ?? canvas); this.listen();
   }
   /** First the truck and the dark, so the story can start. Then the city. Then the store and its parts. */
   async load(onStory: () => void, onCity: () => void) {
@@ -46,19 +46,19 @@ export class World {
 
   pose(s: SceneId): Pose {
     const a = this.W / this.H, p = this.portrait, wide = Math.min(1, Math.max(0, (a - 1.3) / 0.7)), c = this.app?.model.chosen, k = this.aside;
-    const city: Pose = p ? { x: 0.5, y: 0, z: 0.5, dist: 122, az: 0, el: 0.98, fov: 34, shiftX: 0, shiftY: 0.21 } : { x: 1, y: 0, z: -0.5, dist: 83 - wide * 5, az: -0.2, el: 0.58, fov: 34, shiftX: 0.205 - k * 0.2, shiftY: 0.125 };
-    const at = this.shop?.place, side = p ? 0 : 0.212 - k * 0.2, up = p ? 0.23 : 0.055;
+    const city: Pose = p ? { x: 0.5, y: 0, z: 0.5, dist: 122, az: 0, el: 0.98, fov: 34, shiftX: 0, shiftY: 0.24 } : { x: 1, y: 0, z: -0.5, dist: 83 - wide * 5, az: -0.2, el: 0.58, fov: 34, shiftX: 0.205 - k * 0.2, shiftY: 0.125 };
+    const at = this.shop?.place, side = p ? 0 : 0.212 - k * 0.2, up = p ? 0.25 : 0.055;
     switch (s) {
       case 'opening': {
         const t = this.stopped; if (!t) return city; if (this.act === 0) return t.place.pose(-3.2, 2.2, -4.3, p ? 25 : 17, -Math.PI / 2 - 0.62, 0.085, 34, p ? 0 : 0.18, p ? 0.17 : -0.02);
         if (this.act === 1) return { x: t.x, y: 0, z: t.z, dist: p ? 5 : 3.2, az: -0.5, el: 1.5, fov: 34, shiftX: p ? 0 : 0.12, shiftY: p ? 0.12 : 0.02 };
         return p ? { ...city, dist: 136 } : { ...city, dist: 90, el: 0.72, az: -0.08, shiftY: 0.06 };
       }
-      case 'parts': return at ? at.pose(0, 2.42, -2.7, p ? 8.9 / a : Math.max(15.4 / a, 10.4), p ? 0 : -0.10, p ? 0.10 : 0.13, 34, side, up) : city;
+      case 'parts': return at ? at.pose(0, 2.42, -2.7, p ? 9.35 / a : Math.max(15.4 / a, 10.4), p ? 0 : -0.10, p ? 0.10 : 0.13, 34, side, up) : city;
       case 'demand': return p ? { ...city, dist: 128, el: 1.02 } : { ...city, az: 0.1, el: 0.72, dist: 90 - wide * 5, shiftY: 0.13 };
-      case 'orders': { if (!at) return city; const m = curve(14 + this.along); return p ? at.pose(m.x, 0.3, m.z, 70, -1.45, 0.9, 34, -0.13, 0.285) : at.pose(m.x, 0.3, m.z, 56 * Math.max(1, 1.45 / a), -1.3, 0.85, 34, 0.08 - k * 0.12, 0.015); }
-      case 'call': { const x = c?.x ?? 0, z = c?.z ?? 0; return p ? { ...city, x: x * 0.7, z: z * 0.7, dist: 96, el: 0.9, shiftY: 0.30 } : { x: x + 2.5, y: 0, z: z + 1.5, dist: 46, az: -0.34, el: 0.52, fov: 34, shiftX: 0.22 - k * 0.1, shiftY: 0.04 }; }
-      case 'yours': return p ? { ...city, dist: 122, el: 1.12, shiftY: 0.24 } : { ...city, az: 0, el: 0.9, dist: 98 - wide * 5, shiftY: 0.115, x: 0.5, z: 0 };
+      case 'orders': { if (!at) return city; const m = curve(14 + this.along); return p ? at.pose(m.x, 0.3, m.z, 74, -1.45, 0.9, 34, -0.13, 0.312) : at.pose(m.x, 0.3, m.z, 56 * Math.max(1, 1.45 / a), -1.3, 0.85, 34, 0.08 - k * 0.12, 0.015); }
+      case 'call': { const x = c?.x ?? 0, z = c?.z ?? 0; return p ? { ...city, x: x * 0.7, z: z * 0.7, dist: 96, el: 0.9, shiftY: 0.32 } : { x: x + 2.5, y: 0, z: z + 1.5, dist: 46, az: -0.34, el: 0.52, fov: 34, shiftX: 0.22 - k * 0.1, shiftY: 0.04 }; }
+      case 'yours': return p ? { ...city, dist: 122, el: 1.12, shiftY: 0.26 } : { ...city, az: 0, el: 0.9, dist: 98 - wide * 5, shiftY: 0.115, x: 0.5, z: 0 };
       default: return city;
     }
   }
@@ -94,7 +94,9 @@ export class World {
     this.rig.update(dt, this.W / this.H, still); const cam = this.rig.camera, d = this.rig.distance, px = (this.H * this.dpr) / (2 * Math.tan((cam.fov * Math.PI) / 360)), now = this.rig.now, ux = this.rig.target.x, uz = this.rig.target.z;
     this.lifted += ((this.view.lifted ? 1 : 0) - this.lifted) * ease(3); this.lights.update(dt, this.time, still, this.lifted, px, this.dpr, d);
     this.lights.drawPools(this.renderer, ux, uz, d * 1.6); const u = this.city.u; u.uNearAmt!.value = 1 - THREE.MathUtils.smoothstep(d, 5, 14); u.uRise!.value = THREE.MathUtils.lerp(0.02, 1, THREE.MathUtils.smoothstep(d, 1.5, 8)); this.city.update(cam);
-    const glow = this.view.power * Math.min(1, this.lights.lit / 3000); this.city.cityGlow.value += (glow - this.city.cityGlow.value) * ease(1.6); if (Math.abs(this.city.cityGlow.value - this.glowSent) > 0.02) { this.glowSent = this.city.cityGlow.value; this.onGlow(this.glowSent); }
+    const glow = this.view.power * Math.min(1, this.lights.lit / 3000); this.city.cityGlow.value += (glow - this.city.cityGlow.value) * ease(1.6);
+    // The headline follows on every frame, eased in as well as out, so it grows like a breath and never in steps.
+    this.wide[0] += (glow - this.wide[0]) * ease(2.6); this.wide[1] += (this.wide[0] - this.wide[1]) * ease(2.6); if (Math.abs(this.wide[1] - this.glowSent) > 0.0002) { this.glowSent = this.wide[1]; this.onGlow(this.glowSent); }
     this.beams.visible = this.current === 'where' ? 1 : this.current === 'yours' ? 0.8 * this.view.power : 0; this.beams.update(dt, still); const m = this.app?.model, r = this.city.reach, c = m?.chosen; if (c) { r.x.value.set(c.x, c.z); r.r.value += (m.reachKm - r.r.value) * ease(6); }
     this.reachFront = still ? 99 : this.reachGoal > 0 ? this.reachFront + dt * 4.2 : r.on.value < 0.05 ? 0 : this.reachFront; r.front.value = this.reachFront; r.on.value += (this.reachGoal * (this.view.power > 0 || this.current === 'where' ? 1 : 0.0) - r.on.value) * ease(4);
     const toShop = Math.hypot(cam.position.x - (c?.x ?? 0), cam.position.z - (c?.z ?? 0)) + cam.position.y; if (this.indoors && c) { this.shop.openGoal = this.current === 'parts' && d < 0.75 ? 1 : 0; this.shop.litGoal = this.current === 'parts' ? (this.shop.open > 0.3 || still ? 1 : 0.1) : this.current === 'orders' ? 0.8 : 0.12; this.shop.update(dt, still, cam, toShop, this.held); }
@@ -102,7 +104,7 @@ export class World {
     this.queue.update(dt, this.time, still); this.stopped.update(dt, this.time, still, d, Math.hypot(cam.position.x - this.stopped.x, cam.position.y, cam.position.z - this.stopped.z)); u.uAmbient!.value = this.current === 'opening' && this.act === 0 ? 0.35 : THREE.MathUtils.lerp(u.uAmbient!.value, 1, ease(1.2));
     const wu = this.warn.material as THREE.RawShaderMaterial; wu.uniforms.uOn!.value += ((this.warnOn ? 1 : 0) - wu.uniforms.uOn!.value) * ease(2.2); this.warn.visible = wu.uniforms.uOn!.value > 0.01; wu.uniforms.uTime!.value = still ? 0 : this.time; wu.uniforms.uDpr!.value = this.dpr; this.flares.update(px, this.dpr);
     this.dim += (this.dimGoal - this.dim) * ease(2); this.black += (0 - this.black) * (still ? 1 : 1 - Math.exp(-1.6 * dt)); this.inks.final.uniforms.uDim!.value = this.dim; this.inks.final.uniforms.uBlack!.value = this.black; void now;
-    this.inks.render(this.scene, cam); this.labels.update(cam, this.W, this.H, dt, still);
+    this.inks.render(this.scene, cam); this.labels.hush = !still && (this.flight.length > 0 || this.rig.landing > (this.labels.hush ? 0.16 : 0.30)); this.labels.update(cam, this.W, this.H, dt, still);
   }
   /** On a slow machine, draw fewer pixels before dropping frames. */
   private watchSpeed(dt: number) {

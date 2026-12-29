@@ -88,7 +88,7 @@ writeFileSync(here('./orders.csv'), csv(['order_id', 'customer', 'area', 'create
   ['O-105', 'Milk run fleet', 'Yeshwanthpur', `${D} 05:12`, 60, 'CLD-07', 2],
   ['O-106', 'Clutch workshop in Peenya', 'Peenya', `${D} 05:14`, 60, 'CLB-09', 2],
   ['O-107', 'Parts shop on JC Road', 'JC Road', `${D} 05:15`, 240, 'OLF-16', 4],
-  ['O-108', 'Truck on Tumkur Road', 'Peenya', `${D} 05:20`, 60, 'RLV-03', 1],
+  ['O-108', 'Fleet truck on Tumkur Road', 'Peenya', `${D} 05:20`, 60, 'RLV-03', 1],
 ]));
 writeFileSync(here('./sites.csv'), csv(['name', 'lat', 'lng', 'fixed_cost_inr', 'capacity_units', 'replenishment_score', 'infrastructure_score'], [
   ['Peenya', places.Peenya.lat, places.Peenya.lng, 450000, 800, 80, 75], ['JC Road', places['JC Road'].lat, places['JC Road'].lng, 620000, 550, 55, 50],
