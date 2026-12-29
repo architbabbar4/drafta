@@ -34,19 +34,24 @@ export const N = ({ r, children, delay }: { r: string; children: string; delay?:
 export const Choice = ({ id, children }: { id: string; children: ReactNode }) => { const { openPanel } = useUi(); return <><button type="button" className="n" title="What we assumed. Change it here" onClick={() => openPanel('assumed', id)}>{children}</button>{GLUE}</>; };
 export const Do = ({ children, on, run, className = '', ...rest }: { children: ReactNode; on?: boolean; run: () => void; className?: string; title?: string; 'aria-label'?: string }) => <button type="button" className={`do ${className}`} aria-pressed={on} onClick={run} {...rest}>{children}</button>;
 
+/** The arrows on a handle. They say: this slides. The one that can go no further fades. */
+export const Arrows = ({ min, max }: { min?: boolean; max?: boolean }) => <><b className={`arrow l${min ? ' end' : ''}`} /><b className={`arrow r${max ? ' end' : ''}`} /></>;
+/** Tells the page a slider has been used, so it can stop hinting. */
+export const slid = () => dispatchEvent(new Event('slid'));
+
 export interface FaderProps { label: string; value: number; min: number; max: number; step: number; show: (v: number) => string; set: (v: number) => void; marks?: { at: number; say: string }[]; tall?: boolean; quiet?: boolean; delay?: number }
 export const Fader = ({ label, value, min, max, step, show, set, marks = [], tall, quiet }: FaderProps) => {
   const track = useRef<HTMLDivElement>(null), id = useId(), [held, setHeld] = useState(false), live = useRef(value); live.current = value;
   const put = (v: number) => { const q = Math.min(max, Math.max(min, Number((Math.round((v - min) / step) * step + min).toFixed(6)))); if (q !== live.current) { live.current = q; set(q); } };
   const from = (e: RPointer) => { const b = track.current!.getBoundingClientRect(); put(min + (max - min) * Math.min(1, Math.max(0, tall ? 1 - (e.clientY - b.top) / b.height : (e.clientX - b.left) / b.width))); };
-  const key = (e: KeyboardEvent) => { const big = Math.max(step, Math.round((max - min) / 10 / step) * step), by: Record<string, number> = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: big, PageDown: -big }; if (e.key in by) put(live.current + by[e.key]!); else if (e.key === 'Home') put(min); else if (e.key === 'End') put(max); else return; e.preventDefault(); e.stopPropagation(); };
+  const key = (e: KeyboardEvent) => { const big = Math.max(step, Math.round((max - min) / 10 / step) * step), by: Record<string, number> = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: big, PageDown: -big }; if (e.key in by) put(live.current + by[e.key]!); else if (e.key === 'Home') put(min); else if (e.key === 'End') put(max); else return; slid(); e.preventDefault(); e.stopPropagation(); };
   const pc = ((value - min) / (max - min)) * 100, along = (v: number) => ({ [tall ? 'bottom' : 'left']: `${((v - min) / (max - min)) * 100}%` });
   return (
     <div className={`fader${tall ? ' tall' : ''}${held ? ' held' : ''}`}>
       {!quiet && <div className="fader-name"><span id={id}>{label}</span><b><Roll>{show(value)}</Roll></b></div>}
       <div className="track" ref={track} role="slider" tabIndex={0} aria-labelledby={quiet ? undefined : id} aria-label={quiet ? label : undefined} aria-orientation={tall ? 'vertical' : 'horizontal'} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={show(value)}
-        onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); setHeld(true); from(e); }} onPointerMove={(e) => { if (held) from(e); }} onPointerUp={() => setHeld(false)} onPointerCancel={() => setHeld(false)} onKeyDown={key}>
-        <i className="groove" /><i className="fill" style={tall ? { height: `${pc}%` } : { width: `${pc}%` }} />{marks.filter((m) => m.at >= min && m.at <= max).map((m) => <i className="notch" key={m.at + m.say} style={along(m.at)} title={m.say} />)}<i className="knob" style={along(value)} />
+        onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); setHeld(true); slid(); from(e); }} onPointerMove={(e) => { if (held) from(e); }} onPointerUp={() => setHeld(false)} onPointerCancel={() => setHeld(false)} onKeyDown={key}>
+        <i className="groove" /><i className="fill" style={tall ? { height: `${pc}%` } : { width: `${pc}%` }} />{marks.filter((m) => m.at >= min && m.at <= max).map((m) => <i className="notch" key={m.at + m.say} style={along(m.at)} title={m.say} />)}<i className="knob" style={along(value)}><Arrows min={value <= min} max={value >= max} /></i>
       </div>
     </div>
   );

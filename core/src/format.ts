@@ -32,3 +32,11 @@ export const hourOfWeek = (at: number): number => {
 export const list = (items: string[]): string =>
   items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 export const plural = (n: number, one: string, many = `${one}s`): string => `${num(n)} ${Math.round(n) === 1 ? one : many}`;
+
+/** How many hours the week slider covers. */
+export const WEEK_SPAN = 6;
+const oclock = (h: number): string => (h % 24 === 0 ? 'midnight' : h % 24 === 12 ? 'noon' : `${h % 12} ${h % 24 < 12 ? 'am' : 'pm'}`);
+/** "Monday, 8 am to 2 pm", from an hour of the week (0 is Monday midnight). */
+export const spanName = (start: number): string => `${DAYS[Math.floor(start / 24)]}, ${oclock(start)} to ${oclock(start + WEEK_SPAN)}`;
+/** Adds up the hours the slider covers. */
+export const spanSum = (hours: number[], start: number): number => hours.slice(start, start + WEEK_SPAN).reduce((a, b) => a + b, 0);

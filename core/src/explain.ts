@@ -4,7 +4,7 @@ import type { AreaModel, Model, OrderModel, PartModel, SiteModel } from './model
 import { monthlyScale, perOrder } from './model';
 import { PART_WEIGHT_KEYS, WEIGHT_KEYS } from './maths';
 import { WEIGHT_NAME } from './flip';
-import { clock, DAYS, km, lakh, list, mins, num, num1, percent, rupees } from './format';
+import { clock, km, lakh, list, mins, num, num1, percent, rupees, spanName, spanSum, WEEK_SPAN } from './format';
 
 export interface Line { label: string; value: string; /** Opens this assumption when pressed. */ assumption?: string; /** Opens this number when pressed. */ ref?: string }
 export interface Explanation { title: string; result: string; formula: string; working?: string; inputs: Line[]; note?: string; demo: boolean }
@@ -127,10 +127,10 @@ const MAKERS: Record<string, Maker> = {
     title: `${p.name}: wanted across the city in a month`, result: units(p.allUnits), formula: 'potential demand in every area, added up', inputs: m.sums.areas.map((a) => { const { yes, no } = month(m, a.byPart.get(p.sku)); return { label: a.name, n: yes + (no * m.settings.recovery) / 100, ref: `area.part:${a.id}|${p.sku}` }; }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 12).map(({ label, n, ref }) => ({ label, value: units(n), ref })), demo: true,
   })),
   'part.buyers': part((m, p) => ({ title: `Who wants ${p.name.toLowerCase()}`, result: p.buyers[0] && p.units > 0 ? `${WHO[p.buyers[0].buyer]}, mostly` : 'Nobody in reach', formula: `each group’s units ÷ all units ${m.chosen?.name ?? 'the store'} can reach`, inputs: buyerLines(p.buyers), demo: true })),
-  /** Written as week.hour:<0 to 167>, Monday midnight first. */
-  'week.hour': (m, id) => {
-    const h = Math.min(167, Math.max(0, Math.round(Number(id)) || 0)), yes = m.week.confirmed[h]!, back = m.week.recovered[h]!, k = h % 24;
-    return { title: `${DAYS[Math.floor(h / 24)]}, ${k % 12 || 12} ${k < 12 ? 'am' : 'pm'}`, result: `${num1(yes + back)} parts`, formula: 'parts asked for in this hour, averaged over the weeks in the file', working: `${num1(yes)} + ${num1(back)} = ${num1(yes + back)}`, inputs: [{ label: 'Ordered', value: num1(yes) }, { label: 'Missed, and won back', value: num1(back) }, recoveryLine(m.settings)], demo: true };
+  /** Written as week.span:<first hour, 0 to 162>, Monday midnight first. */
+  'week.span': (m, id) => {
+    const h = Math.min(168 - WEEK_SPAN, Math.max(0, Math.round(Number(id)) || 0)), yes = spanSum(m.week.confirmed, h), back = spanSum(m.week.recovered, h);
+    return { title: spanName(h), result: `${num1(yes + back)} parts`, formula: `parts asked for in these ${WEEK_SPAN} hours, averaged over the weeks in the file`, working: `${num1(yes)} + ${num1(back)} = ${num1(yes + back)}`, inputs: [{ label: 'Ordered', value: num1(yes) }, { label: 'Missed, and won back', value: num1(back) }, recoveryLine(m.settings)], demo: true };
   },
   faster: (m) => {
     const s = m.settings, left = Math.max(1, s.promise - m.handling), more = (s.speed * 5) / left;

@@ -59,7 +59,7 @@ export const App = () => {
   useEffect(() => {
     if (scene !== 'opening' || beat >= TITLE) { clock.current = { beat: -1, ms: 0 }; return; } if (clock.current.beat !== beat) clock.current = { beat, ms: 0 };
     const before = BEATS.slice(0, beat).reduce((a, b) => a + b, 0), all = BEATS.reduce((a, b) => a + b, 0); let last = 0, id = 0, said = -1;
-    const tell = () => { const at = Math.min(all, before + clock.current.ms), s = Math.max(1, Math.ceil((all - at) / 1000)); bar.current?.style.setProperty('--done', (at / all).toFixed(4)); if (s !== said) { said = s; if (left.current) left.current.textContent = `${s} s left`; bar.current?.setAttribute('aria-valuenow', String(Math.round((at / all) * 100))); bar.current?.setAttribute('aria-valuetext', `${s} seconds left`); } };
+    const tell = () => { const at = Math.min(all, before + clock.current.ms), s = Math.max(1, Math.ceil((all - at) / 1000)); bar.current?.style.setProperty('--done', (at / all).toFixed(4)); if (s !== said) { said = s; if (left.current) left.current.innerHTML = `${s} s<span> left</span>`; bar.current?.setAttribute('aria-valuenow', String(Math.round((at / all) * 100))); bar.current?.setAttribute('aria-valuetext', `${s} seconds left`); } };
     const tick = (now: number) => { if (last) clock.current.ms += Math.min(250, now - last); last = now; tell(); if (clock.current.ms >= BEATS[beat]!) setBeat(beat + 1); else id = requestAnimationFrame(tick); };
     tell(); if (ready && !panel) id = requestAnimationFrame(tick); return () => cancelAnimationFrame(id);
   }, [ready, scene, beat, panel]);
@@ -75,6 +75,8 @@ export const App = () => {
   useEffect(() => { const f = () => store.flush(); addEventListener('pagehide', f); return () => removeEventListener('pagehide', f); }, []);
 
   /* ---------- hands ---------- */
+  // Handles give a small shake now and then until one has been used in that scene.
+  const [used, setUsed] = useState<string[]>([]), room = panel === 'assumed' ? 'panel' : scene; useEffect(() => { const f = () => setUsed((u) => (u.includes(room) ? u : [...u, room])); addEventListener('slid', f); return () => removeEventListener('slid', f); }, [room]);
   const nudge = useCallback((d: 1 | -1) => { if (scene === 'opening') { if (d > 0) { if (beat < TITLE) setBeat(TITLE); else go('where'); } return; } const n = SCENES[SCENES.indexOf(scene) + d]; if (n) go(n); }, [scene, beat, go]);
   /** One press, one step. The second half of a double click would otherwise land on whatever button came next. */
   const pressed = useRef(0), once = (f: () => void) => () => { const now = performance.now(); if (now - pressed.current < 450) return; pressed.current = now; f(); };
@@ -107,7 +109,7 @@ export const App = () => {
   if (lost) return <UiContext.Provider value={ui}><PlainList why={lost} />{panel === 'assumed' && <Assumed />}<Opened /></UiContext.Provider>;
   return (
     <UiContext.Provider value={ui}>
-      <div ref={stage} className={`stage in-${scene}${phone ? ' tall' : ''}${story ? ' story' : ''}${panel ? ' aside-open' : ''}${dark && scene === 'yours' ? ' off' : ''}`}>
+      <div ref={stage} className={`stage in-${scene}${phone ? ' tall' : ''}${story ? ' story' : ''}${panel ? ' aside-open' : ''}${dark && scene === 'yours' ? ' off' : ''}${used.includes(room) ? '' : ' hint'}`}>
         <canvas ref={canvas} aria-label="Bengaluru at night. The same facts are in the plain list." role="img" />
         <div className="shade" aria-hidden="true" /><svg className="wires" ref={setWires} aria-hidden="true" /><Tags />
         <header className="top"><button type="button" className="mark keep" onClick={() => go('opening')} title="Back to the start">First Light</button><nav className="keep" aria-label="Extras"><Do on={panel === 'assumed'} run={() => openPanel(panel === 'assumed' ? null : 'assumed')}>What we assumed</Do><Do on={panel === 'list'} run={() => openPanel('list')}>{phone ? 'List' : 'Plain list'}</Do>{!phone && <Do on={panel === 'about'} run={() => openPanel(panel === 'about' ? null : 'about')}>How this was built</Do>}<Do on={sound} run={() => { setSound(!sound); setSoundOn(!sound); }}>{sound ? 'Sound on' : 'Sound off'}</Do></nav></header>
@@ -124,7 +126,7 @@ export const App = () => {
                 <div className="onward keep">
           {story ? <div ref={bar} className="playing" role="progressbar" aria-label="The story is playing" aria-valuemin={0} aria-valuemax={100}><span>Let the story play</span><b ref={left} /></div>
             : <button type="button" className="next" onClick={once(() => go(next[0]))}><b>{scene === 'opening' ? 'Start' : 'Next'}</b><span>{next[1]}</span></button>}
-          {story ? <button type="button" className="back" onClick={once(() => setBeat(TITLE))}>Skip</button> : scene === 'opening' ? <button type="button" className="back" onClick={once(() => setBeat(0))}>Replay</button> : <button type="button" className="back" onClick={once(() => go(SCENES[SCENES.indexOf(scene) - 1]!))}>Back</button>}
+          {story ? <><button type="button" className="back again" aria-label="Restart the story" onClick={once(() => { clock.current = { beat: 0, ms: 0 }; setBeat(0); })}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 6.6A7 7 0 1 1 3 10" /><path d="M3.6 2.6v4.4H8" /></svg><span>Restart</span></button><button type="button" className="back" onClick={once(() => setBeat(TITLE))}>Skip</button></> : scene === 'opening' ? <button type="button" className="back" onClick={once(() => setBeat(0))}>Replay</button> : <button type="button" className="back" onClick={once(() => go(SCENES[SCENES.indexOf(scene) - 1]!))}>Back</button>}
         </div>
         {!phone && !story && scene !== 'opening' && scene !== 'parts' && scene !== 'orders' && !parts && <div className="zoom keep" role="group" aria-label="Move the camera"><button type="button" aria-label="Closer" onClick={() => world?.zoom(-0.4)}>+</button><button type="button" aria-label="Further away" onClick={() => world?.zoom(0.4)}>−</button><button type="button" className="wide" onClick={() => world?.recentre()}>Recentre</button></div>}
         <div className="floor" ref={floor}>{!phone && !story && scene !== 'opening' && <aside className="legend-box keep" aria-label="What the lights mean"><Legend lines={legend} /></aside>}<div className="keep dial-box"><Dial /></div>

@@ -4,7 +4,7 @@ import { demoData, EARLY_WARNINGS, STRANDED_ORDER } from '../src/demo';
 import { DEFAULTS } from '../src/assumptions';
 import { findFlips, safetyMargin } from '../src/flip';
 import { explain, EXPLAINABLE, orderProblem } from '../src/explain';
-import { num } from '../src/format';
+import { num, spanName, spanSum, WEEK_SPAN } from '../src/format';
 import { hourOfWeek } from '../src/format';
 import type { Settings } from '../src/types';
 
@@ -126,6 +126,10 @@ describe('every number can be opened', () => {
     const id = ref === 'area.part' ? `${m.areas[0]!.id}|${m.parts[0]!.sku}` : { area: m.areas[0]!.id, site: m.winner!.id, part: m.parts[0]!.sku, order: m.orders[0]!.id, week: '33' }[ref.split('.')[0]!];
     const e = explain(id && ref.includes('.') && !ref.startsWith('total') ? `${ref}:${id}` : ref, m)!;
     expect(e.title && e.result && e.formula).toBeTruthy(); expect(JSON.stringify(e)).not.toMatch(/NaN|undefined|Infinity/);
+  });
+  it('names and adds up a stretch of the week', () => {
+    expect([spanName(8), spanName(6), spanName(18), spanName(46), spanName(162)]).toEqual(['Monday, 8 am to 2 pm', 'Monday, 6 am to noon', 'Monday, 6 pm to midnight', 'Tuesday, 10 pm to 4 am', 'Sunday, 6 pm to midnight']);
+    const all = [...m.week.confirmed, ...m.week.recovered].reduce((t, v) => t + v, 0); let sum = 0; for (let h = 0; h < 168; h += WEEK_SPAN) sum += spanSum(m.week.confirmed, h) + spanSum(m.week.recovered, h); expect(sum).toBeCloseTo(all, 6);
   });
   it('splits the whole city between three kinds of business', () => { expect(m.buyers.length).toBe(3); expect(m.buyers.reduce((t, b) => t + b.units, 0)).toBeCloseTo(m.totals.potential, 6); expect(m.buyers.reduce((t, b) => t + b.share, 0)).toBeCloseTo(1, 9); });
   it('explains the same totals the model uses', () => {

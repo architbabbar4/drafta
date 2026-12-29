@@ -3,14 +3,14 @@
  * in the area that asked. Every light remembers when it was asked for, which part, and whether it was missed.
  */
 import * as THREE from 'three';
-import { hourOfWeek, seeded, slug, type Dataset, type Model, type StreetPoints } from '@first-light/core';
+import { hourOfWeek, seeded, slug, WEEK_SPAN, type Dataset, type Model, type StreetPoints } from '@first-light/core';
 
 const MAX_AREAS = 256, MOST_LIGHTS = 9000;
 const NICE = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 50000];
 
 export interface LightView {
   /** 0 to 1, how much of the city is switched on. */ power: number;
-  hour: number | null; sku: string | null; /** Missed orders float above the road as rings. */ lifted: boolean;
+  /** First hour the week slider covers. */ hour: number | null; sku: string | null; /** Missed orders float above the road as rings. */ lifted: boolean;
 }
 
 const VERT = /* glsl */ `precision highp float; precision highp sampler2D;
@@ -99,7 +99,7 @@ export class Lights {
     for (let i = 0; i < this.n; i++) {
       let g = this.grow[i]! <= growth + 1e-6 && (!this.missed[i] || this.rec[i]! <= rate + 1e-6) ? 1 : 0; lit += g; let f = 0;
       if (view.sku && this.sku[i] !== view.sku) g *= 0.05;
-      if (view.hour !== null) { let d = Math.abs(this.hour[i]! - view.hour); d = Math.min(d, 168 - d); f = g * Math.max(0, 1 - d / 1.6); g *= 0.13 + 0.87 * f; }
+      if (view.hour !== null) { const inside = this.hour[i]! >= view.hour && this.hour[i]! < view.hour + WEEK_SPAN; f = inside ? g * 0.55 : 0; g *= inside ? 1 : 0.05; } // only what the slider covers
       g *= view.power;
       if (Math.abs(g - this.goal[i]!) > 1e-4) { this.goal[i] = g; this.wait[i] = from ? Math.hypot(this.pos[i * 3]! - from.x, this.pos[i * 3 + 2]! - from.z) / speed : 0; }
       this.flashGoal[i] = f;
