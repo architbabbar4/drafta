@@ -23,13 +23,15 @@ export const Roll = ({ children, delay = 0 }: { children: string; delay?: number
     ? <span className="d" key={children.length - i}><span className="ghost">{c}</span><span className="w" style={{ transform: `translateY(-${Number(c) * 10}%)`, transitionDelay: `${delay + (children.length - i) * 28}ms` }}>{'0123456789'.split('').map((n) => <span key={n}>{n}</span>)}</span></span>
     : <span key={`c${children.length - i}`}>{c}</span>))}</span></span>
 );
+/** Keeps a comma or full stop on the same line as the number before it. Safari would otherwise start a line with it. */
+const GLUE = '\u2060';
 /** A number you can open to see where it came from. */
 export const N = ({ r, children, delay }: { r: string; children: string; delay?: number }) => {
   const { open, opened, close } = useUi(), on = opened?.ref === r;
-  return <button type="button" className="n" data-n={r} aria-haspopup="dialog" aria-expanded={on} title="How we got this number" onClick={(e) => { e.stopPropagation(); if (on) close(); else open(r, e.currentTarget); }}><Roll delay={delay}>{children}</Roll></button>;
+  return <><button type="button" className="n" data-n={r} aria-haspopup="dialog" aria-expanded={on} title="How we got this number" onClick={(e) => { e.stopPropagation(); if (on) close(); else open(r, e.currentTarget); }}><Roll delay={delay}>{children}</Roll></button>{GLUE}</>;
 };
 /** A number that is a choice, not a result. It opens the panel where you can change it. */
-export const Choice = ({ id, children }: { id: string; children: ReactNode }) => { const { openPanel } = useUi(); return <button type="button" className="n" title="What we assumed. Change it here" onClick={() => openPanel('assumed', id)}>{children}</button>; };
+export const Choice = ({ id, children }: { id: string; children: ReactNode }) => { const { openPanel } = useUi(); return <><button type="button" className="n" title="What we assumed. Change it here" onClick={() => openPanel('assumed', id)}>{children}</button>{GLUE}</>; };
 export const Do = ({ children, on, run, className = '', ...rest }: { children: ReactNode; on?: boolean; run: () => void; className?: string; title?: string; 'aria-label'?: string }) => <button type="button" className={`do ${className}`} aria-pressed={on} onClick={run} {...rest}>{children}</button>;
 
 export interface FaderProps { label: string; value: number; min: number; max: number; step: number; show: (v: number) => string; set: (v: number) => void; marks?: { at: number; say: string }[]; tall?: boolean; quiet?: boolean; delay?: number }
