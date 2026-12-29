@@ -19,6 +19,10 @@ const SHARED = LIGHT_MAP + /* glsl */ `uniform float uFog, uAmbient, uRise; unif
 const PLAIN_VERT = /* glsl */ `precision highp float; in vec3 position; in vec2 uv; uniform mat4 modelMatrix, viewMatrix, projectionMatrix; uniform float uRise; out vec3 vW; out vec2 vUv;
   void main(){ vec4 w = modelMatrix * vec4(position, 1.); w.y *= uRise; vW = w.xyz; vUv = uv; gl_Position = projectionMatrix * viewMatrix * w; }`;
 
+/** The ground, the lakes and four kinds of road all lie within a few metres of each other, and from the air the graphics card can't tell which is on top,
+ *  so they used to flicker as the camera came down. Now nothing decides: they're painted in a fixed order, ground first, main roads last, and everything that stands up is drawn after. */
+const PAINTED: THREE.ShaderMaterialParameters = { depthTest: false, depthWrite: false };
+
 export class City {
   readonly group = new THREE.Group();
   readonly u: Record<string, THREE.IUniform>;
@@ -40,12 +44,12 @@ export class City {
     const R = { uSite: this.reach.x, uR: this.reach.r, uFront: this.reach.front, uOn: this.reach.on };
     const ground = this.mat(/* glsl */ `in vec3 vW; out vec4 o; void main(){ float h = haze(vW), L = pool(vW.xz) * mix(.22, 1., uRise); o = vec4(L * .3 * h, 0., (.0009 * uAmbient + L * .004) * h * edge(vW.xz), 1.); }`);
     const water = this.mat(/* glsl */ `in vec3 vW; out vec4 o; void main(){ vec3 v = normalize(uCam - vW); float f = pow(1. - max(v.y, 0.), 4.), h = haze(vW); vec2 d = normalize(vW.xz - uCam.xz + 1e-4); float L = pool(vW.xz + d * .5) + pool(vW.xz + d * 1.1) * .7;
-      o = vec4(L * (.03 + .3 * f) * h, 0., (.0085 + .035 * f) * uAmbient * h * edge(vW.xz), 1.); }`, {}, PLAIN_VERT, { polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 });
+      o = vec4(L * (.03 + .3 * f) * h, 0., (.0085 + .035 * f) * uAmbient * h * edge(vW.xz), 1.); }`, {}, PLAIN_VERT, PAINTED);
     const road = (rank: number) => this.mat(/* glsl */ `in vec3 vW; in vec2 vUv; out vec4 o; uniform vec2 uSite; uniform float uR, uFront, uOn, uRank;
       void main(){ float free = bare(vW.xz); if (free < .01) discard; float h = haze(vW), L = pool(vW.xz), d = distance(vW.xz, uSite), mid = 1. - abs(vUv.x - .5) * 2.; float big = 1. - uRank / 4.;
         float inside = (1. - smoothstep(uR - .22, uR + .02, d)) * step(d, uFront); float g = inside * uOn * (.12 + .5 * big * big) * (.5 + .5 * (1. - d / max(uR, .1))) + exp(-pow((d - uFront) / .3, 2.)) * uOn * step(d, uR + .05) * (.25 + .8 * big);
         float seen = 1. - smoothstep(.75, 2.3, fwidth(vUv.x)); /* how much of a pixel the road fills */ o = vec4(mix(L * .3 * mix(.22, 1., uRise), L * (.7 + .6 * mid * seen) * mix(.42, 1., uRise), seen) * h * (1. - .35 * inside * uOn), g * (.55 + .45 * mix(.5, mid, seen)) * h * mix(.6, 1., seen), (.0035 + .017 * big * big) * mix(.5, 1., seen) * uAmbient * h * edge(vW.xz) + L * .01 * seen, 1.); o.rgb *= free; }`,
-      { ...R, uRank: { value: rank } }, PLAIN_VERT, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -4 - (4 - rank) * 2 });
+      { ...R, uRank: { value: rank } }, PLAIN_VERT, { ...PAINTED, side: THREE.DoubleSide });
     const block = this.mat(/* glsl */ `in vec3 vW, vN; in vec3 vC; out vec4 o; void main(){ float h = haze(vW), top = step(.5, vN.y); float L = pool(vW.xz + vN.xz * .06); float up = vC.g;
         float wall = L * (.85 * pow(1. - up * .82, 2.)) * vC.r; float roof = pool(vW.xz) * .07; float sky = (.35 + .65 * max(dot(vN, normalize(vec3(-.5, .75, -.35))), 0.)) * vC.r;
         float off = smoothstep(9., 30., distance(vW, uCam)); o = vec4(mix(mix(wall, roof, top), L * .3, off) * h, 0., sky * mix(.0125, .0060, off) * uAmbient * h * edge(vW.xz), 1.); }`  , {},
@@ -56,7 +60,7 @@ export class City {
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; const name = o.name || o.parent?.name || '';
       const key = Object.keys(rank).find((k) => name.startsWith(k));
-      if (key) { m.material = road(rank[key]!); m.renderOrder = 2 + (3 - rank[key]!) * 0.1; } else if (name.startsWith('lakes')) { m.material = water; m.renderOrder = 1.5; } else if (name.startsWith('ground')) m.material = ground; else m.material = block;
+      if (key) { m.material = road(rank[key]!); m.renderOrder = -3 - rank[key]! * 0.1; } else if (name.startsWith('lakes')) { m.material = water; m.renderOrder = -4; } else if (name.startsWith('ground')) { m.material = ground; m.renderOrder = -5; } else m.material = block;
       m.frustumCulled = false;
     });
     // The horizon: a breath of plain light, and whatever the lit city throws into the haze.

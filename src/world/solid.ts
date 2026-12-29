@@ -25,6 +25,8 @@ export interface SolidOptions { cuttable?: boolean; rack?: boolean }
 export const solid = (name: string, lamps: Lamps, own: Record<string, THREE.IUniform> = {}, o: SolidOptions = {}) => {
   const [albedo, rough, metal] = LOOK[name] ?? [0.3, 0.6, 0];
   return new THREE.RawShaderMaterial({
+    // Things that touch share a plane: tape on cardboard, cardboard on a table. When the front wall slides away you can see where they meet, so the order is settled here.
+    polygonOffset: name === 'pale' || name === 'board', polygonOffsetFactor: name === 'board' ? 1 : -1, polygonOffsetUnits: name === 'board' ? 12 : -12,
     glslVersion: THREE.GLSL3, side: THREE.DoubleSide, defines: { ...(o.cuttable ? { CUT: 1 } : {}), ...(o.rack ? { RACK: 1 } : {}) },
     uniforms: { ...lamps.u, uAlbedo: { value: albedo }, uRough: { value: rough }, uMetal: { value: metal }, uShelf: { value: 0 }, uTouch: { value: 0 }, uShow: { value: 1 }, uHush: { value: 0 }, ...own },
     vertexShader: /* glsl */ `precision highp float; in vec3 position, normal; in vec4 color; uniform mat4 modelMatrix, modelViewMatrix, projectionMatrix, uInv; uniform mat3 normalMatrix; out vec3 vW, vM, vN; out float vAO;
