@@ -39,7 +39,7 @@ export const App = () => {
   useEffect(() => {
     let w: World; try { w = new World(canvas.current!); } catch { setLost('This browser can’t show the 3D city, so here’s everything it would have told you.'); document.getElementById('first')?.remove(); return; }
     if (import.meta.env.DEV || location.search.includes('look')) Object.assign(window, { __world: w, __store: store });
-    w.still = still; w.setApp(store.get(), null); w.current = scene; w.labels.avoid = () => [...stage.current!.querySelectorAll('.words .line, .words > :not(.head):not(.title), .keep, .drawer')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+    w.still = still; w.setApp(store.get(), null); w.current = scene; w.labels.avoid = () => [...(stage.current?.querySelectorAll('.words .line, .words > :not(.head):not(.title), .keep, .drawer') ?? [])].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
     canvas.current!.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost('The 3D city stopped, which can happen when a computer is busy. Reload the page to bring it back. Until then, here’s everything it was showing.'); });
     w.onGlow = setGlow; setWorld(w);
     w.load(() => { // the lamps on the plain page and the lamps in the 3D scene blink together, so nobody sees the swap

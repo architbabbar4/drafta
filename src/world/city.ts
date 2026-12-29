@@ -4,6 +4,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Lights } from './lights';
 
+/** One dropped download shouldn't cost anyone the whole city, so each file gets three more tries. */
+export const again = async <T,>(get: () => Promise<T>): Promise<T> => { for (const wait of [400, 1200, 3000]) { try { return await get(); } catch { await new Promise((r) => setTimeout(r, wait)); } } return get(); };
 export const loader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 /** Reads how much lamplight falls on a spot. Bright places are squeezed, the way eyes adjust, so nothing burns out up close. */
@@ -40,7 +42,7 @@ export class City {
     return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vert, fragmentShader: SHARED + frag, uniforms: { ...this.u, ...extra }, ...o });
   }
   async load(url: string) {
-    const gltf = await loader().loadAsync(url), root = gltf.scene; root.updateMatrixWorld(true);
+    const gltf = await again(() => loader().loadAsync(url)), root = gltf.scene; root.updateMatrixWorld(true);
     const R = { uSite: this.reach.x, uR: this.reach.r, uFront: this.reach.front, uOn: this.reach.on };
     const ground = this.mat(/* glsl */ `in vec3 vW; out vec4 o; void main(){ float h = haze(vW), L = pool(vW.xz) * mix(.22, 1., uRise); o = vec4(L * .3 * h, 0., (.0009 * uAmbient + L * .004) * h * edge(vW.xz), 1.); }`);
     const water = this.mat(/* glsl */ `in vec3 vW; out vec4 o; void main(){ vec3 v = normalize(uCam - vW); float f = pow(1. - max(v.y, 0.), 4.), h = haze(vW); vec2 d = normalize(vW.xz - uCam.xz + 1e-4); float L = pool(vW.xz + d * .5) + pool(vW.xz + d * 1.1) * .7;

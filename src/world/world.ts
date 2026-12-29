@@ -6,7 +6,7 @@ import roadsUrl from '../../core/assets/roads.bin?url';
 import partsUrl from '../../core/assets/parts.glb?url';
 import vehiclesUrl from '../../core/assets/vehicles.glb?url';
 import storeUrl from '../../assets/store.glb?url';
-import { Inks } from './inks'; import { Rig, type Pose } from './rig'; import { Lights, type LightView } from './lights'; import { City, loader } from './city'; import { Beams } from './beams'; import { Labels } from './labels';
+import { Inks } from './inks'; import { Rig, type Pose } from './rig'; import { Lights, type LightView } from './lights'; import { City, again, loader } from './city'; import { Beams } from './beams'; import { Labels } from './labels';
 import { Flares } from './solid'; import { Shop } from './shop'; import { curve, Queue } from './queue'; import { Stopped } from './stopped'; import { warningsLayer } from './warnings'; import { SCALE } from './place';
 
 export type SceneId = 'opening' | 'where' | 'parts' | 'demand' | 'orders' | 'call' | 'yours';
@@ -31,7 +31,7 @@ export class World {
   }
   /** First the truck and the dark, so the story can start. Then the city. Then the store and its parts. */
   async load(onStory: () => void, onCity: () => void) {
-    const gltf = loader(), roadsFile = fetch(roadsUrl).then((r) => r.arrayBuffer()), vehiclesFile = gltf.loadAsync(vehiclesUrl), inside = Promise.all([gltf.loadAsync(storeUrl), gltf.loadAsync(partsUrl)]); vehiclesFile.catch(() => {}); inside.catch(() => {}); // the first failure is the one we report
+    const gltf = loader(), roadsFile = again(() => fetch(roadsUrl).then((r) => { if (!r.ok) throw new Error(`roads ${r.status}`); return r.arrayBuffer(); })), vehiclesFile = again(() => gltf.loadAsync(vehiclesUrl)), inside = Promise.all([again(() => gltf.loadAsync(storeUrl)), again(() => gltf.loadAsync(partsUrl))]); vehiclesFile.catch(() => {}); inside.catch(() => {}); // the first failure is the one we report
     this.roads = readRoads(await roadsFile); this.lights = new Lights(new StreetPoints(this.roads)); this.city = new City(this.lights); this.scene.add(this.city.group, this.lights.points); const u = this.city.u;
     const vehicles = (await vehiclesFile).scene; vehicles.updateMatrixWorld(true); this.stopped = new Stopped(u, this.flares); this.stopped.build(vehicles, this.roads, toMap({ lat: 13.0445, lng: 77.4985 })); this.shop = new Shop(u, this.flares); this.queue = new Queue(this.shop.place, this.flares); this.queue.build(vehicles); this.scene.add(this.stopped.place.group, this.shop.place.group);
     this.ready = true; if (this.app) { this.beams.set(this.app.model); this.setApp(this.app, null); } this.go(this.current, 1.7, true); this.renderer.setAnimationLoop(() => this.frame()); onStory();
